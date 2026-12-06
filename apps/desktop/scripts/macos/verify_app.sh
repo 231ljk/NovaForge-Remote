@@ -79,7 +79,7 @@ if ! pkgutil --payload-files "$MICROPHONE_PACKAGE" | awk '
 fi
 
 verify_dependencies "$APP_EXECUTABLE"
-UPDATER="$APP_BUNDLE/Contents/MacOS/crossdesk_updater"
+UPDATER="$APP_BUNDLE/Contents/MacOS/NovaForgeRemoteUpdater"
 if [[ ! -x "$UPDATER" ]] || ! lipo "$UPDATER" -verify_arch "$EXPECTED_ARCH" >/dev/null 2>&1; then
     echo "Missing updater or incorrect updater architecture" >&2
     exit 1
