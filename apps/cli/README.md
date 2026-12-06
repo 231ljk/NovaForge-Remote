@@ -1,6 +1,6 @@
-# CrossDesk CLI
+# NovaForge Remote CLI
 
-CrossDesk 的终端主控客户端，源码位于本仓库的 `apps/cli`。通过真实 MiniRTC ID 会话观看远程桌面；默认只读、静音。包含 ANSI 象限字符画面、局部放大和平移、Kitty / Sixel 图形后端，以及 Pi 自定义 TUI 扩展。
+NovaForge Remote 的终端主控客户端，源码位于本仓库的 `apps/cli`。通过真实 MiniRTC ID 会话观看远程桌面；默认只读、静音。包含 ANSI 象限字符画面、局部放大和平移、Kitty / Sixel 图形后端，以及 Pi 自定义 TUI 扩展。
 
 ## 画面预览
 
@@ -10,8 +10,8 @@ CrossDesk 的终端主控客户端，源码位于本仓库的 `apps/cli`。通�
     <th width="50%">Kitty 协议像素画面</th>
   </tr>
   <tr>
-    <td><img src="../../docs/images/cli-ansi-overview.png" width="480" alt="CrossDesk CLI 的 ANSI 全景输出，包含只读状态栏与快捷键提示" /></td>
-    <td><img src="../../docs/images/cli-kitty-overview.png" width="480" alt="CrossDesk CLI 的 Kitty 像素全景输出，显示同一远程桌面" /></td>
+    <td><img src="../../docs/images/cli-ansi-overview.png" width="480" alt="NovaForge Remote CLI 的 ANSI 全景输出，包含只读状态栏与快捷键提示" /></td>
+    <td><img src="../../docs/images/cli-kitty-overview.png" width="480" alt="NovaForge Remote CLI 的 Kitty 像素全景输出，显示同一远程桌面" /></td>
   </tr>
 </table>
 
@@ -21,10 +21,10 @@ CrossDesk 的终端主控客户端，源码位于本仓库的 `apps/cli`。通�
 
 ### 通过 npm 安装
 
-需要 **Node.js 22 或以上**和 npm。统一入口为 [@chunkdash/crossdesk-cli](https://www.npmjs.com/package/@chunkdash/crossdesk-cli)，分发目标为 macOS / Linux（x64、arm64）和 Windows（x64）。安装时自动选择对应的原生程序，无需 Xmake 或 C++ 编译工具链：
+需要 **Node.js 22 或以上**和 npm。统一入口为 [@novaforge/remote-cli](https://www.npmjs.com/package/@novaforge/remote-cli)，分发目标为 macOS / Linux（x64、arm64）和 Windows（x64）。安装时自动选择对应的原生程序，无需 Xmake 或 C++ 编译工具链：
 
 ```sh
-npm install -g @chunkdash/crossdesk-cli@latest
+npm install -g @novaforge/remote-cli@latest
 crossdesk-cli doctor --json
 crossdesk-cli 123456789
 ```
@@ -34,15 +34,15 @@ crossdesk-cli 123456789
 无需全局安装时，使用 `npx`，首次运行会下载对应平台包：
 
 ```sh
-npx @chunkdash/crossdesk-cli@latest doctor --json
-npx @chunkdash/crossdesk-cli@latest 123456789
+npx @novaforge/remote-cli@latest doctor --json
+npx @novaforge/remote-cli@latest 123456789
 ```
 
 请安装统一入口并保留 npm 的可选依赖，不要使用 `--omit=optional`。仅安装平台包不会注册命令。运行要求、旧包迁移及安装排障见 [安装指南](docs/npm-distribution.md)。
 
 ### 从源码构建
 
-在 CrossDesk 仓库根目录执行以下命令构建 CLI：
+在 NovaForge Remote 仓库根目录执行以下命令构建 CLI：
 
 ```sh
 ./apps/cli/scripts/prepare-deps.sh

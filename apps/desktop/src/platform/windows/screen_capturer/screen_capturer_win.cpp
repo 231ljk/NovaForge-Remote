@@ -302,7 +302,7 @@ SecureDesktopServiceStatus ReadSecureDesktopServiceStatus() {
   SecureDesktopServiceStatus status;
   std::vector<uint8_t> response;
   DWORD error_code = 0;
-  if (!QueryNamedPipeWithDeadline(kCrossDeskServicePipeName, "status",
+  if (!QueryNamedPipeWithDeadline(kNovaForgeRemoteServicePipeName, "status",
                                   kSecureDesktopStatusPipeTimeoutMs, &response,
                                   &status.error, &error_code)) {
     status.error_code = error_code;
@@ -967,7 +967,7 @@ int ScreenCapturerWin::Start(bool show_cursor) {
   last_capture_progress_tick_.store(0, std::memory_order_relaxed);
 
   // Refresh physical monitor identities before every session. HMONITOR and
-  // DXGI output handles may change after an HDMI hotplug while CrossDesk stays
+  // DXGI output handles may change after an HDMI hotplug while NovaForge Remote stays
   // open; logical stream IDs must remain stable.
   const int requested_monitor =
       monitor_index_.load(std::memory_order_relaxed);

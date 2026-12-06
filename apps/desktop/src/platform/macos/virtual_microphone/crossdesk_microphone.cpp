@@ -1,4 +1,4 @@
-// CrossDesk's Core Audio loopback device. HAL supplies mixed playback and
+// NovaForge Remote's Core Audio loopback device. HAL supplies mixed playback and
 // requests microphone samples on the same 48 kHz device clock.
 #include <CoreAudio/AudioServerPlugIn.h>
 #include <CoreFoundation/CFPlugInCOM.h>
@@ -22,8 +22,8 @@ constexpr Float64 kRate = 48000;
 constexpr UInt32 kClockPeriod = 512;
 constexpr size_t kRingSize = 32768;
 const CFStringRef kDeviceUID = CFSTR("cn.crossdesk.microphone.device");
-const CFStringRef kBundleID = CFSTR("cn.crossdesk.microphone.driver");
-const CFStringRef kName = CFSTR("CrossDesk Microphone");
+const CFStringRef kBundleID = CFSTR("com.novaforge.remote.microphone.driver");
+const CFStringRef kName = CFSTR("NovaForge Remote Microphone");
 AudioServerPlugInHostRef host;
 std::atomic<ULONG> references{0};
 std::atomic<UInt32> running{0};
@@ -101,7 +101,7 @@ OSStatus ReadProperty(AudioObjectID object, const Address& address,
     case kAudioObjectPropertyName:
       return reply.String(kName);
     case kAudioObjectPropertyManufacturer:
-      return reply.String(CFSTR("CrossDesk"));
+      return reply.String(CFSTR("NovaForge Remote"));
     case kAudioObjectPropertyOwnedObjects:
     case kAudioDevicePropertyStreams:
     case kAudioPlugInPropertyDeviceList: {

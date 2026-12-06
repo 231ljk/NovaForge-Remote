@@ -20,7 +20,7 @@ The HarmonyOS Slint desktop port compiles the shared desktop UI and application 
 Install Visual Studio 2022 with the **Desktop development with C++** workload, Windows SDK, and **C++ Clang Compiler for Windows** component, plus Xmake. Windows x64 builds use clang-cl for libyuv to enable SIMD conversion and scaling; the application still uses MSVC. In a developer PowerShell, run:
 
 ```powershell
-git clone --recurse-submodules https://github.com/kunkundi/crossdesk.git
+git clone --recurse-submodules https://github.com/231ljk/NovaForge-Remote.git
 cd crossdesk
 xmake f -c -p windows -a x64 -m release --CROSSDESK_VERSION=1.4.3 --USE_CUDA=false -y
 xmake b -vy crossdesk
@@ -34,7 +34,7 @@ To build the x86 portable client for 32-bit Windows 10 on an x64 build machine:
 ```powershell
 xmake f -c -p windows -a x86 -m release --CROSSDESK_PORTABLE=true --USE_CUDA=false -y
 xmake b crossdesk
-.\build\windows\x86\release\crossdesk.exe
+.\build\windows\x86\release\NovaForgeRemote.exe
 ```
 
 Distribute the EXEs, DLLs and `usbmmidd_v2` folder from that output directory together. High-band privacy masking requires an x64 process.
@@ -58,7 +58,7 @@ The manual `sign_windows_test` option submits both installers for test signing. 
 Install Xcode and its command-line tools, plus Xmake, then run:
 
 ```bash
-git clone --recurse-submodules https://github.com/kunkundi/crossdesk.git
+git clone --recurse-submodules https://github.com/231ljk/NovaForge-Remote.git
 cd crossdesk
 xmake f -c -m release --target_minver=14.0 --CROSSDESK_VERSION=1.4.3 --USE_CUDA=false -y
 xmake b -vy crossdesk
@@ -76,9 +76,9 @@ The current CI sets macOS 14.0 as the minimum target for both Intel and Apple Si
 
 The scripts create an `.app` and `.pkg` containing the Slint runtime. Release updates can normally retain Screen Recording, Accessibility and other grants when they use Developer ID signing from the same team, the same bundle ID and compatible code signing requirements. Use a consistent application path when testing host functionality.
 
-Developer ID installers inspect the old app in `preinstall`. For unsigned or ad-hoc builds, they atomically record a migration marker at `/Library/Application Support/CrossDesk/permission-migration.json` on the target volume. After installation, quit the old app and launch the new version. The Developer ID app migrates Accessibility and Screen Recording in the background for the current user. The marker also supports offline target volumes and users who log in later.
+Developer ID installers inspect the old app in `preinstall`. For unsigned or ad-hoc builds, they atomically record a migration marker at `/Library/Application Support/NovaForge Remote/permission-migration.json` on the target volume. After installation, quit the old app and launch the new version. The Developer ID app migrates Accessibility and Screen Recording in the background for the current user. The marker also supports offline target volumes and users who log in later.
 
-Per-service progress is stored in `~/Library/Application Support/CrossDesk/PermissionMigration/progress.json` for each user. Completed services and valid grants are preserved. Failed or interrupted services can be retried from **Settings → System permissions → Retry migration**. Choose **Later** to continue using the app while migration is running or needs attention. Affected host features become available after authorization. Failure to record the installer marker is logged and installation continues. For stale grants from earlier installations or changes between certificate signing identities, see [macOS permission repair](FAQ.md#repair-macos-permissions).
+Per-service progress is stored in `~/Library/Application Support/NovaForge Remote/PermissionMigration/progress.json` for each user. Completed services and valid grants are preserved. Failed or interrupted services can be retried from **Settings → System permissions → Retry migration**. Choose **Later** to continue using the app while migration is running or needs attention. Affected host features become available after authorization. Failure to record the installer marker is logged and installation continues. For stale grants from earlier installations or changes between certificate signing identities, see [macOS permission repair](FAQ.md#repair-macos-permissions).
 
 ### Developer ID signing and notarization
 
@@ -172,7 +172,7 @@ below selects it explicitly.
 Clone the submodules and build a release binary:
 
 ```bash
-git clone --recurse-submodules https://github.com/kunkundi/crossdesk.git
+git clone --recurse-submodules https://github.com/231ljk/NovaForge-Remote.git
 cd crossdesk
 
 # Run this when the repository has already been cloned
@@ -182,7 +182,7 @@ xmake f -c -m release --CROSSDESK_VERSION=1.4.3 --USE_CUDA=false --toolchain=gcc
 xmake b -vy crossdesk
 ```
 
-Use `--toolchain=gcc-10` so that both CrossDesk and third-party packages such
+Use `--toolchain=gcc-10` so that both NovaForge Remote and third-party packages such
 as libyuv, which xmake builds during configuration, use GCC 10. Specifying only
 `--cc`/`--cxx` may still let dependency builds fall back to the system
 `/bin/cc` and `/bin/c++`. Keep `-c` when switching compilers to clear the old
@@ -217,7 +217,7 @@ Build a Debian package after compiling a release binary on the matching architec
 Each packaging run uses the same compiled application to create the standard `crossdesk-linux-<arch>-<version>.deb` and `crossdesk-virtual-desktop-xfce-linux-<arch>-<version>.deb`. Both contain the complete application; only the latter requires Xvfb, Xfce and D-Bus session tools. Building and packaging need none of these optional runtime components. To run a complete virtual desktop from source, install them as described in [headless operation](HEADLESS_EN.md). The build image and CI can retain them for testing.
 
 The package scripts install the shared Slint runtime in the private `/usr/lib/crossdesk` directory, so users do not need to install `libslint_cpp.so` separately. The package-managed `package-name` file beside it identifies the update download variant without changing user settings.
-PipeWire is not a mandatory runtime dependency. CrossDesk detects the host's
+PipeWire is not a mandatory runtime dependency. NovaForge Remote detects the host's
 PipeWire 0.3 runtime dynamically and can still use X11 capture (and DRM when
 enabled at build time) when it is unavailable.
 
@@ -228,7 +228,7 @@ enabled at build time) when it is unavailable.
 --USE_WAYLAND=true/false: Enable Wayland/PipeWire capture on Linux, disabled by default
 --USE_DRM=true/false: Enable DRM capture on Linux, disabled by default
 --CROSSDESK_PORTABLE=true/false: Build the portable variant, disabled by default
---CROSSDESK_VERSION=xxx: Set the CrossDesk version
+--CROSSDESK_VERSION=xxx: Set the NovaForge Remote version
 --CROSSDESK_UPDATE_PUBLIC_KEY=xxx: Optional Ed25519 update verification key, 64 lowercase hex characters; empty by default, disabling in-app update installation
 --MINIRTC_ENABLE_AOM=true/false: Build the optional libaom backend, disabled by default. AV1 software fallback uses SVT-AV1 and dav1d.
 

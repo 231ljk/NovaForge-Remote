@@ -1,4 +1,4 @@
-# 更新 CrossDesk
+# 更新 NovaForge Remote
 
 [返回首页](../README_ZH.md) · [设置与更新](USER_GUIDE.md#settings) · [构建与发布](#升级器构建与发布)
 
@@ -9,7 +9,7 @@
 1. 保存远端正在编辑的内容，等待文件传输完成。安装过程会中断连接。
 2. 点击 **安装更新** 并确认，等待下载及校验完成。
 3. 按操作系统提示提供安装授权。
-4. 安装完成后等待 CrossDesk 重新打开，在“关于”中确认版本，再重新连接远端。
+4. 安装完成后等待 NovaForge Remote 重新打开，在“关于”中确认版本，再重新连接远端。
 
 macOS / Linux 在准备阶段取消授权会保留原程序和连接。下载或校验失败时不会关闭主程序，可检查网络后重试。
 
@@ -21,7 +21,7 @@ macOS / Linux 在准备阶段取消授权会保留原程序和连接。下载或
 - 安装位置不受应用内更新支持。
 - 当前发布包没有可用的签名更新信息，或校验未通过。
 
-从 [官网](https://www.crossdesk.cn/) 或 [GitHub Releases](https://github.com/kunkundi/crossdesk/releases) 下载与你的系统和架构匹配的完整安装包，关闭 CrossDesk 后安装。保留原有安装类型；Linux 普通版和虚拟桌面版按实际用途选择。
+从 [官网](https://231ljk.github.io/NovaForge-Studio/) 或 [GitHub Releases](https://github.com/231ljk/NovaForge-Remote/releases) 下载与你的系统和架构匹配的完整安装包，关闭 NovaForge Remote 后安装。保留原有安装类型；Linux 普通版和虚拟桌面版按实际用途选择。
 
 ## 各平台注意事项
 
@@ -29,7 +29,7 @@ macOS / Linux 在准备阶段取消授权会保留原程序和连接。下载或
 | --- | --- |
 | Windows 安装版 | 使用完整安装包更新主程序、服务及辅助程序；需要管理员授权 |
 | Windows 便携版 | 下载并解压完整便携包；若注册过服务，还需更新服务指向的目录，见 [服务管理](USER_GUIDE.md#windows-service-development-update) |
-| macOS | 应用内安装支持 `/Applications/CrossDesk.app`；其他位置使用 PKG 手动安装 |
+| macOS | 应用内安装支持 `/Applications/NovaForge Remote.app`；其他位置使用 PKG 手动安装 |
 | Linux | DEB 安装版需要系统授权组件和可用的包管理器；更新会按已安装类型选择普通包或虚拟桌面包 |
 | iOS / iPadOS | 从 App Store 更新；自行签名的应用按原签名方式重新安装 |
 | Android / HarmonyOS | 按应用或发布页面提供的入口下载，沿用兼容的签名方式安装 |
@@ -42,8 +42,8 @@ Linux 自行配置了 systemd 或其他进程守护时，先停止相应服务�
 | --- | --- |
 | 无法下载或校验失败 | 检查网络、系统时间及下载来源，重试或手动下载官方完整包 |
 | 请求授权但未继续 | 确认系统授权窗口；Linux 检查桌面授权代理是否可用 |
-| 提示程序仍在运行 | 退出其他用户会话中的 CrossDesk，并停止自行配置的守护服务后重试 |
-| 安装后未自动打开 | 手动启动 CrossDesk；仍失败时用完整安装包修复安装 |
+| 提示程序仍在运行 | 退出其他用户会话中的 NovaForge Remote，并停止自行配置的守护服务后重试 |
+| 安装后未自动打开 | 手动启动 NovaForge Remote；仍失败时用完整安装包修复安装 |
 | 更新后锁屏输入不可用 | 确认 Windows 主程序、服务和会话辅助程序来自同一版本 |
 | 仅构建日期不同却不提示更新 | 更新按数字版本及补丁号比较，仅日期变化不会触发升级 |
 
@@ -151,17 +151,17 @@ xmake b crossdesk
 
 签名覆盖 `payload` 字符串的原始 UTF-8 字节；客户端先验签，再解析。
 签名包含版本、平台、包名、下载地址、大小和哈希，避免下载记录被互换。
-仅允许 `https://downloads.crossdesk.cn/` 下与版本和平台匹配的包名，
+仅允许 `https://downloads.231ljk.github.io/NovaForge-Studio/` 下与版本和平台匹配的包名，
 禁止下载重定向，包大小上限为 2 GiB，禁止同版本安装及降级。
 便携包和移动端包不会获得此自动安装入口。
 
 ## 平台边界
 
 - Windows：安装目录必须匹配 HKLM 卸载记录中的 `InstallLocation`。
-  停止 CrossDesk 服务并等待其退出；确认同一路径的主程序全部结束后，
+  停止 NovaForge Remote 服务并等待其退出；确认同一路径的主程序全部结束后，
   以 `/S /CROSSDESK_UPDATE /D=...` 调用 NSIS。升级模式不按进程名强杀
   程序，且由升级器负责重启。原先运行的服务会尝试恢复。
-- macOS：支持 `/Applications/CrossDesk.app`，通过系统授权调用
+- macOS：支持 `/Applications/NovaForge Remote.app`，通过系统授权调用
   `/usr/sbin/installer` 安装 PKG。其他安装位置使用手动下载。
   升级器只能依赖系统动态库，打包时验证这一点。
 - Linux：支持 `/usr/lib/crossdesk/crossdesk-bin`，根据 `package-name`

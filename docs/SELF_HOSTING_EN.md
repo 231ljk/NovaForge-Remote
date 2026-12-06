@@ -2,21 +2,21 @@
 
 [Back to README](../README.md) · [中文](SELF_HOSTING.md)
 
-Signaling and TURN deployment are maintained in [CrossDesk Server](https://github.com/kunkundi/crossdesk-server). Use matching server configuration files from the same release. This guide focuses on deployment entry points and the current client UI.
+Signaling and TURN deployment are maintained in [NovaForge Remote Server](https://github.com/231ljk/NovaForge-Remote-server). Use matching server configuration files from the same release. This guide focuses on deployment entry points and the current client UI.
 
-Using the public CrossDesk service does not require deploying a server. Continue here if you want both devices to use your own service. Update the server before upgrading to clients that require device identity authentication, then configure both ends with the same server address and port.
+Using the public NovaForge Remote service does not require deploying a server. Continue here if you want both devices to use your own service. Update the server before upgrading to clients that require device identity authentication, then configure both ends with the same server address and port.
 
 ## 1. Deploy the server
 
 These steps target a Linux server with Docker Engine and the Compose plugin installed. Confirm that `docker compose version` works. The current Compose deployment uses host networking and runs signaling and Coturn separately.
 
-Follow the [server deployment guide](https://github.com/kunkundi/crossdesk-server#运行服务). Download `compose.yaml` and `env.example` from its [Releases](https://github.com/kunkundi/crossdesk-server/releases) into one directory and run there:
+Follow the [server deployment guide](https://github.com/231ljk/NovaForge-Remote-server#运行服务). Download `compose.yaml` and `env.example` from its [Releases](https://github.com/231ljk/NovaForge-Remote-server/releases) into one directory and run there:
 
 ```bash
 cp env.example .env
 ```
 
-Edit `.env` in a text editor and complete these values before starting the services. The repository also provides an [environment example](https://github.com/kunkundi/crossdesk-server/blob/admin-dashboard/.env.example).
+Edit `.env` in a text editor and complete these values before starting the services. The repository also provides an [environment example](https://github.com/231ljk/NovaForge-Remote-server/blob/admin-dashboard/.env.example).
 
 | Variable | Value |
 | --- | --- |
@@ -29,7 +29,7 @@ Edit `.env` in a text editor and complete these values before starting the servi
 | `COTURN_STATELESS_NONCE_SECRET` | A separately generated, persistent nonce secret |
 | `CROSSDESK_DATA_DIR` / `CROSSDESK_LOG_DIR` | Persistent data, certificate, and log locations |
 
-Generate each secret separately with `openssl rand -hex 32`. Allow signaling TCP, relay TCP/UDP, and the selected media UDP range through the firewall and cloud security group. Mounts and networking are defined in the [official Compose file](https://github.com/kunkundi/crossdesk-server/blob/admin-dashboard/compose.yaml).
+Generate each secret separately with `openssl rand -hex 32`. Allow signaling TCP, relay TCP/UDP, and the selected media UDP range through the firewall and cloud security group. Mounts and networking are defined in the [official Compose file](https://github.com/231ljk/NovaForge-Remote-server/blob/admin-dashboard/compose.yaml).
 
 After saving the configuration, validate it and start the services:
 
@@ -60,20 +60,20 @@ Recheck the device ID after changing servers. Device identities belong to their 
 
 The signaling certificate must cover the configured hostname/IP and be trusted by the client OS. For a public CA certificate, configure the server's certificate chain as instructed by the server project. For a self-signed deployment, trust the root certificate belonging to your own server.
 
-The default certificate generator includes only `EXTERNAL_IP` in the certificate's subject alternative name. Use that IP in the client, or supply a certificate covering your custom domain. The startup script reuses existing certificates across image upgrades and IP changes in `.env`. If iOS rejects a 3650-day server certificate from the old generator, replace it and trust the new root on each device. [Server certificate replacement steps](https://github.com/kunkundi/crossdesk-server/blob/HEAD/docs/DEPLOYMENT_EN.md#certificate-rotation)
+The default certificate generator includes only `EXTERNAL_IP` in the certificate's subject alternative name. Use that IP in the client, or supply a certificate covering your custom domain. The startup script reuses existing certificates across image upgrades and IP changes in `.env`. If iOS rejects a 3650-day server certificate from the old generator, replace it and trust the new root on each device. [Server certificate replacement steps](https://github.com/231ljk/NovaForge-Remote-server/blob/HEAD/docs/DEPLOYMENT_EN.md#certificate-rotation)
 
-Default certificates are stored in the data directory's `certs/` folder. Copy your server's `api.crossdesk.cn_root.crt` to the client and run the relevant command. Do not trust a root certificate from an unknown source.
+Default certificates are stored in the data directory's `certs/` folder. Copy your server's `api.231ljk.github.io/NovaForge-Studio_root.crt` to the client and run the relevant command. Do not trust a root certificate from an unknown source.
 
 **Windows — administrator PowerShell:**
 
 ```powershell
-certutil -addstore "Root" "C:\path\to\api.crossdesk.cn_root.crt"
+certutil -addstore "Root" "C:\path\to\api.231ljk.github.io/NovaForge-Studio_root.crt"
 ```
 
 **Ubuntu / Debian:**
 
 ```bash
-sudo cp /path/to/api.crossdesk.cn_root.crt /usr/local/share/ca-certificates/
+sudo cp /path/to/api.231ljk.github.io/NovaForge-Studio_root.crt /usr/local/share/ca-certificates/
 sudo update-ca-certificates
 ```
 
@@ -81,14 +81,14 @@ sudo update-ca-certificates
 
 ```bash
 sudo security add-trusted-cert -d -r trustRoot \
-  -k /Library/Keychains/System.keychain /path/to/api.crossdesk.cn_root.crt
+  -k /Library/Keychains/System.keychain /path/to/api.231ljk.github.io/NovaForge-Studio_root.crt
 ```
 
 Reopen the client afterwards. Self-signed certificates still support encryption; correct root trust and hostname verification are required.
 
 ## 4. Web and iOS
 
-- **Web:** configure your signaling endpoint following the [Web Client project](https://github.com/kunkundi/crossdesk-web-client). The browser must trust its certificate; do not disable TLS verification to work around certificate errors.
+- **Web:** configure your signaling endpoint following the [Web Client project](https://github.com/231ljk/NovaForge-Remote-web-client). The browser must trust its certificate; do not disable TLS verification to work around certificate errors.
 - **iOS:** enter the signaling host, signaling port, and STUN/TURN port under **Settings → Server**, then apply. After manually installing the root certificate profile, open **Settings → General → About → Certificate Trust Settings** on the device and enable full trust for that root.
 
 ## Troubleshooting order
@@ -98,4 +98,4 @@ Reopen the client afterwards. Self-signed certificates still support encryption;
 - **P2P failed:** check the relay setting, Coturn status, relay/media ports, and compatibility between client and server versions.
 - **Environment changes ignored:** run `sudo docker compose up -d` from the configuration directory. Restarting existing containers alone does not apply changed environment variables.
 
-See the [server maintenance documentation](https://github.com/kunkundi/crossdesk-server) for logs, backups, and migration.
+See the [server maintenance documentation](https://github.com/231ljk/NovaForge-Remote-server) for logs, backups, and migration.

@@ -34,7 +34,7 @@ public final class RemoteSessionService extends Service {
             return true;
         } catch (RuntimeException error) {
             current = null;
-            Log.w("CrossDesk", "Background session service could not start", error);
+            Log.w("NovaForge Remote", "Background session service could not start", error);
             return false;
         }
     }
@@ -52,7 +52,7 @@ public final class RemoteSessionService extends Service {
         super.onCreate(); running = this;
         getSystemService(NotificationManager.class).createNotificationChannel(
                 new NotificationChannel(CHANNEL, L10n.tr("远程连接"), NotificationManager.IMPORTANCE_LOW));
-        wakeLock = getSystemService(PowerManager.class).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "CrossDesk:RemoteSession");
+        wakeLock = getSystemService(PowerManager.class).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "NovaForge Remote:RemoteSession");
         wakeLock.setReferenceCounted(false);
     }
     @Override public int onStartCommand(Intent intent, int flags, int startId) {
@@ -67,7 +67,7 @@ public final class RemoteSessionService extends Service {
             else startForeground(NOTIFICATION, notification);
             update();
         } catch (RuntimeException error) {
-            Log.w("CrossDesk", "Background session foreground promotion failed", error);
+            Log.w("NovaForge Remote", "Background session foreground promotion failed", error);
             value.finish(L10n.tr("后台保活未能启动，请保持应用在前台后重新连接"));
         }
         return START_NOT_STICKY;
@@ -80,7 +80,7 @@ public final class RemoteSessionService extends Service {
                 .setData(android.net.Uri.parse("crossdesk-session:" + owned.token)).putExtra("session", owned.token);
         PendingIntent stop = PendingIntent.getService(this, 1, stopIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         return new Notification.Builder(this, CHANNEL).setSmallIcon(R.drawable.ic_remote_session)
-                .setContentTitle(L10n.tr("CrossDesk 远程连接"))
+                .setContentTitle(L10n.tr("NovaForge Remote 远程连接"))
                 .setContentText(owned.background ? L10n.tr("后台保持连接，点按返回远程桌面") : L10n.tr("已启用后台保活，切换应用可继续保持连接"))
                 .setContentIntent(open).setOngoing(true).setOnlyAlertOnce(true).setShowWhen(false)
                 .setCategory(Notification.CATEGORY_SERVICE).setVisibility(Notification.VISIBILITY_PRIVATE)

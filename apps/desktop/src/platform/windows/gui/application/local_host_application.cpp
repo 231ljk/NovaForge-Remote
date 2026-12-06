@@ -144,7 +144,7 @@ void GuiApplication::PollHostPresence(uint64_t now) {
   if (!host_presence_worker_) {
     host_presence_worker_ = std::make_unique<ServiceQueryWorker>([](const std::string&) {
       ServiceQueryResult result;
-      result.response = QueryCrossDeskService("host-presence", 500);
+      result.response = QueryNovaForgeRemoteService("host-presence", 500);
       return result;
     });
   }

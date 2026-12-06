@@ -1,14 +1,14 @@
 {
-  "name": "@chunkdash/crossdesk-mcp",
+  "name": "@novaforge/remote-mcp",
   "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Local CrossDesk MCP tools and remote desktop panels",
+  "description": "Local NovaForge Remote MCP tools and remote desktop panels",
   "license": "GPL-3.0-only",
   "author": "DI JUNKUN",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kunkundi/crossdesk.git",
+    "url": "git+https://github.com/231ljk/NovaForge-Remote.git",
     "directory": "apps/mcp"
   },
   "engines": {

@@ -690,8 +690,8 @@ bool LegacyAutostartEnabled(const CSimpleIniA& ini) {
 }
 
 bool MigrateLoginEntry(bool restore_missing) {
-  return platform::MigrateLegacyAutostart("CrossDesk") &&
-         (!restore_missing || IsAutostartEnabled("CrossDesk") || EnableAutostart("CrossDesk"));
+  return platform::MigrateLegacyAutostart("NovaForge Remote") &&
+         (!restore_missing || IsAutostartEnabled("NovaForge Remote") || EnableAutostart("NovaForge Remote"));
 }
 }  // namespace
 
@@ -748,12 +748,12 @@ int ConfigCenter::SetAutostart(bool enabled) {
   std::string error;
   return SetAutostart(enabled, error);
 #else
-  const bool previous = IsAutostartEnabled("CrossDesk");
+  const bool previous = IsAutostartEnabled("NovaForge Remote");
   const auto configure = [](bool value) {
-    return value ? EnableAutostart("CrossDesk") : DisableAutostart("CrossDesk");
+    return value ? EnableAutostart("NovaForge Remote") : DisableAutostart("NovaForge Remote");
   };
 #if defined(__APPLE__) || (defined(__linux__) && !defined(__OHOS__))
-  if (enabled && previous && !platform::MigrateLegacyAutostart("CrossDesk")) {
+  if (enabled && previous && !platform::MigrateLegacyAutostart("NovaForge Remote")) {
     LOG_ERROR("Failed to migrate the existing autostart entry");
     return -1;
   }
@@ -1081,7 +1081,7 @@ bool ConfigCenter::IsEnableAutostart() const {
 #elif defined(__linux__) && !defined(__OHOS__)
   // Uninstalling or desktop startup settings can remove the registration while
   // leaving config.ini intact. Report the actual entry, not the saved intent.
-  return IsAutostartEnabled("CrossDesk");
+  return IsAutostartEnabled("NovaForge Remote");
 #else
   return enable_autostart_;
 #endif

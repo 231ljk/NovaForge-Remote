@@ -589,7 +589,7 @@ MiniRtcParams MakeParams(const RTCState &state, const std::string &user_id,
 + (nullable NSDictionary<NSString *, NSString *> *)deviceTrustInfoForDeviceID:(NSString *)deviceID {
   try {
     auto trust = LoadDeviceTrustIdentity();
-    auto pairing = trust->PairingInfo(BaseIdentity(deviceID.UTF8String ?: ""), "CrossDesk iOS");
+    auto pairing = trust->PairingInfo(BaseIdentity(deviceID.UTF8String ?: ""), "NovaForge Remote iOS");
     return @{@"pairing": [NSString stringWithUTF8String:pairing.c_str()],
              @"fingerprint": [NSString stringWithUTF8String:trust->Fingerprint().c_str()]};
   } catch (const std::exception&) { return nil; }
@@ -1034,7 +1034,7 @@ MiniRtcParams MakeParams(const RTCState &state, const std::string &user_id,
   // mouse stream.
 #if DEBUG
   if (action != CrossDeskPointerActionMove) {
-    NSLog(@"CrossDesk pointer action=%ld normalized=(%.5f, %.5f)",
+    NSLog(@"NovaForge Remote pointer action=%ld normalized=(%.5f, %.5f)",
           static_cast<long>(action), x, y);
   }
 #endif
@@ -1323,7 +1323,7 @@ MiniRtcParams MakeParams(const RTCState &state, const std::string &user_id,
   const BOOL has_error = status != errSecSuccess;
   if (has_error) {
     // Log only the OSStatus, never an account, credential or Keychain payload.
-    NSLog(@"CrossDesk identity Keychain operation failed (%d)", (int)status);
+    NSLog(@"NovaForge Remote identity Keychain operation failed (%d)", (int)status);
   }
   DispatchMain(^{
     id<CrossDeskRTCBridgeDelegate> delegate = self.delegate;
@@ -1871,7 +1871,7 @@ MiniRtcParams MakeParams(const RTCState &state, const std::string &user_id,
                                     ? static_cast<double>(luma_total) /
                                           static_cast<double>(luma_samples)
                                     : 0.0;
-    NSLog(@"CrossDesk first-frame luma min=%u max=%u average=%.1f",
+    NSLog(@"NovaForge Remote first-frame luma min=%u max=%u average=%.1f",
           minimum_luma, maximum_luma, average_luma);
   }
 
@@ -1930,7 +1930,7 @@ MiniRtcParams MakeParams(const RTCState &state, const std::string &user_id,
     if (!latest_buffer) return;
     const uint64_t frame_count = ++self->_receivedVideoFrames;
     if (frame_count == 1 || frame_count % 300 == 0) {
-      NSLog(@"CrossDesk delivered latest frame %llu (%ld x %ld)",
+      NSLog(@"NovaForge Remote delivered latest frame %llu (%ld x %ld)",
             static_cast<unsigned long long>(frame_count), (long)latest_width,
             (long)latest_height);
     }
@@ -1988,7 +1988,7 @@ MiniRtcParams MakeParams(const RTCState &state, const std::string &user_id,
         if (![self isControllerGenerationActive:generation] || !self->_state->controller_peer ||
             !self->_state->trust) return;
         auto proof = self->_state->trust->ChallengeResponse(challenge,
-            self->_state->identity_base, "CrossDesk iOS");
+            self->_state->identity_base, "NovaForge Remote iOS");
         if (proof && !proof->empty())
           MiniRtcSendReliableDataFrame(self->_state->controller_peer, proof->data(), proof->size(), kControlStream);
       });

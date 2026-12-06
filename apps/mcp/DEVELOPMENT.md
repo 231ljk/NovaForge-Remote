@@ -1,4 +1,4 @@
-# CrossDesk MCP 构建与集成
+# NovaForge Remote MCP 构建与集成
 
 本文介绍源码构建、宿主接入、工具接口、媒体传输和打包发布。安装与日常操作见 [MCP 使用指南](README.md)。
 
@@ -6,7 +6,7 @@
 
 ## 版本与依赖
 
-CLI、MCP 包 `@chunkdash/crossdesk-mcp` 和内置 DSH 插件共用版本，当前均为 0.2.0，MCP 原生依赖也固定为 0.2.0。使用[版本脚本](../../docs/VERSIONING.md)修改任一工具版本会同步整个分组。源码版本和本地打包不代表版本已经发布到 npm；内含原生程序的平台安装包可独立分发。
+CLI、MCP 包 `@novaforge/remote-mcp` 和内置 DSH 插件共用版本，当前均为 0.2.0，MCP 原生依赖也固定为 0.2.0。使用[版本脚本](../../docs/VERSIONING.md)修改任一工具版本会同步整个分组。源码版本和本地打包不代表版本已经发布到 npm；内含原生程序的平台安装包可独立分发。
 
 当前提供 31 个模型工具和 11 个 MCP Apps 面板专用接口。本机 MCP 接入使用 stdio，不提供 MCP Streamable HTTP 或通用远程 shell 工具。控制端原生 CLI、被控端和信令服务器需要支持对应自动化协议。
 
@@ -15,7 +15,7 @@ CLI、MCP 包 `@chunkdash/crossdesk-mcp` 和内置 DSH 插件共用版本，当�
 先克隆包含子模块的源码，在仓库根目录构建原生程序（已有工作区可保留原有桌面构建选项）：
 
 ```sh
-git clone --recurse-submodules https://github.com/kunkundi/crossdesk.git
+git clone --recurse-submodules https://github.com/231ljk/NovaForge-Remote.git
 cd crossdesk
 ```
 
@@ -42,8 +42,8 @@ Windows、Linux、x64 或 Debug 构建使用自己的实际产物路径。`--nat
 
 | 项目 | 本地安装包 | 源码构建 |
 | --- | --- | --- |
-| MCP 入口 | `<安装目录>/node_modules/@chunkdash/crossdesk-mcp/dist/main.js` | `<工程目录>/apps/mcp/dist/main.js` |
-| DSH 插件目录 | `<安装目录>/node_modules/@chunkdash/crossdesk-mcp`（也可直接安装 `.tgz`） | `<工程目录>/apps/mcp` |
+| MCP 入口 | `<安装目录>/node_modules/@novaforge/remote-mcp/dist/main.js` | `<工程目录>/apps/mcp/dist/main.js` |
+| DSH 插件目录 | `<安装目录>/node_modules/@novaforge/remote-mcp`（也可直接安装 `.tgz`） | `<工程目录>/apps/mcp` |
 | 原生程序 | 平台包内置，通用包使用固定版本平台依赖，或显式指定路径 | 显式指定构建产物路径 |
 
 服务启动不连接远端、不打开浏览器；Agent 调用打开或连接工具后才进入授权与连接流程。
@@ -93,7 +93,7 @@ DSH 源码位于 `integrations/deepseek-harness/src/`：`plugin.js` 管理原生
 
 ## 通用包与原生依赖
 
-平台包下载与安装见 [安装指南](README.md#install-package)。如果使用不内含原生程序的通用包，例如 `chunkdash-crossdesk-mcp-0.2.0.tgz`，在固定目录安装。可在 [Build MCP 工作流](https://github.com/kunkundi/crossdesk/actions/workflows/build-mcp.yml) 的成功运行中查找 `mcp-package` 产物；Actions 下载件是外层 ZIP，先解压，再将其中的 `.tgz` 交给 npm；不要把 ZIP 直接交给 npm。没有可用安装包时，使用 [源码构建](#从源码运行)。
+平台包下载与安装见 [安装指南](README.md#install-package)。如果使用不内含原生程序的通用包，例如 `novaforge-remote-mcp-0.2.0.tgz`，在固定目录安装。可在 [Build MCP 工作流](https://github.com/231ljk/NovaForge-Remote/actions/workflows/build-mcp.yml) 的成功运行中查找 `mcp-package` 产物；Actions 下载件是外层 ZIP，先解压，再将其中的 `.tgz` 交给 npm；不要把 ZIP 直接交给 npm。没有可用安装包时，使用 [源码构建](#从源码运行)。
 
 macOS / Linux：
 
@@ -101,8 +101,8 @@ macOS / Linux：
 mkdir -p "$HOME/crossdesk-mcp"
 cd "$HOME/crossdesk-mcp"
 npm init -y
-npm install /absolute/path/chunkdash-crossdesk-mcp-0.2.0.tgz
-node node_modules/@chunkdash/crossdesk-mcp/dist/main.js --help
+npm install /absolute/path/novaforge-remote-mcp-0.2.0.tgz
+node node_modules/@novaforge/remote-mcp/dist/main.js --help
 ```
 
 Windows PowerShell：
@@ -111,23 +111,23 @@ Windows PowerShell：
 New-Item -ItemType Directory -Force "$env:USERPROFILE/crossdesk-mcp"
 Set-Location "$env:USERPROFILE/crossdesk-mcp"
 npm init -y
-npm install "C:/Downloads/chunkdash-crossdesk-mcp-0.2.0.tgz"
-node node_modules/@chunkdash/crossdesk-mcp/dist/main.js --help
+npm install "C:/Downloads/novaforge-remote-mcp-0.2.0.tgz"
+node node_modules/@novaforge/remote-mcp/dist/main.js --help
 ```
 
 安装包已经包含页面和 DSH 插件构建产物，无需再执行 `npm run build`。从 CLI 构建工作流取得的 `crossdesk-mcp-<平台>` 产物还内含对应平台的原生 CLI，安装这类包无需另装 CLI；以下补充步骤只针对不带原生程序的通用 `mcp-package`。安装通用包时保留 optional dependencies：包会尝试安装固定版本的平台原生依赖，支持 macOS arm64/x64、glibc Linux arm64/x64 和 Windows x64。MCP 和原生包使用相同版本，以下示例为 0.2.0；如果对应原生包尚未发布或下载失败，需要在**同一安装目录**安装维护者提供的对应平台包，例如 macOS arm64：
 
 ```sh
-npm install /absolute/path/chunkdash-crossdesk-cli-darwin-arm64-0.2.0.tgz
+npm install /absolute/path/novaforge-remote-cli-darwin-arm64-0.2.0.tgz
 ```
 
 也可在下文宿主配置中添加 `--native-binary`，指向已经构建好的兼容 `crossdesk-cli` 可执行文件（Windows 为 `.exe`）。全局安装 CLI 不会被 MCP 自动发现：未指定路径时先使用包内对应平台的原生程序，否则解析固定版本的平台依赖，不搜索 PATH。`--help` 仅验证 Node 入口；普通 stdio 服务在连接时检查原生协议，DSH 合并插件则在启动时提前检查。
 
-如果使用 npm 仓库，先确认所需版本已发布，再将上述安装命令替换为 `npm install @chunkdash/crossdesk-mcp@<已发布版本>`；仓库里的版本号不代表 npm 上已有该包。
+如果使用 npm 仓库，先确认所需版本已发布，再将上述安装命令替换为 `npm install @novaforge/remote-mcp@<已发布版本>`；仓库里的版本号不代表 npm 上已有该包。
 
 ## 用户连接流程
 
-1. 对 Agent 说“打开 CrossDesk”。`crossdesk_open` 创建 `view_id`，返回面板选择和等待用户状态。
+1. 对 Agent 说“打开 NovaForge Remote”。`crossdesk_open` 创建 `view_id`，返回面板选择和等待用户状态。
 2. 在面板选择已保存设备，或输入 9 位设备 ID；密码填写在面板里。可选择仅查看或允许 Agent 控制。
 3. “保存设备”“记住密码”“允许以后自动连接”分别控制设备簿、系统凭据库、持久权限。后两项要求保存设备，默认均关闭。保存密码不自动授予控制权限。
 4. 有待执行的远程任务时，Agent 在打开面板后立即调用 `crossdesk_get_session({view_id, wait_ms: 25000})` 等待连接。连接就绪后，工具直接返回会话 ID 和权限状态，Agent 继续任务；用户无需回到对话发送连接确认，也无需点击继续按钮。浏览器和 Apps 面板使用同一流程。
@@ -175,7 +175,7 @@ crossdesk-mcp view --view <view_id> --config-dir <相同的配置目录>
 
 浏览器及 Apps 的实时视频光标会以 60–140 毫秒的短缓动追踪最新坐标，动画独立于视频帧刷新；连续位置更新从当前显示位置接续，不排队回放旧轨迹。首次显示、连接代际或显示几何变化时直接定位，隐藏或停止播放时取消动画，并遵守系统的“减少动态效果”设置。平滑效果只作用于页面提示光标，原生鼠标输入及点击坐标不受影响，因此不表示远端鼠标实际经过了补间路径。
 
-实时视频光标采用 CrossDesk 主色（`#3564e3`）的圆角箭头、白色描边和同色柔光，与客户端及页面配色一致。移动时尖端朝向页面上实际移动的方向，以尖端为旋转锚点；方向按画面像素计算，适配宽屏与竖屏。停止后保留最后朝向，忽略小于半个 CSS 像素的位移对朝向的影响；首次显示及连接、显示几何变化时恢复默认朝向。
+实时视频光标采用 NovaForge Remote 主色（`#3564e3`）的圆角箭头、白色描边和同色柔光，与客户端及页面配色一致。移动时尖端朝向页面上实际移动的方向，以尖端为旋转锚点；方向按画面像素计算，适配宽屏与竖屏。停止后保留最后朝向，忽略小于半个 CSS 像素的位移对朝向的影响；首次显示及连接、显示几何变化时恢复默认朝向。
 
 Apps 资源为 `ui://crossdesk/viewer.html`，工具只在允许使用 Apps 且当前请求支持时暴露 UI 元数据和面板专用接口。页面回报 `crossdesk_ui_ready` 后才标记就绪；10 秒未回报显示 `not_confirmed`，不自动弹第二个浏览器。用户明确要求回退时调用 `crossdesk_open_browser`；该工具不附带 Apps 元数据，`apps`/`off` 策略拒绝覆盖。
 
@@ -183,7 +183,7 @@ Apps 资源为 `ui://crossdesk/viewer.html`，工具只在允许使用 Apps 且�
 
 页面以 Agent 会话监看为中心：首次连接显示授权卡片，连接后远程画面占满可用区域，设备、权限和恢复设置收进「会话详情」抽屉。工具栏显示设备与实际控制状态，仅在具有控制授权时保留「暂停 Agent / 恢复 Agent」；本面板人工接管时改为「交还 Agent」。画面放大、人工接管、声音与音量、断开连接收进「会话选项」，仅查看会话不显示人工接管入口。等待系统解锁时显示独立提示及密码入口，关闭解锁弹窗后仍可再次打开。状态区分仅查看、控制已启用、已暂停、人工接管和恢复连接，不将控制权限解释为 Agent 正在执行任务。
 
-页面标题为 CrossDesk MCP，页内使用 CrossDesk 正式标志和名称。配色与桌面客户端的 WorkbenchStyle / ButtonStyle 一致，采用浅蓝灰底色、蓝色主操作、6 像素控件圆角及 12 像素卡片圆角；工具栏按钮统一为 32 像素高，图标按钮保留可访问名称与悬停提示。布局填满浏览器或宿主面板的可用宽高，远程画面保持原比例缩放，底部集中显示视频状态、分辨率和帧率；授权卡片在高度不足时独立滚动，窄侧栏沿用相同的监看布局。「放大画面」隐藏页眉并缩小外边距；退出菜单、详情和非人工接管状态下的放大模式支持 Esc。界面资源均可离线使用，保存设备与持久授权仍由用户分别选择。
+页面标题为 NovaForge Remote MCP，页内使用 NovaForge Remote 正式标志和名称。配色与桌面客户端的 WorkbenchStyle / ButtonStyle 一致，采用浅蓝灰底色、蓝色主操作、6 像素控件圆角及 12 像素卡片圆角；工具栏按钮统一为 32 像素高，图标按钮保留可访问名称与悬停提示。布局填满浏览器或宿主面板的可用宽高，远程画面保持原比例缩放，底部集中显示视频状态、分辨率和帧率；授权卡片在高度不足时独立滚动，窄侧栏沿用相同的监看布局。「放大画面」隐藏页眉并缩小外边距；退出菜单、详情和非人工接管状态下的放大模式支持 Esc。界面资源均可离线使用，保存设备与持久授权仍由用户分别选择。
 
 首次打开使用 URL fragment 中的短期一次性 bootstrap，页面立即清除 fragment，并换取 HttpOnly/SameSite cookie 和 CSRF 令牌。原始 bootstrap 不进入工具结果；`browser_url` 不含配对凭据，`browser_launch_url` 则是短期配对入口，只用于交给宿主导航，不应读取或发布。复制无凭据地址到另一浏览器不能获得会话控制权。
 
@@ -220,7 +220,7 @@ Codex 启动页位于系统临时目录的独立目录中，POSIX 权限为目�
 
 ### DeepSeek Harness 桌面侧栏
 
-Harness 桌面版的 Sidebar Browser 只接受 HTTP(S) 地址，不能打开 Codex 的 `file://` 启动页；其内置侧栏也未提供供 Agent 调用的打开工具。安装合并的 CrossDesk MCP 插件后，工具调用会自动打开当前 Harness 会话的浏览器侧栏，不需要手动点击链接。代码结构见 [DSH 集成说明](integrations/deepseek-harness/README.md)。
+Harness 桌面版的 Sidebar Browser 只接受 HTTP(S) 地址，不能打开 Codex 的 `file://` 启动页；其内置侧栏也未提供供 Agent 调用的打开工具。安装合并的 NovaForge Remote MCP 插件后，工具调用会自动打开当前 Harness 会话的浏览器侧栏，不需要手动点击链接。代码结构见 [DSH 集成说明](integrations/deepseek-harness/README.md)。
 
 完整安装与配置见 [DeepSeek Harness 用户安装与使用](README.md#install-dsh)。合并插件管理 MCP 进程和页面显示，不增加设备权限，也不会发起第二次远端连接。
 
@@ -248,12 +248,12 @@ crossdesk-mcp setup
 {
   "version": 1,
   "panel": "off",
-  "server": "api.crossdesk.cn",
+  "server": "api.231ljk.github.io/NovaForge-Studio",
   "port": 9099,
   "devices": [{
     "alias": "work-pc",
     "device_id": "123456789",
-    "server": "api.crossdesk.cn",
+    "server": "api.231ljk.github.io/NovaForge-Studio",
     "port": 9099,
     "authorization": "control",
     "credential": "environment",
@@ -497,7 +497,7 @@ npm run pack:npm -- --out-dir /absolute/path/artifacts
 
 ```sh
 native_package_dir=$(mktemp -d)
-tar -xzf /absolute/path/chunkdash-crossdesk-cli-darwin-arm64-0.2.0.tgz -C "$native_package_dir"
+tar -xzf /absolute/path/novaforge-remote-cli-darwin-arm64-0.2.0.tgz -C "$native_package_dir"
 npm run pack:npm -- --native-package-dir "$native_package_dir/package" --out-dir /absolute/path/platform-artifacts
 rm -rf "$native_package_dir"
 ```
@@ -510,7 +510,7 @@ rm -rf "$native_package_dir"
 
 ## GitHub Actions 发布到 npm
 
-[`release-mcp.yml`](../../.github/workflows/release-mcp.yml) 发布 `@chunkdash/crossdesk-mcp` 通用包，同时提供 stdio MCP 和 DSH 插件。发布过程不需要另发一个 DSH 插件包。
+[`release-mcp.yml`](../../.github/workflows/release-mcp.yml) 发布 `@novaforge/remote-mcp` 通用包，同时提供 stdio MCP 和 DSH 插件。发布过程不需要另发一个 DSH 插件包。
 
 | 操作 | 结果 |
 | --- | --- |
@@ -524,11 +524,11 @@ MCP 标签不触发独立的桌面、CLI 或重复 MCP 构建。手动运行入�
 
 ### 配置 npm 发布权限
 
-在 npm 网站打开 `@chunkdash/crossdesk-mcp` 的 **Settings → Trusted Publisher**，选择 **GitHub Actions**：
+在 npm 网站打开 `@novaforge/remote-mcp` 的 **Settings → Trusted Publisher**，选择 **GitHub Actions**：
 
 | 字段 | 值 |
 | --- | --- |
-| Organization or user | `kunkundi` |
+| Organization or user | `231ljk` |
 | Repository | `crossdesk` |
 | Workflow filename | `release-mcp.yml` |
 | Environment name | `npm` |
@@ -568,8 +568,8 @@ GitHub 仓库的 **Settings → Environments → npm** 若已限制只允许 `cl
 
 ```sh
 cd "$(mktemp -d)"
-npm view @chunkdash/crossdesk-mcp@0.2.1 version optionalDependencies --registry=https://registry.npmjs.org/
-npx --yes --registry=https://registry.npmjs.org/ @chunkdash/crossdesk-mcp@0.2.1 --help
+npm view @novaforge/remote-mcp@0.2.1 version optionalDependencies --registry=https://registry.npmjs.org/
+npx --yes --registry=https://registry.npmjs.org/ @novaforge/remote-mcp@0.2.1 --help
 ```
 
 `--help` 仅验证命令入口；完整验收还需按[用户指南](README.md)在 Codex 或 DSH 中连接已授权设备。

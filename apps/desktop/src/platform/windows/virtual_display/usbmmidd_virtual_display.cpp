@@ -130,7 +130,7 @@ bool WaitUntil(DWORD timeout_ms, Predicate predicate) {
   }
 }
 
-// The uninstaller removes the driver only when CrossDesk installed it, so a
+// The uninstaller removes the driver only when NovaForge Remote installed it, so a
 // driver the user set up for other software is left alone. The helper runs as
 // SYSTEM and the in-process path is elevated, so HKLM is writable here; a
 // failure only costs a stale device node after uninstall.
@@ -462,7 +462,7 @@ UsbmmiddPackage LocateUsbmmiddPackage() {
   UsbmmiddPackage package;
   const std::filesystem::path base = CurrentExecutableDirectory();
   if (base.empty()) return package;
-  // A 32-bit CrossDesk process can run on a 64-bit Windows installation.
+  // A 32-bit NovaForge Remote process can run on a 64-bit Windows installation.
   SYSTEM_INFO system{};
   GetNativeSystemInfo(&system);
   const auto installer_name = system.wProcessorArchitecture == PROCESSOR_ARCHITECTURE_INTEL

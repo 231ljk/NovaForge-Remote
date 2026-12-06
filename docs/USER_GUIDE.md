@@ -1,4 +1,4 @@
-# CrossDesk 使用指南
+# NovaForge Remote 使用指南
 
 [返回项目首页](../README_ZH.md) · [English](USER_GUIDE_EN.md)
 
@@ -33,9 +33,9 @@ sudo apt install "./crossdesk-virtual-desktop-xfce-linux-amd64-<version>.deb"
 
 **Linux NVIDIA 硬件加速：** amd64 预编译包的 NVIDIA 编解码路径需要兼容的显卡、驱动及其运行库（`libcuda.so.1`、`libnvidia-encode.so.1`、`libnvcuvid.so.1`），不需要安装完整的 `nvidia-cuda-toolkit` 开发工具链。请通过发行版或显卡厂商提供的方式安装匹配的驱动运行库；具体包名随发行版和驱动版本而异。新版安装包不再推荐安装 CUDA Toolkit，但不会自动移除此前已安装的组件。
 
-**macOS 首次运行：** 按应用提示，在“系统设置 → 隐私与安全性”中授予 CrossDesk **屏幕录制**（新系统可能显示为“屏幕与系统音频录制”）及 **辅助功能**权限，再按系统提示重新打开应用。前者用于捕获桌面，后者用于远程键鼠输入。
+**macOS 首次运行：** 按应用提示，在“系统设置 → 隐私与安全性”中授予 NovaForge Remote **屏幕录制**（新系统可能显示为“屏幕与系统音频录制”）及 **辅助功能**权限，再按系统提示重新打开应用。前者用于捕获桌面，后者用于远程键鼠输入。
 
-要在 CrossDesk 内查看授权状态，打开 **设置 → 常规 → 隐私保护 → 管理系统权限**。升级后仍然黑屏或无法操作键鼠时，见 [macOS 权限修复](FAQ.md#macos-有连接但黑屏或无法操作键鼠)。
+要在 NovaForge Remote 内查看授权状态，打开 **设置 → 常规 → 隐私保护 → 管理系统权限**。升级后仍然黑屏或无法操作键鼠时，见 [macOS 权限修复](FAQ.md#macos-有连接但黑屏或无法操作键鼠)。
 
 你也可以在这个弹窗查看内置虚拟麦克风的安装状态。[查看麦克风设置步骤](#macos-virtual-microphone)
 
@@ -45,14 +45,14 @@ sudo apt install "./crossdesk-virtual-desktop-xfce-linux-amd64-<version>.deb"
 
 ### 通过设备 ID 从另一台电脑连接
 
-1. **准备被控电脑。** 安装并运行 CrossDesk，切换至 ID 连接模式，等待底部显示“已连接服务器”。在左侧“本桌面”查看 **本机 ID** 和 **密码**，提供给控制端。
+1. **准备被控电脑。** 安装并运行 NovaForge Remote，切换至 ID 连接模式，等待底部显示“已连接服务器”。在左侧“本桌面”查看 **本机 ID** 和 **密码**，提供给控制端。
 2. **输入对端 ID。** 在控制端右侧“远程桌面 → 对端 ID”输入被控电脑的 **9 位 ID**，点击 **连接**。
 3. **完成密码验证。** 按弹窗输入被控电脑当前的连接密码，确认后等待远程画面出现。需要保存密码时勾选“记住密码”。
 4. **查看近期连接。** 标题旁可切换 **主控记录** 和 **被控记录**。默认打开主控记录，可重连、修改别名、管理分组或删除设备。切到被控记录可查看成功连接过本机的主控端标识和最近连接时间，IP 直连显示来源 IP。同一来源再次连接会更新这张卡片，可通过“…”菜单修改别名或删除记录。
 
-桌面控制端把记住的连接密码保存在当前系统用户的凭据库中。升级后，打开对应服务器的近期连接时，CrossDesk 会逐台迁移旧缓存中的密码。写入并回读校验成功后才清除旧密文。凭据库暂时不可用时会保留旧记录，下次加载时重试。迁移后回退到旧版本，可能需要重新输入连接密码。锁屏密码仍需在解锁弹窗中单独选择保存。
+桌面控制端把记住的连接密码保存在当前系统用户的凭据库中。升级后，打开对应服务器的近期连接时，NovaForge Remote 会逐台迁移旧缓存中的密码。写入并回读校验成功后才清除旧密文。凭据库暂时不可用时会保留旧记录，下次加载时重试。迁移后回退到旧版本，可能需要重新输入连接密码。锁屏密码仍需在解锁弹窗中单独选择保存。
 
-在 macOS 上，首次打开主窗口时，CrossDesk 会为当前用户准备一个共享钥匙串项目 `CrossDesk Saved Passwords`。如果 macOS 请求访问，选择“始终允许”，之后保存连接密码、锁屏密码或添加设备都可复用这次授权。仅在菜单栏运行时会等到主窗口打开。签名身份变化后，系统可能再次要求授权。
+在 macOS 上，首次打开主窗口时，NovaForge Remote 会为当前用户准备一个共享钥匙串项目 `NovaForge Remote Saved Passwords`。如果 macOS 请求访问，选择“始终允许”，之后保存连接密码、锁屏密码或添加设备都可复用这次授权。仅在菜单栏运行时会等到主窗口打开。签名身份变化后，系统可能再次要求授权。
 
 旧正式版缓存中的连接密码会直接迁入共享项目。使用过逐设备钥匙串开发版的用户，首次打开主窗口时会自动迁移当前服务器中可读取的旧连接密码。受独立权限保护的旧项目会保留到手动连接该设备时，再由 macOS 请求访问。
 
@@ -79,9 +79,9 @@ Windows、macOS、Linux 普通桌面客户端可以发起或接受 IP 直连。A
   <img src="images/desktop-lan-password-zh.png" width="720" alt="IP 直连密码弹窗与记住密码选项，背景为演示局域网设备" />
 </p>
 
-**地址和端口：** 点击“切换 IP”选择展示与分享的地址，点击“修改端口”编辑该 IP 的端口。默认所有接口共用一个端口；关闭“监听所有 IP 接口”后，程序同时监听可用物理网卡上的 IPv4 和 IPv6，每个 IP 单独保存端口。切换展示地址不会停用其他地址。首次为某个 IP 分配端口时优先使用 **52888**，被占用时自动分配并保存可用端口。已有配置的端口发生冲突时会提示，需手动修改。端口范围为 **1–65535**，修改失败会保留原设置；连接方需要使用界面显示的实际端口。局域网防火墙需允许 CrossDesk 的 TCP 协商连接和 UDP 远控流量。
+**地址和端口：** 点击“切换 IP”选择展示与分享的地址，点击“修改端口”编辑该 IP 的端口。默认所有接口共用一个端口；关闭“监听所有 IP 接口”后，程序同时监听可用物理网卡上的 IPv4 和 IPv6，每个 IP 单独保存端口。切换展示地址不会停用其他地址。首次为某个 IP 分配端口时优先使用 **52888**，被占用时自动分配并保存可用端口。已有配置的端口发生冲突时会提示，需手动修改。端口范围为 **1–65535**，修改失败会保留原设置；连接方需要使用界面显示的实际端口。局域网防火墙需允许 NovaForge Remote 的 TCP 协商连接和 UDP 远控流量。
 
-**Docker bridge 中的被控桌面。** 在被控端容器中设置 `MINIRTC_DIRECT_UDP_PORT_RANGE=47570-47601`，并以该环境启动 CrossDesk。假设界面显示 TCP 端口 `52888`，对应的 Docker 发布参数为 `-p 21118:52888/tcp -p 47570-47601:47570-47601/udp`。控制端连接 `宿主机IP:21118`。防火墙应允许控制端访问这些端口，两端均需使用包含 Docker 地址转换支持的版本。
+**Docker bridge 中的被控桌面。** 在被控端容器中设置 `MINIRTC_DIRECT_UDP_PORT_RANGE=47570-47601`，并以该环境启动 NovaForge Remote。假设界面显示 TCP 端口 `52888`，对应的 Docker 发布参数为 `-p 21118:52888/tcp -p 47570-47601:47570-47601/udp`。控制端连接 `宿主机IP:21118`。防火墙应允许控制端访问这些端口，两端均需使用包含 Docker 地址转换支持的版本。
 
 UDP 范围包含两个端点，容器内外的 UDP 端口号须一一相同。也可填写单个端口，重连时需等上一会话释放该端口。并发连接或快速重连时请预留多个 UDP 端口。未设置时由系统动态分配，配置无效或端口用尽时，本次入站 IP 直连失败。
 
@@ -101,11 +101,11 @@ UDP 范围包含两个端点，容器内外的 UDP 端口号须一一相同。�
 
 ### 从浏览器连接
 
-1. 保持被控电脑上的 CrossDesk 运行，并确认已连接服务器。
-2. 打开 [Web 客户端](https://web.crossdesk.cn/)，输入 **远程设备 ID** 和 **密码**，点击“连接”。
+1. 保持被控电脑上的 NovaForge Remote 运行，并确认已连接服务器。
+2. 打开 [Web 客户端](https://231ljk.github.io/NovaForge-Studio/)，输入 **远程设备 ID** 和 **密码**，点击“连接”。
 3. 连接后使用页面提供的显示器、鼠标模式和键盘控件操作远端；手机和平板也可通过浏览器访问。
 
-如果使用自建服务器，需要让控制端与被控端接入同一服务；Web 部署配置见 [CrossDesk Web Client](https://github.com/kunkundi/crossdesk-web-client)。
+如果使用自建服务器，需要让控制端与被控端接入同一服务；Web 部署配置见 [NovaForge Remote Web Client](https://github.com/231ljk/NovaForge-Remote-web-client)。
 
 <p align="center">
   <img src="images/web-client.png" width="800" alt="Web 客户端连接首页" />
@@ -163,7 +163,7 @@ UDP 范围包含两个端点，容器内外的 UDP 端口号须一一相同。�
 
 Windows、macOS 和 Linux 桌面端支持双向复制粘贴文件，两端均需使用支持按需粘贴的版本。在系统文件管理器中复制文件，切回当前远控窗口后，只同步文件清单；在另一端执行粘贴（右键菜单或快捷键：Windows/Linux 使用 `Ctrl+V`，macOS Finder 使用 `⌘V`）时才开始传输。接收端右下角显示本批文件的接收进度，完成后本次粘贴自动继续，无需再次粘贴。也可在远端复制文件后回到本机粘贴，无需打开文件传输窗口。
 
-每次最多复制 128 个普通文件；文件夹请使用双栏文件传输。剪贴板传输按复制处理，不删除源文件，接收端可取消整批传输。进度提示在完成或取消后自动收起；发送端不弹出文件发送进度框。粘贴完成前请保持连接及两端 CrossDesk 运行。下载缓存随剪贴板替换、断开连接或退出清理；同一批文件再次粘贴可使用缓存。重新复制文本或文件会使旧清单失效，旧批次不会覆盖新的剪贴板。后台会话和桌面墙预览不会接收本机复制的文件。
+每次最多复制 128 个普通文件；文件夹请使用双栏文件传输。剪贴板传输按复制处理，不删除源文件，接收端可取消整批传输。进度提示在完成或取消后自动收起；发送端不弹出文件发送进度框。粘贴完成前请保持连接及两端 NovaForge Remote 运行。下载缓存随剪贴板替换、断开连接或退出清理；同一批文件再次粘贴可使用缓存。重新复制文本或文件会使旧清单失效，旧批次不会覆盖新的剪贴板。后台会话和桌面墙预览不会接收本机复制的文件。
 
 Linux 接收端兼容 FUSE 2 和 FUSE 3，使用系统已有的运行库和挂载工具提供按需读取的文件。运行时先尝试 FUSE 3（`libfuse3.so.3` 或 `libfuse3.so.4`），不可用时尝试 FUSE 2（`libfuse.so.2`）。当前用户仍需能够访问 `/dev/fuse` 并挂载 FUSE 文件系统。
 
@@ -177,7 +177,7 @@ Windows 任务栏将主窗口与远程控制窗口分组显示，可分别切换
 
 Linux 的主窗口与远程控制窗口使用不同的应用分组标识，支持 X11、XWayland 和原生 Wayland；实际任务栏显示方式由桌面环境及分组设置决定。关闭主窗口不影响远控连接，可从系统托盘重新打开主窗口。固定应用请使用主窗口的启动器。
 
-macOS 保留一个 CrossDesk Dock 应用图标，主窗口与远程控制窗口可独立切换和最小化，不会自动合并为系统窗口标签页。关闭主窗口后，只要还有可见或已最小化的窗口，Dock 图标就会保留，远控连接继续运行；所有窗口关闭后，应用保留在菜单栏中。可从菜单栏重新打开主窗口。
+macOS 保留一个 NovaForge Remote Dock 应用图标，主窗口与远程控制窗口可独立切换和最小化，不会自动合并为系统窗口标签页。关闭主窗口后，只要还有可见或已最小化的窗口，Dock 图标就会保留，远控连接继续运行；所有窗口关闭后，应用保留在菜单栏中。可从菜单栏重新打开主窗口。
 
 H.265 在 Windows 上可使用 Media Foundation 或启用 CUDA 的 NVIDIA 编解码器，在 macOS 上使用 VideoToolbox，在启用 CUDA 的 Linux x86-64 上使用 NVIDIA 编解码器。Linux arm64 构建支持 H.264 和 AV1 软件编解码。
 
@@ -187,44 +187,44 @@ H.265 在 Windows 上可使用 Media Foundation 或启用 CUDA 的 NVIDIA 编解
 
 ### 麦克风透传
 
-麦克风透传可以把你的声音送进被控电脑上的会议、录音或浏览器应用。两台电脑都需要使用支持此功能的 Windows、macOS 或 Linux 桌面版 CrossDesk。
+麦克风透传可以把你的声音送进被控电脑上的会议、录音或浏览器应用。两台电脑都需要使用支持此功能的 Windows、macOS 或 Linux 桌面版 NovaForge Remote。
 
-1. **在控制端**连接被控电脑，点击会话工具栏上的麦克风图标。首次出现权限提示时，允许 CrossDesk 访问麦克风。CrossDesk 使用控制端的系统默认输入设备。
+1. **在控制端**连接被控电脑，点击会话工具栏上的麦克风图标。首次出现权限提示时，允许 NovaForge Remote 访问麦克风。NovaForge Remote 使用控制端的系统默认输入设备。
 2. **在被控端**打开要使用的应用，在该应用的麦克风设置里选择下表中的设备。对着控制端的麦克风说话，确认被控端应用的输入电平随之变化。
 3. **结束共享**时，再次点击控制端的麦克风图标，或断开会话。新会话默认关闭共享，同一台被控电脑同时只接收一个控制端的麦克风。工具栏上的扬声器按钮单独控制回传给你的被控端声音。
 
 | 被控电脑 | 在被控端应用中选择 | 首次准备 |
 | --- | --- | --- |
-| macOS | `CrossDesk Microphone` | 内置虚拟麦克风随 CrossDesk 安装包一起安装。 |
-| Windows | `CABLE Output (VB-Audio Virtual Cable)` | 在被控电脑打开 CrossDesk 的 **设置 → 常规 → 隐私保护 → 接收远端麦克风**，点击 **下载 VB-CABLE**，安装标准版并启用 `CABLE Input`。也可访问 [VB-CABLE 官网](https://vb-audio.com/Cable/)。 |
-| Linux | `CrossDesk-Microphone` | 开启共享时，CrossDesk 会在桌面用户的音频会话中自动创建设备。 |
+| macOS | `NovaForge Remote Microphone` | 内置虚拟麦克风随 NovaForge Remote 安装包一起安装。 |
+| Windows | `CABLE Output (VB-Audio Virtual Cable)` | 在被控电脑打开 NovaForge Remote 的 **设置 → 常规 → 隐私保护 → 接收远端麦克风**，点击 **下载 VB-CABLE**，安装标准版并启用 `CABLE Input`。也可访问 [VB-CABLE 官网](https://vb-audio.com/Cable/)。 |
+| Linux | `NovaForge Remote-Microphone` | 开启共享时，NovaForge Remote 会在桌面用户的音频会话中自动创建设备。 |
 
 <a id="macos-virtual-microphone"></a>
 
 #### 在被控 Mac 上检查虚拟麦克风
 
-打开 macOS **系统设置 → 声音 → 输入**。如果列表中已经有 `CrossDesk Microphone`，直接回到会议或录音应用选用它。**本机自连测试**时，保留实体麦克风作为系统默认输入，只在录音应用中选择 `CrossDesk Microphone`。
+打开 macOS **系统设置 → 声音 → 输入**。如果列表中已经有 `NovaForge Remote Microphone`，直接回到会议或录音应用选用它。**本机自连测试**时，保留实体麦克风作为系统默认输入，只在录音应用中选择 `NovaForge Remote Microphone`。
 
-- **尚未安装。** CrossDesk 启动时会显示“系统权限”。在 **内置虚拟麦克风** 一栏点击 **安装**，按系统提示授权。也可以选择 **稍后**，需要时从 CrossDesk 的 **设置 → 常规 → 隐私保护 → 管理系统权限** 重新打开。
+- **尚未安装。** NovaForge Remote 启动时会显示“系统权限”。在 **内置虚拟麦克风** 一栏点击 **安装**，按系统提示授权。也可以选择 **稍后**，需要时从 NovaForge Remote 的 **设置 → 常规 → 隐私保护 → 管理系统权限** 重新打开。
 - **显示“已安装”，但输入列表里没有设备。** 可以先重启被控 Mac 的音频服务。此操作会短暂中断整台 Mac 的声音，请先结束通话或录音，再在终端执行以下命令。
 
   ```sh
   sudo killall coreaudiod
   ```
 
-  等设备出现在 **声音 → 输入** 后，重新打开录音应用并选择 `CrossDesk Microphone`。如果系统仍未列出设备，再重启 Mac。
+  等设备出现在 **声音 → 输入** 后，重新打开录音应用并选择 `NovaForge Remote Microphone`。如果系统仍未列出设备，再重启 Mac。
 
 #### 在被控 Linux 电脑上选择麦克风
 
-被控端需要运行 PulseAudio 或 PipeWire-Pulse。先在控制端开启共享，再在被控端应用的输入设备列表中选择 `CrossDesk-Microphone`。如果应用已经打开，可以刷新设备列表或重新打开音频设置。
+被控端需要运行 PulseAudio 或 PipeWire-Pulse。先在控制端开启共享，再在被控端应用的输入设备列表中选择 `NovaForge Remote-Microphone`。如果应用已经打开，可以刷新设备列表或重新打开音频设置。
 
-关闭共享或断开连接后，CrossDesk 会移除本次创建的设备。如果此前按旧版指南手工创建了虚拟麦克风，CrossDesk 会复用并保留它。
+关闭共享或断开连接后，NovaForge Remote 会移除本次创建的设备。如果此前按旧版指南手工创建了虚拟麦克风，NovaForge Remote 会复用并保留它。
 
 ### 浏览目录与传输文件
 
 从本机文件管理器选中一个或多个文件，拖到控制窗口中的远端画面。松开在**文件夹图标**上，文件会传到该文件夹；松开在**目录内容的空白处**，文件会传到当前打开的目录。一次拖入的所有文件使用同一落点，同名文件会另存。
 
-控制端支持 Windows、macOS 和 Linux（X11 / XWayland）。被控端支持 Windows 文件资源管理器、macOS 访达，以及 X11 上启用辅助功能的 GNOME 文件管理器（单标签窗口）。访达需要辅助功能权限，读取窗口的当前目录时也可能需要允许 CrossDesk 自动化控制访达。如果目标无法识别，可在双栏文件管理器中指定目录。旧版被控端需要升级后才能按落点接收文件。
+控制端支持 Windows、macOS 和 Linux（X11 / XWayland）。被控端支持 Windows 文件资源管理器、macOS 访达，以及 X11 上启用辅助功能的 GNOME 文件管理器（单标签窗口）。访达需要辅助功能权限，读取窗口的当前目录时也可能需要允许 NovaForge Remote 自动化控制访达。如果目标无法识别，可在双栏文件管理器中指定目录。旧版被控端需要升级后才能按落点接收文件。
 
 点击会话工具栏中的文件夹按钮，同时查看本机和远端文件列表。可输入路径、返回上级目录、按名称筛选、选择多个文件或文件夹，再点击 **发送到远端** / **发送到本机**，也可在两栏之间拖放。目标目录需已存在，同名文件按冲突命名规则另存；远端目录浏览需要兼容的被控端。
 
@@ -276,11 +276,11 @@ H.265 在 Windows 上可使用 Media Foundation 或启用 CUDA 的 NVIDIA 编解
 | 保存远程画面预览 | 默认开启，保存远程画面预览；关闭后缩略图区域显示被控端平台，并清除已有预览，保留连接记录和密码 |
 | 仅在控制端播放音频 | 在被控端开启并保存，默认关闭。第一个控制端收听时生效，最后一个停止收听或断开时恢复。Windows 和 Linux 处理默认输出，单独指定其他输出的应用仍可能在本机播放。macOS 需 14.2 或更高版本，并允许录制系统音频。 |
 | 被连接时开启隐私屏 | 默认关闭。开启后，本机被远程连接时会自动启用隐私屏。会话中也可从控制端工具栏切换 |
-| 隐私屏模式 | Windows x64 和 macOS 默认显示「隐私提示画面」，也可以选择「纯黑画面」。Windows x86 被控端仅可选择「关闭实体显示器」，其他两项显示为灰色。Linux X11 默认使用「纯黑画面」。选择「关闭实体显示器」并保存后，下次开启隐私屏时，Windows 使用 CrossDesk 虚拟显示驱动，macOS 14 及以上使用虚拟显示器，Linux X11 则保留桌面并停用实体输出。退出隐私屏或断开连接会恢复显示。Wayland 暂不支持隐私屏。 |
+| 隐私屏模式 | Windows x64 和 macOS 默认显示「隐私提示画面」，也可以选择「纯黑画面」。Windows x86 被控端仅可选择「关闭实体显示器」，其他两项显示为灰色。Linux X11 默认使用「纯黑画面」。选择「关闭实体显示器」并保存后，下次开启隐私屏时，Windows 使用 NovaForge Remote 虚拟显示驱动，macOS 14 及以上使用虚拟显示器，Linux X11 则保留桌面并停用实体输出。退出隐私屏或断开连接会恢复显示。Wayland 暂不支持隐私屏。 |
 | 允许被控时解锁隐私屏 | 开启后，本机用户可以用快捷键退出隐私屏。此设置适用于所有隐私屏模式。 |
 | 连接断开后锁屏 | 默认关闭。开启后，最后一个控制端断开连接时会请求锁定本机，需要桌面支持锁屏 |
 | 自托管配置 | 点击“编辑”填写服务器地址和信令服务端口，使用右侧开关启用 |
-| 开机自启 | Windows 安装版 Release：使用现有 ID、密码在登录前提供远控；用户登录后 GUI 自动启动并接入后台服务，恢复完整功能。Windows 便携版和 Debug 不支持此开关。开启后，登录桌面时 CrossDesk 自动启动到系统托盘，可从托盘打开主窗口。 |
+| 开机自启 | Windows 安装版 Release：使用现有 ID、密码在登录前提供远控；用户登录后 GUI 自动启动并接入后台服务，恢复完整功能。Windows 便携版和 Debug 不支持此开关。开启后，登录桌面时 NovaForge Remote 自动启动到系统托盘，可从托盘打开主窗口。 |
 | 启用守护进程 | Windows / macOS / Linux 桌面模式保存后立即启用或停用异常退出后的自动重启，无需重启程序；正常退出或注销不会重新拉起，无头控制台模式不启用内置守护 |
 | 文件保存路径 | 选择接收文件的目录 |
 
@@ -306,7 +306,7 @@ disable_receiver_padding_probing = true
 
 两个值的单位均为 bps，分别控制本机原生媒体发送端在 P2P / IP 直连和 TURN 中继路径上的拥塞控制起始估计。桌面端默认值为 2.5 Mbps 和 1.5 Mbps，允许范围为 300000–20000000；缺失或非法值使用对应默认值，启动时补写到配置文件。如果填写的值无效，主窗口底部会显示受影响的配置项和采用的默认值。提示可随时关闭，显示期间仍可连接设备。连接后仍按网络反馈动态调整，桌面墙带宽预算继续生效。观看远程画面时，应修改发送画面的被控端配置。浏览器连接使用独立的带宽控制，不受这两个选项影响。
 
-该文件在 macOS / Linux 上默认位于 `~/.cache/CrossDesk/`（设置 `XDG_CACHE_HOME` 时使用该目录下的 `CrossDesk/`）；Windows 安装版 Release 位于 `%LOCALAPPDATA%\CrossDesk\cache\`，Windows Debug 使用工作目录下的 `cache/`，便携版使用可执行文件旁的 `data/`。
+该文件在 macOS / Linux 上默认位于 `~/.cache/NovaForge Remote/`（设置 `XDG_CACHE_HOME` 时使用该目录下的 `NovaForge Remote/`）；Windows 安装版 Release 位于 `%LOCALAPPDATA%\NovaForge Remote\cache\`，Windows Debug 使用工作目录下的 `cache/`，便携版使用可执行文件旁的 `data/`。
 
 Windows 已配置后台主机时，以 `%ProgramData%\CrossDeskUnattended\shared-identity.json` 的 `host_config` 中保存的 INI 配置为准。管理员须在 GUI 与后台服务均停止时修改其中这些配置项，再重启服务和 GUI；单独修改用户缓存或 `host/config.ini` 会在启动时被共享配置覆盖。
 
@@ -376,7 +376,7 @@ iOS、Android 和鸿蒙原生控制端都可以在会话悬浮菜单中切换输
 
 在 iOS、Android 和鸿蒙手机或平板的 **设置 → 会话设置** 中，可选择一个最近连接的设备并开启 **使用设备专属设置**。它从当前全局默认值开始，之后单独保存该设备的输入和画面设置。关闭此开关会清除专属设置并恢复使用全局默认值。会话中修改的画质、帧率和偏好模式在被控端确认后保存。
 
-**原生触控** 仅在被控端报告支持时出现。Windows 需要在支持触摸注入的普通用户桌面上使用。Linux X11 需要 CrossDesk 能写入 `/dev/uinput` 且 Xorg 已识别虚拟触摸屏，Wayland 需要桌面门户为当前共享会话授予触摸权限。鸿蒙 PC 需要输入注入授权。连接 macOS 时可使用相对或绝对鼠标模式。
+**原生触控** 仅在被控端报告支持时出现。Windows 需要在支持触摸注入的普通用户桌面上使用。Linux X11 需要 NovaForge Remote 能写入 `/dev/uinput` 且 Xorg 已识别虚拟触摸屏，Wayland 需要桌面门户为当前共享会话授予触摸权限。鸿蒙 PC 需要输入注入授权。连接 macOS 时可使用相对或绝对鼠标模式。
 
 <a id="ios"></a>
 
@@ -397,9 +397,9 @@ iPhone 和 iPad 客户端用于控制远程电脑，当前不能把手机或平�
 
 ## 原生 Android 控制端
 
-Android 客户端支持 Android 8.0+ 的 arm64 手机和平板，可从 [官网](https://www.crossdesk.cn/) 或 [GitHub Releases](https://github.com/kunkundi/crossdesk/releases) 下载已签名 APK 安装。自行构建见 [Android 使用与构建说明](../apps/android/README.md)。
+Android 客户端支持 Android 8.0+ 的 arm64 手机和平板，可从 [官网](https://231ljk.github.io/NovaForge-Studio/) 或 [GitHub Releases](https://github.com/231ljk/NovaForge-Remote/releases) 下载已签名 APK 安装。自行构建见 [Android 使用与构建说明](../apps/android/README.md)。
 
-1. 在电脑上运行 CrossDesk，在手机首页输入电脑端的设备 ID，连接后填写密码。
+1. 在电脑上运行 NovaForge Remote，在手机首页输入电脑端的设备 ID，连接后填写密码。
 2. 在设置中选择相对鼠标（触控板）或绝对位置模式。双指同向滑动滚动远端内容，放大后仍可上下或左右滚动；捏合缩放本机画面，放大后的画面可用三指平移。支持长按右键和外接键鼠。
 3. 展开悬浮菜单，可切换显示器、调节画质与帧率、使用虚拟鼠标、收发文件、查看网络状态，以及发送剪贴板文本。接收的文件可通过保存入口导出。
 4. 切换应用时，已有会话优先通过系统画中画保持；画中画不可用时尝试使用带通知的前台服务。关闭画中画窗口或后台保活未能启动会结束会话。
@@ -433,9 +433,9 @@ Android 可接收 H.264 和 AV1 画面，具备 HEVC 硬解能力的设备还可
 
 Windows 会自动选择可用的屏幕采集方式，无需手动设置。无显示器时会尝试使用虚拟显示器；不可用时画面分辨率或帧率可能受限。
 
-**CrossDesk Service**（服务名 `CrossDeskService`）提供锁屏、登录、凭据输入及安全桌面的状态上报、`Ctrl+Alt+Del` 发送和键鼠输入转发。
+**NovaForge Remote Service**（服务名 `NovaForgeRemoteService`）提供锁屏、登录、凭据输入及安全桌面的状态上报、`Ctrl+Alt+Del` 发送和键鼠输入转发。
 
-安装版默认注册按需启动的服务，客户端启动时尝试启动它；未启用无人值守时，本机没有 CrossDesk 客户端进程后服务会自动退出。便携版可在提示窗口或“设置 → 锁屏控制服务”中安装服务，需要管理员权限。
+安装版默认注册按需启动的服务，客户端启动时尝试启动它；未启用无人值守时，本机没有 NovaForge Remote 客户端进程后服务会自动退出。便携版可在提示窗口或“设置 → 锁屏控制服务”中安装服务，需要管理员权限。
 
 Windows 安装版开启 **开机自启** 后，可在登录前使用同一 ID 和密码连接；登录后客户端自动启动到系统托盘，已有连接继续保留。关闭该开关会停用无人值守启动。**启用守护进程** 用于界面异常退出后的恢复，是另一个选项。便携版和 Debug 构建不提供无人值守自启开关。
 
@@ -455,10 +455,10 @@ Windows 安装版开启 **开机自启** 后，可在登录前使用同一 ID �
 
 直接运行新编译的客户端只会尝试启动已经注册的服务，不会修改服务的程序路径，也不会重启正在运行的旧服务。若电脑键盘可用，但系统输入法在记事本与锁屏中均不可用，且日志显示 `Secure desktop text injection failed: error=unknown_command`，请先更新服务程序及其注册路径。
 
-在包含新版 `CrossDesk.exe`、`crossdesk_service.exe` 和 `crossdesk_session_helper.exe` 的完整构建目录中打开**管理员 PowerShell**，执行：
+在包含新版 `NovaForgeRemote.exe`、`NovaForgeRemoteService.exe` 和 `NovaForgeRemoteHelper.exe` 的完整构建目录中打开**管理员 PowerShell**，执行：
 
 ```powershell
-$crossdeskExe = (Resolve-Path .\CrossDesk.exe).Path;
+$crossdeskExe = (Resolve-Path .\NovaForgeRemote.exe).Path;
 foreach ($serviceAction in '--service-stop', '--service-install', '--service-start') {
     $serviceProcess = Start-Process -FilePath $crossdeskExe -ArgumentList $serviceAction -Wait -PassThru;
     if ($serviceProcess.ExitCode -ne 0) {
@@ -476,43 +476,43 @@ foreach ($serviceAction in '--service-stop', '--service-install', '--service-sta
 在“设置 → 开机自启”中开启并保存，主界面的本机 ID 和密码可以在登录前后通用，无需另记一套连接信息。也可以在完整安装目录中打开**管理员 PowerShell**启用同一功能；首次使用 CLI 启用前，先关闭普通客户端，或直接使用运行中客户端的设置开关：
 
 ```powershell
-.\CrossDesk.exe --unattended-enable
+.\NovaForgeRemote.exe --unattended-enable
 # 查看共享的设备 ID、密码、online 状态及当前托管方 mode
-.\CrossDesk.exe --unattended-status
+.\NovaForgeRemote.exe --unattended-status
 ```
 
 使用返回的 `device_id` 和 `password` 连接。再次启用会保留共享身份；自建服务器的根证书需安装到本地计算机的信任存储。
 
-启用后服务随 Windows 启动，不需要设置 Windows 自动登录或保存系统登录密码。退出 CrossDesk 界面不会停止后台远控；注销、切换用户、重启服务或网络中断仍可能导致断线。
+启用后服务随 Windows 启动，不需要设置 Windows 自动登录或保存系统登录密码。退出 NovaForge Remote 界面不会停止后台远控；注销、切换用户、重启服务或网络中断仍可能导致断线。
 
 被控记录保存在当前 Windows 用户的近期连接中。登录前建立的连接如果在桌面客户端启动时仍然在线，也会按实际建立时间记录。
 
-登录前可使用画面、键鼠、多屏及安全桌面控制。声音、文件、剪贴板和隐私屏需要用户登录并运行 CrossDesk 界面，退出界面后这些功能暂时不可用。共享资料位于 `%ProgramData%\CrossDeskUnattended`，仅管理员和 SYSTEM 可访问，无人值守宿主的日志位于 SYSTEM 账户本地 AppData 下的 `CrossDesk\logs\unattended`。
+登录前可使用画面、键鼠、多屏及安全桌面控制。声音、文件、剪贴板和隐私屏需要用户登录并运行 NovaForge Remote 界面，退出界面后这些功能暂时不可用。共享资料位于 `%ProgramData%\CrossDeskUnattended`，仅管理员和 SYSTEM 可访问，无人值守宿主的日志位于 SYSTEM 账户本地 AppData 下的 `NovaForge Remote\logs\unattended`。
 
 没有实体显示器时，会尝试创建虚拟显示器，优先使用已记录的分辨率，没有记录时使用 1920×1080。实际效果取决于驱动是否可用；接入稳定的实体显示器后会尝试切回。
 
 ```powershell
 # 停止无人值守被控端，并恢复服务按需启动
-.\CrossDesk.exe --unattended-disable
+.\NovaForgeRemote.exe --unattended-disable
 ```
 
-关闭设置中的“开机自启”等同于禁用无人值守模式；CLI 的启停结果也会反映在该开关中。单独禁用或卸载服务会保留机器身份。卸载客户端时，勾选“同时删除 CrossDesk 本地数据”会清除机器设备 ID 和本机访问密码、可信设备、当前用户的设置和连接记录，以及应用和 Windows 服务日志。保存在 Windows 凭据管理器中的远端连接密码和锁屏密码可能仍会保留。清理后，重新安装并成功注册会获得新的设备 ID 和密码。默认不勾选，静默卸载也会保留这些数据。
+关闭设置中的“开机自启”等同于禁用无人值守模式；CLI 的启停结果也会反映在该开关中。单独禁用或卸载服务会保留机器身份。卸载客户端时，勾选“同时删除 NovaForge Remote 本地数据”会清除机器设备 ID 和本机访问密码、可信设备、当前用户的设置和连接记录，以及应用和 Windows 服务日志。保存在 Windows 凭据管理器中的远端连接密码和锁屏密码可能仍会保留。清理后，重新安装并成功注册会获得新的设备 ID 和密码。默认不勾选，静默卸载也会保留这些数据。
 
 自建服务器拒绝本机 ID 时，点击状态栏的**重新连接**，可重试原 ID 或选择**注册新设备 ID**。注册成功后，客户端会保存该服务器分配的新 ID 和密码，远控端需要用它们重新连接。后台主机拥有信令连接时，由它完成重连和注册。
 
 <details>
 <summary>手动部署与服务管理命令</summary>
 
-保留完整安装目录；自行部署构建产物时，将 `CrossDesk.exe`、`crossdesk_service.exe`、`crossdesk_session_helper.exe` 及同次构建输出的全部 `.dll` 放在同一目录。在该目录打开管理员 PowerShell，按需执行：
+保留完整安装目录；自行部署构建产物时，将 `NovaForgeRemote.exe`、`NovaForgeRemoteService.exe`、`NovaForgeRemoteHelper.exe` 及同次构建输出的全部 `.dll` 放在同一目录。在该目录打开管理员 PowerShell，按需执行：
 
 ```powershell
-.\CrossDesk.exe --service-install
-.\CrossDesk.exe --service-start
-.\CrossDesk.exe --service-status
-.\CrossDesk.exe --service-ping
+.\NovaForgeRemote.exe --service-install
+.\NovaForgeRemote.exe --service-start
+.\NovaForgeRemote.exe --service-status
+.\NovaForgeRemote.exe --service-ping
 # 停止或卸载服务
-.\CrossDesk.exe --service-stop
-.\CrossDesk.exe --service-uninstall
+.\NovaForgeRemote.exe --service-stop
+.\NovaForgeRemote.exe --service-uninstall
 ```
 
 </details>
@@ -526,8 +526,8 @@ foreach ($serviceAction in '--service-stop', '--service-install', '--service-sta
 可自行部署信令服务与 TURN 中继，并在桌面客户端 **☰ → 设置 → 常规 → 自托管配置** 中填写连接信息。控制端与被控端都需要启用同一套配置。
 
 - [自托管指南](SELF_HOSTING.md)：当前 Compose 部署入口、客户端设置、证书信任与排查。
-- [CrossDesk Server](https://github.com/kunkundi/crossdesk-server)：服务端源码与发布配置。
-- [CrossDesk Web Client](https://github.com/kunkundi/crossdesk-web-client)：浏览器端源码与自托管说明。
+- [NovaForge Remote Server](https://github.com/231ljk/NovaForge-Remote-server)：服务端源码与发布配置。
+- [NovaForge Remote Web Client](https://github.com/231ljk/NovaForge-Remote-web-client)：浏览器端源码与自托管说明。
 
 <p align="center">
   <img src="images/desktop-self-hosted-zh.png" width="720" alt="自托管服务器设置" />

@@ -15,7 +15,7 @@ import java.util.concurrent.Executors;
 final class SessionDocuments {
     interface Prepared { void ready(File file,String name); void failed(); }
     private final Context context;
-    private final ExecutorService io=Executors.newSingleThreadExecutor(r->new Thread(r,"CrossDesk documents"));
+    private final ExecutorService io=Executors.newSingleThreadExecutor(r->new Thread(r,"NovaForge Remote documents"));
     final File directory;
     private volatile boolean closed;
     SessionDocuments(Context context){

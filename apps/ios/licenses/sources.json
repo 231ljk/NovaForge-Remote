@@ -51,12 +51,12 @@
     },
     {
       "id": "crossdesk",
-      "name": "CrossDesk",
+      "name": "NovaForge Remote",
       "version": "application source",
       "license": "GPL-3.0-only",
       "source": {
         "kind": "repository",
-        "url": "https://github.com/kunkundi/crossdesk",
+        "url": "https://github.com/231ljk/NovaForge-Remote",
         "revision": null
       },
       "documents": [

@@ -55,11 +55,11 @@ def write_about_resources(output, version):
 
     revision = git(ROOT, 'rev-parse', 'HEAD')
     mini = git(ROOT / 'deps/submodules/minirtc', 'rev-parse', 'HEAD')
-    repository = 'https://github.com/kunkundi/crossdesk'
+    repository = 'https://github.com/231ljk/NovaForge-Remote'
     source = repository + (f'/tree/{revision}' if revision else '')
     gpl = {'title': 'GNU GPL v3', 'text': (ROOT / 'LICENSE').read_text()}
     components = [
-        {'id': 'crossdesk', 'name': 'CrossDesk', 'version': version,
+        {'id': 'crossdesk', 'name': 'NovaForge Remote', 'version': version,
          'license': 'GPL-3.0-only', 'sourceURL': source, 'documents': [gpl]},
         {'id': 'minirtc', 'name': 'MiniRTC', 'version': mini[:12],
          'license': 'LGPL-3.0-only',
@@ -166,7 +166,7 @@ def main():
                 raise SystemExit('Invalid runtime patch path')
             with tar.extractfile(f'{SOURCE.name}/{relative}') as original:
                 (SOURCE / relative).write_bytes(original.read())
-    # The unpacked archive sits below the CrossDesk checkout. Keep git from
+    # The unpacked archive sits below the NovaForge Remote checkout. Keep git from
     # discovering its parent repository and silently skipping archive-relative paths.
     patch_env = dict(env, GIT_CEILING_DIRECTORIES=str(SOURCE.parent.resolve()))
     for patch in patches:

@@ -1,0 +1,13 @@
+<view class="stage">
+  <image class="screen" src="{{src}}" mode="aspectFit" bindload="onImageLoad"
+    bindtouchstart="onTouchStart" bindtouchmove="onTouchMove" bindtouchend="onTouchEnd" />
+  <view class="hud">{{hint}}</view>
+</view>
+<view class="bar">
+  <input class="kbd" value="{{text}}" bindinput="onText" bindconfirm="onText" placeholder="输入文字后发送" />
+  <view class="k" bindtap="send">发送</view>
+  <view class="k" bindtap="enter">回车</view>
+  <view class="k" bindtap="backspace" data-key="backspace">退格</view>
+  <view class="k" bindtap="rightClick">右键</view>
+  <view class="k" bindtap="toggle">{{paused ? '继续' : '暂停'}}</view>
+</view>

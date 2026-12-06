@@ -1,0 +1,21 @@
+{
+  "name": "@crossdesk/gateway",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CrossDesk native automation gateway: exposes crossdesk-cli agent to WeChat mini program over WebSocket",
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "bin": {
+    "crossdesk-gateway": "src/main.js"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "dev": "node src/main.js --verbose"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ws": "^8.23.1"
+  }
+}

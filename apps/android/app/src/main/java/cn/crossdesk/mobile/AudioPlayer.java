@@ -10,7 +10,7 @@ final class AudioPlayer implements AutoCloseable {
     private final ArrayBlockingQueue<byte[]> queue = new ArrayBlockingQueue<>(20);
     private volatile boolean closed;
     private volatile boolean enabled = true;
-    private final Thread thread = new Thread(this::play, "CrossDesk audio");
+    private final Thread thread = new Thread(this::play, "NovaForge Remote audio");
     AudioPlayer() { thread.start(); }
     void offer(byte[] pcm) {
         if (!closed && enabled && !queue.offer(pcm)) { queue.poll(); queue.offer(pcm); }

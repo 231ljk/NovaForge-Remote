@@ -24,7 +24,7 @@ const icon = (name: keyof typeof icons) => `<svg class="icon icon-${name}" viewB
 const root = document.querySelector<HTMLDivElement>("#app")!;
 root.innerHTML = `
 <header class="app-header">
-  <div class="brand"><img class="brand-logo" src="${CROSSDESK_LOGO}" alt="" width="24" height="24"><h1>CrossDesk</h1><span class="brand-context">Agent 会话</span></div>
+  <div class="brand"><img class="brand-logo" src="${CROSSDESK_LOGO}" alt="" width="24" height="24"><h1>NovaForge Remote</h1><span class="brand-context">Agent 会话</span></div>
   <div class="header-right"><button id="details-toggle" class="quiet" aria-expanded="false" aria-controls="sidebar">${icon("info")}<span id="details-label">会话详情</span></button><span class="connection" id="connection" role="status"><span id="connection-label">等待连接</span></span></div>
 </header>
 <div id="error" role="alert" hidden></div>
@@ -53,7 +53,7 @@ root.innerHTML = `
           <div id="saved-unlock-field" hidden><label for="saved-unlock-password">系统锁屏密码</label><input id="saved-unlock-password" type="password" autocomplete="off" maxlength="256"></div>
         </details>
         <details id="advanced"><summary>高级设置</summary>
-          <label for="server">服务器</label><input id="server" value="api.crossdesk.cn" autocomplete="off">
+          <label for="server">服务器</label><input id="server" value="signal.novaforge.dev" autocomplete="off">
           <div class="row"><div><label for="port">端口</label><input id="port" type="number" min="1" max="65535" value="9099"></div><div><label for="display">显示器索引</label><input id="display" type="number" min="0" max="63" value="0"></div></div>
         </details>
       </fieldset>
@@ -825,7 +825,7 @@ async function ready(next: Data) {
 async function start() {
   if (CROSSDESK_APPS) {
     const { App } = await import("@modelcontextprotocol/ext-apps");
-    app = new App({ name: "CrossDesk MCP", version: "0.1.0" }, {});
+    app = new App({ name: "NovaForge Remote MCP", version: "0.1.0" }, {});
     const names: Record<string, string> = {
       ready: "crossdesk_ui_ready",
       devices: "crossdesk_ui_list_devices",
@@ -879,7 +879,7 @@ async function start() {
             method: body ? "POST" : "GET",
             credentials: "same-origin",
             headers: body
-              ? { "Content-Type": "application/json", "X-CrossDesk-CSRF": csrf }
+              ? { "Content-Type": "application/json", "X-NovaForge Remote-CSRF": csrf }
               : {},
             body: body ? JSON.stringify(body) : undefined,
             cache: "no-store",

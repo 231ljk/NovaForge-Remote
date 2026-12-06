@@ -84,7 +84,7 @@ final class RemotePictureInPicture: NSObject, AVPictureInPictureControllerDelega
             try audio.setCategory(.playback, mode: .moviePlayback, options: [.mixWithOthers])
             try audio.setActive(true)
         } catch {
-            NSLog("CrossDesk could not activate Picture in Picture audio session: %@", error.localizedDescription)
+            NSLog("NovaForge Remote could not activate Picture in Picture audio session: %@", error.localizedDescription)
         }
         controller?.canStartPictureInPictureAutomaticallyFromInline = true
         controller?.invalidatePlaybackState()
@@ -130,7 +130,7 @@ final class RemotePictureInPicture: NSObject, AVPictureInPictureControllerDelega
                                    failedToStartPictureInPictureWithError error: Error) {
         guard self.controller === controller else { return }
         starting = false
-        NSLog("CrossDesk Picture in Picture could not start: %@", error.localizedDescription)
+        NSLog("NovaForge Remote Picture in Picture could not start: %@", error.localizedDescription)
         failed?()
     }
 
@@ -238,7 +238,7 @@ final class SampleBufferVideoView: UIView {
         // Check recovery before deduplicating frames: a failed layer may need
         // to display the same buffer again even if no new decoded frame arrives.
         if videoLayer.status == .failed || videoLayer.requiresFlushToResumeDecoding {
-            NSLog("CrossDesk video layer failed: %@",
+            NSLog("NovaForge Remote video layer failed: %@",
                   videoLayer.error?.localizedDescription ?? "unknown error")
             videoLayer.flush()
             lastPixelBuffer = nil
@@ -256,7 +256,7 @@ final class SampleBufferVideoView: UIView {
             droppedFrames &+= 1
             videoLayer.flush()
             if droppedFrames == 1 || droppedFrames.isMultiple(of: 300) {
-                NSLog("CrossDesk dropped stale display frames: %llu",
+                NSLog("NovaForge Remote dropped stale display frames: %llu",
                       droppedFrames)
             }
         }
@@ -268,7 +268,7 @@ final class SampleBufferVideoView: UIView {
             imageBuffer: pixelBuffer,
             formatDescriptionOut: &formatDescription
         ) == noErr, let formatDescription else {
-            NSLog("CrossDesk could not create a video format description")
+            NSLog("NovaForge Remote could not create a video format description")
             return false
         }
 
@@ -285,7 +285,7 @@ final class SampleBufferVideoView: UIView {
             sampleTiming: &timing,
             sampleBufferOut: &sampleBuffer
         ) == noErr, let sampleBuffer else {
-            NSLog("CrossDesk could not create a video sample buffer")
+            NSLog("NovaForge Remote could not create a video sample buffer")
             return false
         }
 
@@ -308,7 +308,7 @@ final class SampleBufferVideoView: UIView {
         lastPixelBuffer = pixelBuffer
         submittedFrames &+= 1
         if submittedFrames == 1 || submittedFrames.isMultiple(of: 300) {
-            NSLog("CrossDesk presented video frame %llu (%zu x %zu)",
+            NSLog("NovaForge Remote presented video frame %llu (%zu x %zu)",
                   submittedFrames,
                   CVPixelBufferGetWidth(pixelBuffer),
                   CVPixelBufferGetHeight(pixelBuffer))
@@ -316,7 +316,7 @@ final class SampleBufferVideoView: UIView {
         if submittedFrames == 1 {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { [weak self] in
                 guard let self else { return }
-                NSLog("CrossDesk video layer status=%ld error=%@",
+                NSLog("NovaForge Remote video layer status=%ld error=%@",
                       self.videoLayer.status.rawValue,
                       self.videoLayer.error?.localizedDescription ?? "none")
             }

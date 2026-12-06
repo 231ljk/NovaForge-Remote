@@ -1,4 +1,4 @@
-# CrossDesk MCP
+# NovaForge Remote MCP
 
 让 Codex 或 DeepSeek Harness 在你的授权下查看、操作远程电脑，并在右侧显示远端画面。你可以用自然语言安排任务，随时暂停操作、接管鼠标键盘或断开连接。
 
@@ -10,14 +10,14 @@
 
 需要准备两台电脑：
 
-- **本机**：运行 Codex 桌面版或 DeepSeek Harness（DSH）桌面版，安装 CrossDesk MCP。
-- **远端电脑**：安装并运行 [CrossDesk](https://www.crossdesk.cn/)，保持在线，准备好客户端显示的 9 位设备 ID 和访问密码。按系统提示授予屏幕录制、辅助功能等权限，详见 [客户端使用指南](../../docs/USER_GUIDE.md)。
+- **本机**：运行 Codex 桌面版或 DeepSeek Harness（DSH）桌面版，安装 NovaForge Remote MCP。
+- **远端电脑**：安装并运行 [NovaForge Remote](https://231ljk.github.io/NovaForge-Studio/)，保持在线，准备好客户端显示的 9 位设备 ID 和访问密码。按系统提示授予屏幕录制、辅助功能等权限，详见 [客户端使用指南](../../docs/USER_GUIDE.md)。
 
 | 你使用的应用 | 本机需要准备什么 | 画面在哪里 |
 | --- | --- | --- |
-| DeepSeek Harness 桌面版 | 一个 CrossDesk MCP 平台插件包 | 当前对话的右侧浏览器 |
-| Codex 桌面版 | Node.js 22 或以上，以及 CrossDesk MCP 平台安装包 | 右侧内置浏览器 |
-| Codex CLI | Node.js 22 或以上，以及 CrossDesk MCP 平台安装包 | 系统浏览器或独立终端 |
+| DeepSeek Harness 桌面版 | 一个 NovaForge Remote MCP 平台插件包 | 当前对话的右侧浏览器 |
+| Codex 桌面版 | Node.js 22 或以上，以及 NovaForge Remote MCP 平台安装包 | 右侧内置浏览器 |
+| Codex CLI | Node.js 22 或以上，以及 NovaForge Remote MCP 平台安装包 | 系统浏览器或独立终端 |
 
 安装时需要联网下载依赖。MCP 和用于显示画面的应用应在同一台本机上运行。远端电脑使用自建服务器时，在连接面板的“高级设置”中填写相同的服务器和端口。
 
@@ -31,9 +31,9 @@ MCP 通过原生 CLI 以设备 ID 建立会话，服务端需支持临时 `cli` 
 
 DSH 和 Codex 都使用下表中的**平台安装包**，其中已包含所需的原生程序。
 
-1. 登录 GitHub，打开 [CrossDesk 构建页面](https://github.com/kunkundi/crossdesk/actions/workflows/build-cli.yml)。
+1. 登录 GitHub，打开 [NovaForge Remote 构建页面](https://github.com/231ljk/NovaForge-Remote/actions/workflows/build-cli.yml)。
 2. 选择一次成功的运行，在页面的 **Artifacts** 区域下载与你的本机对应的文件。
-3. 解压下载的 `.zip`，取出里面的 `.tgz` 安装包，例如 `chunkdash-crossdesk-mcp-0.2.0.tgz`。保留 `.tgz`，安装时直接使用它。
+3. 解压下载的 `.zip`，取出里面的 `.tgz` 安装包，例如 `novaforge-remote-mcp-0.2.0.tgz`。保留 `.tgz`，安装时直接使用它。
 
 GitHub 要求登录后才能下载构建产物，操作说明见 [下载构建产物](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts)。
 
@@ -60,7 +60,7 @@ Mac 可在“关于本机”中查看芯片；Windows 可在“设置 → 系统
 在 Harness 的插件页面选择本地 `.tgz` 安装包，或在终端执行：
 
 ```sh
-dsh plugin --profile desktop add "/absolute/path/chunkdash-crossdesk-mcp-0.2.0.tgz"
+dsh plugin --profile desktop add "/absolute/path/novaforge-remote-mcp-0.2.0.tgz"
 ```
 
 这个插件包会自动提供 MCP 工具和侧栏画面，无需另外安装 Node.js、原生 CLI 或填写 MCP 启动配置。
@@ -68,16 +68,16 @@ dsh plugin --profile desktop add "/absolute/path/chunkdash-crossdesk-mcp-0.2.0.t
 如果 macOS 终端提示找不到 `dsh`，可使用应用自带的命令：
 
 ```sh
-"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" plugin --profile desktop add "/absolute/path/chunkdash-crossdesk-mcp-0.2.0.tgz"
+"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" plugin --profile desktop add "/absolute/path/novaforge-remote-mcp-0.2.0.tgz"
 ```
 
 上述命令对应默认安装位置和 `desktop` 配置。使用自定义安装位置或 profile 时替换为自己的值。
 
-### 2. 打开 CrossDesk
+### 2. 打开 NovaForge Remote
 
-重启 Harness，在插件页面确认 CrossDesk（`@chunkdash/crossdesk-mcp`）已启用。然后在对话中发送：
+重启 Harness，在插件页面确认 NovaForge Remote（`@novaforge/remote-mcp`）已启用。然后在对话中发送：
 
-> 打开 CrossDesk，让我选择远程电脑。
+> 打开 NovaForge Remote，让我选择远程电脑。
 
 右侧出现设备连接面板，就可以继续 [连接设备](#用户连接流程)。安装插件本身不会连接任何远端电脑。
 
@@ -95,7 +95,7 @@ macOS / Linux：
 mkdir -p "$HOME/crossdesk-mcp"
 cd "$HOME/crossdesk-mcp"
 npm init -y
-npm install "/absolute/path/chunkdash-crossdesk-mcp-0.2.0.tgz"
+npm install "/absolute/path/novaforge-remote-mcp-0.2.0.tgz"
 ```
 
 Windows PowerShell：
@@ -104,16 +104,16 @@ Windows PowerShell：
 New-Item -ItemType Directory -Force "$env:USERPROFILE/crossdesk-mcp"
 Set-Location "$env:USERPROFILE/crossdesk-mcp"
 npm init -y
-npm install "C:/Downloads/chunkdash-crossdesk-mcp-0.2.0.tgz"
+npm install "C:/Downloads/novaforge-remote-mcp-0.2.0.tgz"
 ```
 
 安装完成后，在同一目录运行：
 
 ```sh
-node node_modules/@chunkdash/crossdesk-mcp/dist/main.js --help
+node node_modules/@novaforge/remote-mcp/dist/main.js --help
 ```
 
-出现命令帮助说明 Node 入口可以运行。请保留安装目录，后续 Codex 会从这里启动 CrossDesk。
+出现命令帮助说明 Node 入口可以运行。请保留安装目录，后续 Codex 会从这里启动 NovaForge Remote。
 
 ### 2. 添加 MCP 配置
 
@@ -123,7 +123,7 @@ node node_modules/@chunkdash/crossdesk-mcp/dist/main.js --help
 [mcp_servers.crossdesk]
 command = "/absolute/path/node"
 args = [
-  "/absolute/path/crossdesk-mcp/node_modules/@chunkdash/crossdesk-mcp/dist/main.js",
+  "/absolute/path/crossdesk-mcp/node_modules/@novaforge/remote-mcp/dist/main.js",
   "serve", "--stdio",
   "--panel=browser", "--browser-launch=host"
 ]
@@ -135,15 +135,15 @@ tool_timeout_sec = 90
 需要替换两处路径：
 
 - `command`：Node 可执行文件的完整路径。macOS / Linux 用 `command -v node` 查询；Windows PowerShell 用 `(Get-Command node).Source` 查询。
-- `args` 第一项：上一步安装目录下的 `node_modules/@chunkdash/crossdesk-mcp/dist/main.js` 完整路径。
+- `args` 第一项：上一步安装目录下的 `node_modules/@novaforge/remote-mcp/dist/main.js` 完整路径。
 
 配置路径不要使用 `~`。Windows 可使用正斜杠，例如 `C:/Program Files/nodejs/node.exe`。保留 `--panel=browser --browser-launch=host`，让 Codex 桌面版打开右侧浏览器。配置格式可参考 [Codex 官方文档](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)。
 
-### 3. 打开 CrossDesk
+### 3. 打开 NovaForge Remote
 
 重启 Codex，在对话中发送：
 
-> 打开 CrossDesk，让我选择远程电脑。
+> 打开 NovaForge Remote，让我选择远程电脑。
 
 右侧出现设备连接面板后，按下方步骤授权。首次安装没有已保存设备是正常的。
 
@@ -171,7 +171,7 @@ tool_timeout_sec = 90
 
 例如：
 
-> 使用 CrossDesk 连接“工作电脑”，帮我打开浏览器搜索天气。
+> 使用 NovaForge Remote 连接“工作电脑”，帮我打开浏览器搜索天气。
 
 如果本次只授权查看，之后需要操作时，请断开后重新连接并选择“允许 Agent 操作”。
 
@@ -209,10 +209,10 @@ tool_timeout_sec = 90
 **DSH：** 在插件页面安装新版平台包，或重新执行 `dsh plugin ... add` 安装命令，然后重启 Harness。卸载可在插件页面操作，也可运行：
 
 ```sh
-dsh plugin --profile desktop remove @chunkdash/crossdesk-mcp
+dsh plugin --profile desktop remove @novaforge/remote-mcp
 ```
 
-**Codex：** 在原来的 `crossdesk-mcp` 安装目录执行 `npm install "/absolute/path/新版安装包.tgz"`，然后重启 Codex。停用时将配置中的 `enabled` 改为 `false`；卸载时移除对应配置段，并在安装目录执行 `npm uninstall @chunkdash/crossdesk-mcp`。
+**Codex：** 在原来的 `crossdesk-mcp` 安装目录执行 `npm install "/absolute/path/新版安装包.tgz"`，然后重启 Codex。停用时将配置中的 `enabled` 改为 `false`；卸载时移除对应配置段，并在安装目录执行 `npm uninstall @novaforge/remote-mcp`。
 
 卸载不会清除保存在本机的设备配置和系统凭据。
 
@@ -224,23 +224,23 @@ dsh plugin --profile desktop remove @chunkdash/crossdesk-mcp
 | --- | --- |
 | 找不到下载文件或下载按钮 | 登录 GitHub，确认所选运行的 Artifacts 中包含对应平台的 `crossdesk-mcp-...` 文件；产物失效时选择其他可用运行 |
 | DSH 提示找不到 `dsh` | 使用插件页面安装；macOS 也可使用上文的应用内完整命令 |
-| DSH 安装后没有 CrossDesk 工具 | 确认插件已启用并重启 Harness；在插件页面查看错误。若报告原生程序缺失，重新安装对应平台的安装包 |
-| Codex 没有 CrossDesk 工具 | 检查 Node 版本和配置中的两处完整路径，先运行 `--help`，再重启 Codex。安装了 Codex CLI 时也可用 `codex mcp list` 查看配置 |
-| 工具可用，但没有右侧画面 | 确认使用桌面版；Codex 保留上文的两项显示参数。让 Agent“重新打开当前 CrossDesk 连接的画面” |
+| DSH 安装后没有 NovaForge Remote 工具 | 确认插件已启用并重启 Harness；在插件页面查看错误。若报告原生程序缺失，重新安装对应平台的安装包 |
+| Codex 没有 NovaForge Remote 工具 | 检查 Node 版本和配置中的两处完整路径，先运行 `--help`，再重启 Codex。安装了 Codex CLI 时也可用 `codex mcp list` 查看配置 |
+| 工具可用，但没有右侧画面 | 确认使用桌面版；Codex 保留上文的两项显示参数。让 Agent“重新打开当前 NovaForge Remote 连接的画面” |
 | 页面打开后无法连接设备 | 确认远端在线、设备 ID 和访问密码正确；使用自建服务器时核对面板的“高级设置” |
-| 已连接，但黑屏或无法操作 | 检查远端 CrossDesk 的屏幕录制、辅助功能等系统权限；只有查看权限时，重新连接并授权操作 |
+| 已连接，但黑屏或无法操作 | 检查远端 NovaForge Remote 的屏幕录制、辅助功能等系统权限；只有查看权限时，重新连接并授权操作 |
 | 能连接，但某项功能提示不支持 | 检查远端客户端版本，按提示更新兼容版本；窗口和应用操作还取决于远端系统及应用支持 |
 | 无法保存密码 | 检查本机系统凭据库是否可用；也可以取消“记住密码”，每次在面板手动输入后连接 |
 | 画面卡顿 | 让 Agent 降低预览分辨率或画质，并检查两端网络。画面帧率与 Agent 的决策速度是不同的指标 |
 | 没有声音 | 在面板点击“播放声音”，并确认远端允许录制桌面声音 |
-| 远端锁屏了 | 按面板的解锁提示输入系统锁屏密码；它与 CrossDesk 访问密码分别填写 |
+| 远端锁屏了 | 按面板的解锁提示输入系统锁屏密码；它与 NovaForge Remote 访问密码分别填写 |
 | 提示连接或页面入口过期 | 让 Agent 重新打开当前连接的画面，无需重新建立远端连接 |
 | 提示 `DEVICE_BUSY` | 先断开其他 Agent 或 MCP 进程对同一设备的连接 |
-| 提示 `serverName ... already in use` | 检查是否重复安装或配置了 CrossDesk 服务，只启用一个实例 |
+| 提示 `serverName ... already in use` | 检查是否重复安装或配置了 NovaForge Remote 服务，只启用一个实例 |
 | 提示 `NATIVE_PACKAGE_MISSING` 或 `NATIVE_PROTOCOL_MISMATCH` | 重新安装表中对应平台的完整包；源码运行请检查 [原生程序配置](DEVELOPMENT.md#从源码运行) |
 | 为什么没有自动重连 | 在 **会话详情** 中按需启用“断线自动恢复”；此功能需要已保存的自动连接授权和可用凭据，主动断开不会触发恢复 |
 
-如果仍有问题，可 [提交反馈](https://github.com/kunkundi/crossdesk/issues)，说明本机和远端系统、Codex / DSH 版本、安装包来源、报错内容及复现步骤。不要附上设备密码或带配对凭据的页面地址。
+如果仍有问题，可 [提交反馈](https://github.com/231ljk/NovaForge-Remote/issues)，说明本机和远端系统、Codex / DSH 版本、安装包来源、报错内容及复现步骤。不要附上设备密码或带配对凭据的页面地址。
 
 <a id="从源码运行"></a>
 

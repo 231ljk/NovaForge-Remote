@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="docs/images/crossdesk-banner.svg" width="420" alt="左にアイコン、右に 2 色のワードマークを配した CrossDesk のロゴ" />
+  <img src="docs/images/crossdesk-banner.svg" width="420" alt="左にアイコン、右に 2 色のワードマークを配した NovaForge Remote のロゴ" />
   <p>コンピューター、ブラウザ、モバイルデバイス、ターミナルから使える軽量なクロスプラットフォームのリモートデスクトップです。DeskHub で複数のデスクトップをまとめて表示・操作できます。</p>
-  <p><a href="https://www.crossdesk.cn/">Web サイト</a> · <a href="https://github.com/kunkundi/crossdesk/releases">ダウンロード</a> · <a href="#build">ビルドガイド</a> · <a href="https://web.crossdesk.cn/">Web クライアントを開く</a> · <a href="README.md">English</a> · <a href="README_ZH.md">中文</a> · <a href="README_RU.md">Русский</a></p>
+  <p><a href="https://231ljk.github.io/NovaForge-Studio/">Web サイト</a> · <a href="https://github.com/231ljk/NovaForge-Remote/releases">ダウンロード</a> · <a href="#build">ビルドガイド</a> · <a href="https://231ljk.github.io/NovaForge-Studio/">Web クライアントを開く</a> · <a href="README.md">English</a> · <a href="README_ZH.md">中文</a> · <a href="README_RU.md">Русский</a></p>
 </div>
 
 <div align="center">
@@ -10,58 +10,17 @@
 
 [![Clients](https://img.shields.io/badge/client-Desktop%20%7C%20Mobile%20%7C%20Web%20%7C%20CLI-2ea44f?style=flat)](#download)
 
-[![Release](https://img.shields.io/github/v/release/kunkundi/crossdesk?style=flat)](https://github.com/kunkundi/crossdesk/releases)
-[![npm](https://img.shields.io/npm/v/%40chunkdash%2Fcrossdesk-cli?style=flat)](https://www.npmjs.com/package/@chunkdash/crossdesk-cli)
-[![Build](https://img.shields.io/github/actions/workflow/status/kunkundi/crossdesk/build.yml?style=flat&label=build)](https://github.com/kunkundi/crossdesk/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/231ljk/NovaForge-Remote?style=flat)](https://github.com/231ljk/NovaForge-Remote/releases)
+[![npm](https://img.shields.io/npm/v/%40chunkdash%2Fcrossdesk-cli?style=flat)](https://www.npmjs.com/package/@novaforge/remote-cli)
+[![Build](https://img.shields.io/github/actions/workflow/status/231ljk/NovaForge-Remote/build.yml?style=flat&label=build)](https://github.com/231ljk/NovaForge-Remote/actions/workflows/build.yml)
 [![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0-blue?style=flat)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/kunkundi/crossdesk?style=flat&label=stars)](https://github.com/kunkundi/crossdesk/stargazers)
+[![Stars](https://img.shields.io/github/stars/231ljk/NovaForge-Remote?style=flat&label=stars)](https://github.com/231ljk/NovaForge-Remote/stargazers)
 
 </div>
 
-<p align="center">
-  <a href="https://trendshift.io/repositories/17514?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-17514" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/17514" alt="kunkundi%2Fcrossdesk | Trendshift" width="250" height="55"/></a>
-</p>
-
-<p align="center">
-  <a href="https://trendshift.io/repositories/17514?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-17514" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/17514/daily?language=C%2B%2B" alt="kunkundi%2Fcrossdesk | Trendshift" width="250" height="55"/></a>
-  <a href="https://trendshift.io/repositories/17514?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-17514" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/17514/weekly?language=C%2B%2B" alt="kunkundi%2Fcrossdesk | Trendshift" width="250" height="55"/></a>
-  <a href="https://trendshift.io/repositories/17514?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-17514" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/17514/monthly?language=C%2B%2B" alt="kunkundi%2Fcrossdesk | Trendshift" width="250" height="55"/></a>
-</p>
-
-## スペシャルスポンサー
-
-<table border="1">
-<tbody>
-  <tr>
-    <td align="center" valign="middle" width="160">
-      <a href="https://crossdesk.hualong-ai.com/">
-        <img src="apps/desktop/src/gui/ui/icons/sponsors/hualongai.png" width="128" height="128" alt="HuaLongAI 华龙算力" />
-      </a>
-    </td>
-    <td valign="middle">
-      <p><strong><a href="https://crossdesk.hualong-ai.com/">HuaLongAI 华龙算力</a></strong></p>
-      <p>Codex、インジェクションなしの Kiro、Claude モデル向けの、安定した効率的な API リレーです。HuaLongAI はモデルを 100% 公式プロバイダーから直接調達しており、代替品は一切使用していません。高可用性を備え、平均 SLA は 99.2% 以上と公表されています。トークン単位の課金により、請求を 1 件ずつ確認できます。法人契約と請求書の発行にも対応しています。</p>
-    </td>
-  </tr>
-</tbody>
-<tbody>
-  <tr>
-    <td align="center" valign="middle" width="160">
-      <a href="https://zhenapi.ai/p/crossdesk">
-        <img src="apps/desktop/src/gui/ui/icons/sponsors/zhenapi.png" width="128" height="128" alt="ZhenAPI.AI 真API" />
-      </a>
-    </td>
-    <td valign="middle">
-      <p><strong><a href="https://zhenapi.ai/p/crossdesk">ZhenAPI.AI 真API</a></strong></p>
-      <p>透明性と信頼性を兼ね備えたエンタープライズ向けLLM API中継プラットフォーム。Claude、Codex、GPT、Gemini、DeepSeekなどの全モデルに対応しています。100%公式フルスペック直結・劣化なし。透明な従量課金で残高は無期限、新規登録で無料クレジットを進呈し、法人契約および請求書発行にも対応しています。</p>
-    </td>
-  </tr>
-</tbody>
-</table>
-
 ## 概要
 
-CrossDesk は、デスクトップ、ブラウザ、モバイル、ターミナルのクライアントからコンピューターに接続でき、デスクトップウォールで複数のデバイスをまとめて表示・操作できます。[MiniRTC](https://github.com/kunkundi/minirtc) をベースに構築されており、セルフホスティングに対応しています。
+NovaForge Remote は、デスクトップ、ブラウザ、モバイル、ターミナルのクライアントからコンピューターに接続でき、デスクトップウォールで複数のデバイスをまとめて表示・操作できます。[MiniRTC](https://github.com/kunkundi/minirtc) をベースに構築されており、セルフホスティングに対応しています。
 
 [機能](#features) · [ダウンロードと対応プラットフォーム](#download) · [ビルドガイド](#build) · [クイックスタート](#quick-start) · [ターミナル CLI](#cli) · [Agent / MCP](#mcp) · [IP 直接接続](#lan-direct) · [信頼済みデバイス](#trusted-devices) · [プレビュー](#preview) · [ユーザーガイド](docs/USER_GUIDE_EN.md) · [セルフホスティング](#self-hosting) · [ドキュメントとフィードバック](#development) · [スポンサー](#sponsor)
 
@@ -83,7 +42,7 @@ CrossDesk は、デスクトップ、ブラウザ、モバイル、ターミナ�
 
 ## ダウンロードと対応プラットフォーム
 
-[Web サイト](https://www.crossdesk.cn/) または [GitHub Releases](https://github.com/kunkundi/crossdesk/releases) から、お使いの OS と CPU アーキテクチャに合ったパッケージを入手するか、[Web クライアント](https://web.crossdesk.cn/) を直接開いてください。
+[Web サイト](https://231ljk.github.io/NovaForge-Studio/) または [GitHub Releases](https://github.com/231ljk/NovaForge-Remote/releases) から、お使いの OS と CPU アーキテクチャに合ったパッケージを入手するか、[Web クライアント](https://231ljk.github.io/NovaForge-Studio/) を直接開いてください。
 
 | プラットフォーム | 対応状況とインストール |
 | --- | --- |
@@ -111,7 +70,7 @@ CrossDesk は、デスクトップ、ブラウザ、モバイル、ターミナ�
 デスクトップクライアントは Xmake を使用します。Git、Xmake 3.1.1 以降、お使いのプラットフォーム用のツールチェーンと依存関係をインストールしてから、ソースとサブモジュールをクローンします。
 
 ```bash
-git clone --recurse-submodules https://github.com/kunkundi/crossdesk.git
+git clone --recurse-submodules https://github.com/231ljk/NovaForge-Remote.git
 cd crossdesk
 ```
 
@@ -125,8 +84,8 @@ cd crossdesk
 
 ### デバイス ID で接続する
 
-1. **ホストを準備します。** 操作したいコンピューターに CrossDesk をインストールして起動し、ID モードを選択して、サーバーに接続済みの状態になるまで待ちます。その後、**ローカルデスクトップ** で ID とパスワードを確認します。
-2. **接続します。** 別のコンピューターでホストの 9 桁の ID を入力し、**接続** をクリックします。ネイティブのモバイルクライアントや [Web クライアント](https://web.crossdesk.cn/) からも接続できます。
+1. **ホストを準備します。** 操作したいコンピューターに NovaForge Remote をインストールして起動し、ID モードを選択して、サーバーに接続済みの状態になるまで待ちます。その後、**ローカルデスクトップ** で ID とパスワードを確認します。
+2. **接続します。** 別のコンピューターでホストの 9 桁の ID を入力し、**接続** をクリックします。ネイティブのモバイルクライアントや [Web クライアント](https://231ljk.github.io/NovaForge-Studio/) からも接続できます。
 3. **パスワードを確認します。** ホストの現在の接続パスワードを入力し、デスクトップが表示されるまで待ちます。デスクトップ版では **パスワードを記憶する** を選択すると、後で **最近の接続** から再接続できます。
 
 セルフホスティングの場合は、両端を同じサービスに接続し、クライアントをアップグレードする前にサーバーを更新してください。接続手順は [ユーザーガイド](docs/USER_GUIDE_EN.md#quick-start) を、接続、映像、入力の問題については [FAQ](docs/FAQ.md#english) を参照してください。
@@ -170,7 +129,7 @@ cd crossdesk
 ローカルの認証情報、リモート接続、最近のデバイスはメインウィンドウにまとめて表示されます。左上のコントロールで接続モードを切り替えたり、DeskHub を開いたりできます。
 
 <p align="center">
-  <img src="docs/images/desktop-main-en.png" width="800" alt="モード切り替え、ローカル ID、リモート接続のコントロール、最近のデバイスが表示された CrossDesk の ID モード" />
+  <img src="docs/images/desktop-main-en.png" width="800" alt="モード切り替え、ローカル ID、リモート接続のコントロール、最近のデバイスが表示された NovaForge Remote の ID モード" />
 </p>
 
 ### IP モード
@@ -178,7 +137,7 @@ cd crossdesk
 ローカル IP を選択し、ポートとパスワードを編集して、相手のデスクトップのアドレスで接続します。最近の LAN デバイスは下に専用の一覧があります。
 
 <p align="center">
-  <img src="docs/images/desktop-lan-en.png" width="800" alt="ローカル IP とポートの編集、6 文字のパスワード、リモートアドレスの入力欄、最近の LAN デバイスが表示された CrossDesk の IP モード" />
+  <img src="docs/images/desktop-lan-en.png" width="800" alt="ローカル IP とポートの編集、6 文字のパスワード、リモートアドレスの入力欄、最近の LAN デバイスが表示された NovaForge Remote の IP モード" />
 </p>
 
 <a id="deskhub"></a>
@@ -222,7 +181,7 @@ Windows、macOS、Linux X11 のホストでは、**ビデオ設定 → 解像度
 
 ## ターミナルクライアント CLI
 
-`crossdesk-cli` は 9 桁のデバイス ID でホストに接続し、読み取り専用かつミュートのモードで起動します。標準的なターミナルでは ANSI の文字によるレンダリングを使用し、Kitty または Sixel のグラフィックスプロトコルに対応したターミナルではピクセルのグラフィックスを表示できます。CLI は、モニターの選択、画質の設定、詳細のズーム、パン、任意のキーボード/マウス操作に対応しています。デスクトップ GUI とは独立してビルドできます。ホストには引き続き CrossDesk とキャプチャ可能なグラフィカルセッションが必要で、シグナリングサービスは一時的な `cli` ID に対応している必要があります。
+`crossdesk-cli` は 9 桁のデバイス ID でホストに接続し、読み取り専用かつミュートのモードで起動します。標準的なターミナルでは ANSI の文字によるレンダリングを使用し、Kitty または Sixel のグラフィックスプロトコルに対応したターミナルではピクセルのグラフィックスを表示できます。CLI は、モニターの選択、画質の設定、詳細のズーム、パン、任意のキーボード/マウス操作に対応しています。デスクトップ GUI とは独立してビルドできます。ホストには引き続き NovaForge Remote とキャプチャ可能なグラフィカルセッションが必要で、シグナリングサービスは一時的な `cli` ID に対応している必要があります。
 
 ### 表示のプレビュー
 
@@ -232,8 +191,8 @@ Windows、macOS、Linux X11 のホストでは、**ビデオ設定 → 解像度
     <th width="50%">Kitty のピクセルグラフィックス</th>
   </tr>
   <tr>
-    <td><img src="docs/images/cli-ansi-overview.png" width="480" alt="上部に読み取り専用モードと接続状態、下部にショートカットが表示された、CrossDesk CLI の ANSI クアドラントによる全体表示" /></td>
-    <td><img src="docs/images/cli-kitty-overview.png" width="480" alt="同じリモートデスクトップをステータスバーとショートカットとともにピクセルで描画した、CrossDesk CLI の Kitty プロトコルによる全体表示" /></td>
+    <td><img src="docs/images/cli-ansi-overview.png" width="480" alt="上部に読み取り専用モードと接続状態、下部にショートカットが表示された、NovaForge Remote CLI の ANSI クアドラントによる全体表示" /></td>
+    <td><img src="docs/images/cli-kitty-overview.png" width="480" alt="同じリモートデスクトップをステータスバーとショートカットとともにピクセルで描画した、NovaForge Remote CLI の Kitty プロトコルによる全体表示" /></td>
   </tr>
   <tr>
     <td>標準的なターミナルでは、色付きの文字でデスクトップを表示します。<code>+/-</code> またはホイールで、マウスの位置を中心にズームできます。</td>
@@ -247,24 +206,24 @@ ANSI は文字を、Kitty はピクセルを表示します。見た目はター
 
 ### npm からインストールして接続する
 
-**Node.js 22 以降** と npm をインストールしてから、[@chunkdash/crossdesk-cli](https://www.npmjs.com/package/@chunkdash/crossdesk-cli) を入手します。npm がお使いの OS と CPU アーキテクチャに合ったネイティブの実行ファイルを選択するため、Xmake や C++ のツールチェーンは不要です。
+**Node.js 22 以降** と npm をインストールしてから、[@novaforge/remote-cli](https://www.npmjs.com/package/@novaforge/remote-cli) を入手します。npm がお使いの OS と CPU アーキテクチャに合ったネイティブの実行ファイルを選択するため、Xmake や C++ のツールチェーンは不要です。
 
 ```sh
-npm install -g @chunkdash/crossdesk-cli@latest
+npm install -g @novaforge/remote-cli@latest
 crossdesk-cli doctor --json
 crossdesk-cli 123456789
 ```
 
-`123456789` をホストの 9 桁のデバイス ID に置き換え、非表示のプロンプトでパスワードを入力します。接続は読み取り専用かつミュートのモードで始まります。`doctor` は接続せずにローカル環境を確認します。更新するには、もう一度 `npm install -g @chunkdash/crossdesk-cli@latest` を実行します。
+`123456789` をホストの 9 桁のデバイス ID に置き換え、非表示のプロンプトでパスワードを入力します。接続は読み取り専用かつミュートのモードで始まります。`doctor` は接続せずにローカル環境を確認します。更新するには、もう一度 `npm install -g @novaforge/remote-cli@latest` を実行します。
 
 グローバルにインストールせずに `npx` を使うこともできます。初回の実行時に、対応するプラットフォームのパッケージがダウンロードされます。
 
 ```sh
-npx @chunkdash/crossdesk-cli@latest doctor --json
-npx @chunkdash/crossdesk-cli@latest 123456789
+npx @novaforge/remote-cli@latest doctor --json
+npx @novaforge/remote-cli@latest 123456789
 ```
 
-メインの `@chunkdash/crossdesk-cli` パッケージは、npm の optional dependencies を有効にしてインストールしてください。`--omit=optional` は付けないでください。プラットフォームのパッケージだけをインストールしても、`crossdesk-cli` コマンドは登録されません。プラットフォームの要件、古いパッケージからの移行、トラブルシューティングについては [npm 配布ガイド](apps/cli/docs/npm-distribution.md)（中国語）を参照してください。
+メインの `@novaforge/remote-cli` パッケージは、npm の optional dependencies を有効にしてインストールしてください。`--omit=optional` は付けないでください。プラットフォームのパッケージだけをインストールしても、`crossdesk-cli` コマンドは登録されません。プラットフォームの要件、古いパッケージからの移行、トラブルシューティングについては [npm 配布ガイド](apps/cli/docs/npm-distribution.md)（中国語）を参照してください。
 
 ### 日常的な操作
 
@@ -278,7 +237,7 @@ crossdesk-cli 123456789 --renderer ansi
 crossdesk-cli 123456789 --renderer kitty
 ```
 
-CLI はデバイス ID で接続します。IP 直接接続、音声の再生、ファイル転送、クリップボードの同期、信頼済みデバイスの制限が有効なホストには、現在対応していません。ホストには CrossDesk と利用可能なデスクトップセッションが必要です。セルフホストのサーバーは CLI での接続に対応している必要があります。
+CLI はデバイス ID で接続します。IP 直接接続、音声の再生、ファイル転送、クリップボードの同期、信頼済みデバイスの制限が有効なホストには、現在対応していません。ホストには NovaForge Remote と利用可能なデスクトップセッションが必要です。セルフホストのサーバーは CLI での接続に対応している必要があります。
 
 [CLI の完全なガイド](apps/cli/README.md) · [オプション、Pi 拡張、ソースからのビルド](apps/cli/docs/terminal-client.md) · [インストールのトラブルシューティング](apps/cli/docs/npm-distribution.md)（中国語）
 
@@ -286,10 +245,10 @@ CLI はデバイス ID で接続します。IP 直接接続、音声の再生、
 
 ## Agent と MCP
 
-[CrossDesk MCP](apps/mcp/README.md) を使うと、Codex または DeepSeek Harness のチャットでリモートのタスクを依頼し、右側でリモート画面を見守ることができます。リモートコンピューターで CrossDesk を起動し、以下のローカルアプリ向けのインストールガイドに従ってから、パネルでデバイスを選んで承認します。
+[NovaForge Remote MCP](apps/mcp/README.md) を使うと、Codex または DeepSeek Harness のチャットでリモートのタスクを依頼し、右側でリモート画面を見守ることができます。リモートコンピューターで NovaForge Remote を起動し、以下のローカルアプリ向けのインストールガイドに従ってから、パネルでデバイスを選んで承認します。
 
 <p align="center">
-  <img src="docs/images/mcp-minesweeper.gif" width="784" alt="Codex が CrossDesk MCP でリモートの Mac mini に接続し、ブラウザで中級のマインスイーパーをクリアする様子" />
+  <img src="docs/images/mcp-minesweeper.gif" width="784" alt="Codex が NovaForge Remote MCP でリモートの Mac mini に接続し、ブラウザで中級のマインスイーパーをクリアする様子" />
 </p>
 
 | ホスト | インストールと設定 | リモート映像 |
@@ -298,7 +257,7 @@ CLI はデバイス ID で接続します。IP 直接接続、音声の再生、
 | DeepSeek Harness デスクトップ（DSH） | [DSH のセットアップ](apps/mcp/README.md#install-dsh)（中国語）: プラットフォーム用のプラグインパッケージを 1 つインストールします。MCP は自動で登録されます | プラグインが現在のチャットのブラウザサイドバーを自動で開きます |
 
 1. [ローカルコンピューター用のプラットフォームパッケージをダウンロード](apps/mcp/README.md#install-package) し、上の表にあるお使いのアプリ向けのガイドに従います。
-2. Agent に CrossDesk を開くよう依頼します。ローカルの監視パネルでデバイスを選んでパスワードを入力し、表示のみまたは操作のアクセスを許可します。パスワードの保存と、今後の自動接続の許可は別々に選択します。
+2. Agent に NovaForge Remote を開くよう依頼します。ローカルの監視パネルでデバイスを選んでパスワードを入力し、表示のみまたは操作のアクセスを許可します。パスワードの保存と、今後の自動接続の許可は別々に選択します。
 3. Agent はスクリーンショット、キーボードとマウスの操作、構造化されたデスクトップツールを使用します。ライブで見守る、Agent を一時停止する、手動で引き継ぐ、切断する、といったことができます。
 
 このサービスは、最大 8 台のデバイスの同時セッション、複数ディスプレイの観察、リモートのテキストクリップボード、ファイルの参照と転送、音声、システムのロック、ローカルで入力したパスワードによるロック解除に対応しています。ウィンドウとアクセシビリティの操作は、リモートのプラットフォームと権限によって異なり、一部のツールには更新されたホストが必要です。ブラウザ、ターミナル、MCP Apps のパネルは、それぞれホストの要件が異なります。設定と互換性については [MCP ガイド](apps/mcp/README.md)（中国語）を参照してください。
@@ -337,8 +296,8 @@ PC 版クライアントは操作側とホストの両方として動作し、�
 
 ## 無人アクセスとヘッドレスアクセス
 
-- **Windows:** CrossDesk Service は、ロック画面、サインイン、セキュアデスクトップに対応しています。インストール済みの Release ビルドで **オートスタート** を有効にすると、サインインの前後で同じデバイス ID とパスワードが使われます。サインイン後、クライアントはシステムトレイで起動し、既存のリモート接続は継続されます。ポータブル版と Debug ビルドにはこのスイッチがありません。モニターがない場合、ホストは仮想ディスプレイの準備を試み、以前に記録された解像度を復元します。機能、制限、コマンドについては [Windows 無人アクセスガイド](docs/USER_GUIDE_EN.md#windows-service) を参照してください。
-- **macOS** では、ディスプレイを接続していない Mac にログインしていれば、CrossDesk が仮想ディスプレイを自動で作成できます。Snug を別途インストールする必要はありません。この機能は [Snug 2.8.0](https://github.com/zephyr4123/snug/tree/v2.8.0) の仮想ディスプレイ実装を基にしています。
+- **Windows:** NovaForge Remote Service は、ロック画面、サインイン、セキュアデスクトップに対応しています。インストール済みの Release ビルドで **オートスタート** を有効にすると、サインインの前後で同じデバイス ID とパスワードが使われます。サインイン後、クライアントはシステムトレイで起動し、既存のリモート接続は継続されます。ポータブル版と Debug ビルドにはこのスイッチがありません。モニターがない場合、ホストは仮想ディスプレイの準備を試み、以前に記録された解像度を復元します。機能、制限、コマンドについては [Windows 無人アクセスガイド](docs/USER_GUIDE_EN.md#windows-service) を参照してください。
+- **macOS** では、ディスプレイを接続していない Mac にログインしていれば、NovaForge Remote が仮想ディスプレイを自動で作成できます。Snug を別途インストールする必要はありません。この機能は [Snug 2.8.0](https://github.com/zephyr4123/snug/tree/v2.8.0) の仮想ディスプレイ実装を基にしています。
 - **Linux:** 既存のデスクトップを再利用するか、独立した Xvfb / Xfce セッションを作成します。[Linux のヘッドレス運用](docs/HEADLESS_EN.md) を参照してください。
 
 <a id="self-hosting"></a>
@@ -347,7 +306,7 @@ PC 版クライアントは操作側とホストの両方として動作し、�
 
 独自のシグナリングサービスと TURN サービスをホストし、**設定 → 一般 → セルフホストサーバー** で有効にします。操作側とホストの両方が同じサービスを使用する必要があります。
 
-[デプロイガイド](docs/SELF_HOSTING_EN.md) · [クライアントの設定](docs/USER_GUIDE_EN.md#self-hosting) · [サーバーのソース](https://github.com/kunkundi/crossdesk-server) · [Web クライアントのデプロイ](https://github.com/kunkundi/crossdesk-web-client)
+[デプロイガイド](docs/SELF_HOSTING_EN.md) · [クライアントの設定](docs/USER_GUIDE_EN.md#self-hosting) · [サーバーのソース](https://github.com/231ljk/NovaForge-Remote-server) · [Web クライアントのデプロイ](https://github.com/231ljk/NovaForge-Remote-web-client)
 
 <a id="development"></a>
 
@@ -362,55 +321,21 @@ PC 版クライアントは操作側とホストの両方として動作し、�
 - [アーキテクチャと連携](docs/README.md#构建与集成)（中国語）: GUI と接続のアーキテクチャ、CLI / MCP のインターフェイス、対応プラットフォーム。
 - [バージョンとリリース](docs/VERSIONING.md)（中国語）: コンポーネントのバージョン同期、リリース番号、更新マニフェスト。
 
-デスクトップのメインメニューから **フィードバック・ご提案** を開くと、診断ログをエクスポートして [Issue を報告](https://github.com/kunkundi/crossdesk/issues) できます。両方のオペレーティングシステム、クライアントのバージョン、接続モード、エラーメッセージ、再現手順を記載してください。共有する前に、ログやスクリーンショットに個人情報が含まれていないか確認してください。[フィードバックと診断ログ](docs/USER_GUIDE_EN.md#feedback) を参照してください。
-
-<a id="sponsor"></a>
-
-## スポンサーとサポート
-
-### 支援者
-
-<p>
-  <a href="https://afdian.com/u/41c14324f4b511ee8d785254001e7c00"><img src="docs/images/backers/tantiancheng.png" width="48" height="48" alt="TanTianCheng" /></a>
-  <a href="https://afdian.com/u/0229e818d9a711f1b32852540025c377"><img src="docs/images/backers/afdian-avatar-purple.png" width="48" height="48" alt="爱发电用户_KwnM" /></a>
-  <a href="https://afdian.com/u/1dfe098add7011f180f252540025c377"><img src="docs/images/backers/afdian-avatar-purple.png" width="48" height="48" alt="爱发电用户_k7rE" /></a>
-  <a href="https://afdian.com/u/52890a84df4011f1be6a525400c8052f"><img src="docs/images/backers/afdian-avatar-purple.png" width="48" height="48" alt="爱发电用户_52890" /></a>
-  <a href="https://afdian.com/u/49d40918e87311efb07a5254001e7c00"><img src="docs/images/backers/xs-guend.png" width="48" height="48" alt="XS.GUEND" /></a>
-  <a href="https://afdian.com/u/e9addbece5b211f1970052540025c377"><img src="docs/images/backers/afdian-avatar-purple.png" width="48" height="48" alt="爱发电用户_e9add" /></a>
-  <a href="https://afdian.com/u/ec7329c4bc1511eda50252540025c377"><img src="docs/images/backers/afdian-avatar-yellow.png" width="48" height="48" alt="爱发电用户_ucXS" /></a>
-  <a href="https://afdian.com/u/16035876e7dd11f19a125254001e7c00"><img src="docs/images/backers/afdian-avatar-blue.png" width="48" height="48" alt="爱发电用户_Bvxr" /></a>
-  <a href="https://afdian.com/u/16e41a40e81011f1916a52540025c377"><img src="docs/images/backers/afdian-avatar-purple.png" width="48" height="48" alt="爱发电用户_YBPw" /></a>
-  <a href="https://afdian.com/u/71c92d5ea13f11ed9aa55254001e7c00"><img src="docs/images/backers/wang-songya.png" width="48" height="48" alt="汪凇涯" /></a>
-  <a href="https://afdian.com/u/6015f4c0e88011f184be525400c8052f"><img src="docs/images/backers/afdian-avatar-blue.png" width="48" height="48" alt="Google" /></a>
-  <a href="https://afdian.com/u/6d43b79ce9b411f198c952540025c377"><img src="docs/images/backers/afdian-avatar-purple.png" width="48" height="48" alt="爱发电用户_6d43b" /></a>
-  <a href="https://afdian.com/u/415f656eea1711f187dd52540025c377"><img src="docs/images/backers/afdian-avatar-purple.png" width="48" height="48" alt="爱发电用户_3kYf" /></a>
-  <a href="https://afdian.com/u/24dcb50cebc211f1a8a852540025c377"><img src="docs/images/backers/afdian-avatar-purple.png" width="48" height="48" alt="爱发电用户_24dcb" /></a>
-  <a href="https://afdian.com/u/7ce8a018ebcb11f1ad9352540025c377"><img src="docs/images/backers/afdian-avatar-purple.png" width="48" height="48" alt="爱发电用户_7ce8a" /></a>
-  <a href="https://afdian.com/u/c01fb29cc9c011efa6c052540025c377"><img src="docs/images/backers/trixie.png" width="48" height="48" alt="Trixie" /></a>
-  <a href="https://afdian.com/u/42db1258ebed11f18cfa5254001e7c00"><img src="docs/images/backers/afdian-avatar-purple.png" width="48" height="48" alt="爱发电用户_42db1" /></a>
-</p>
-
-### スポンサーになる
-
-CrossDesk が役に立ったら、以下のいずれかのプラットフォームを通じて、継続的な開発、クロスプラットフォームのテスト、メンテナンスへのスポンサーをご検討ください。ご支援ありがとうございます！
-
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-FF6433?logo=kofi&logoColor=white)](https://ko-fi.com/kunkundi)
-[![GitHub Sponsors](https://img.shields.io/badge/GitHub_Sponsors-C93C45?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/kunkundi)
-[![AFDIAN](https://img.shields.io/badge/AFDIAN-946CE6?logo=afdian&logoColor=white)](https://afdian.com/a/kunkundi)
+デスクトップのメインメニューから **フィードバック・ご提案** を開くと、診断ログをエクスポートして [Issue を報告](https://github.com/231ljk/NovaForge-Remote/issues) できます。両方のオペレーティングシステム、クライアントのバージョン、接続モード、エラーメッセージ、再現手順を記載してください。共有する前に、ログやスクリーンショットに個人情報が含まれていないか確認してください。[フィードバックと診断ログ](docs/USER_GUIDE_EN.md#feedback) を参照してください。
 
 ## 謝辞とライセンス
 
-CrossDesk を紹介し、フィードバックを寄せてくださった [HelloGitHub](https://hellogithub.com/)、[Ruanyf Weekly](https://github.com/ruanyf/weekly)、[LinuxDo](https://linux.do) コミュニティに感謝します。
+NovaForge Remote を紹介し、フィードバックを寄せてくださった [HelloGitHub](https://hellogithub.com/)、[Ruanyf Weekly](https://github.com/ruanyf/weekly)、[LinuxDo](https://linux.do) コミュニティに感謝します。
 
 Copyright (c) 2026 JUNKUN DI.
 
-CrossDesk は [GPL-3.0-only](LICENSE) のもとでライセンスされています。[プライバシーポリシー](PRIVACY.md#english) を参照してください。
+NovaForge Remote は [GPL-3.0-only](LICENSE) のもとでライセンスされています。[プライバシーポリシー](PRIVACY.md#english) を参照してください。
 
 ### コード署名ポリシー
 
-CrossDesk は、このリポジトリからビルドされた公式の Windows リリースの署名に SignPath.io を使用しています。
+NovaForge Remote は、このリポジトリからビルドされた公式の Windows リリースの署名に SignPath.io を使用しています。
 
 **無料のコード署名は [SignPath.io](https://signpath.io/) により提供され、証明書は [SignPath Foundation](https://signpath.org/) が発行しています。**
 
-- **コミッターとレビュアー:** [kunkundi](https://github.com/kunkundi)
-- **承認者:** [kunkundi](https://github.com/kunkundi)
+- **コミッターとレビュアー:** [231ljk](https://github.com/231ljk)
+- **承認者:** [231ljk](https://github.com/231ljk)

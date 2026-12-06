@@ -1,4 +1,4 @@
-# CrossDesk Mobile (native iOS)
+# NovaForge Remote Mobile (native iOS)
 
 [App Store](https://apps.apple.com/app/id6828859211) · [User guide](../../docs/USER_GUIDE_EN.md#ios) · [Build and signing](#build) · [Licenses](#third-party-licenses)
 
@@ -81,7 +81,7 @@ Clone the repository with its submodules. Run these commands from the parent
 directory where you want to place the checkout:
 
 ```sh
-git clone --recurse-submodules https://github.com/kunkundi/crossdesk.git
+git clone --recurse-submodules https://github.com/231ljk/NovaForge-Remote.git
 cd crossdesk
 ```
 
@@ -89,7 +89,7 @@ For an existing checkout, run `git submodule update --init --recursive` from
 the repository root. All remaining commands below use that root directory.
 For a released app, select the tag shown in **Settings → About and open-source
 licenses** when cloning: `git clone --branch <source-tag> --recurse-submodules
-https://github.com/kunkundi/crossdesk.git`. Combined releases share the desktop
+https://github.com/231ljk/NovaForge-Remote.git`. Combined releases share the desktop
 tag's numeric version. Use the source tag or commit recorded in the app to
 identify its exact source.
 
@@ -115,7 +115,7 @@ with Xmake precompiled package downloads disabled.
    Developer Mode as prompted by Xcode, then build and run. See Apple's
    [device setup guide](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices).
 
-The first build phase builds MiniRTC and the CrossDesk wire library, downloads
+The first build phase builds MiniRTC and the NovaForge Remote wire library, downloads
 and builds their dependencies, then merges the iPhoneOS archives into a local library under
 `Vendor/`. OpenSSL is kept separate and packaged as a static framework with SDK
 privacy resources in the Xcode products directory. Device and simulator builds
@@ -248,7 +248,7 @@ records the iOS tag and exact application/MiniRTC commits.
 Mobile releases keep the desktop `latest` tag and GitHub's latest release
 selection unchanged. After uploading the ZIP, the workflow merges its server
 URL, version and release date into `downloads.ios-arm64` in the shared
-`https://version.crossdesk.cn/version.json`.
+`https://version.231ljk.github.io/NovaForge-Studio/version.json`.
 This entry describes the unsigned download artifact; the iOS app checks the
 App Store listing for its own updates instead.
 Top-level desktop version information and other platforms' entries are retained.
@@ -395,7 +395,7 @@ requirement without an installable-update badge.
 Installable new releases show the existing red badge on the home Settings
 button and “新版本” with a red dot in Settings → About. About shows the version
 and **前往 App Store 更新**, linking directly to the application's App Store
-page. The remote desktop's separate upgrade check still uses the CrossDesk
+page. The remote desktop's separate upgrade check still uses the NovaForge Remote
 version manifest.
 
 ## Announcements
@@ -437,7 +437,7 @@ and rejects a build if they are present, including in cached archives.
 
 **设置 → 关于** shows the app version and links to the application's
 license, open-source components, and source/build information. `crossdesk_wire`
-is part of CrossDesk's own source and is covered by its application license,
+is part of NovaForge Remote's own source and is covered by its application license,
 not a separate third-party entry. OpenFEC is acknowledged at the top of the
 open-source components page, with its INRIA copyright, CeCILL-C terms and limited
 warranty/liability notice. Its embedded BSD and CC-BY-SA notices are preserved
@@ -446,7 +446,7 @@ in the source-notices document as well.
 `licenses/sources.json` pins the reviewed source archives (SHA-256), notice-review
 Git revisions, selected legal files and source-notice extraction rules.
 `CrossDeskMobile/Resources/ThirdPartyLicenses.json` is the generated resource
-bundled by Xcode. The catalog covers CrossDesk and 25 dependency entries for the default iOS build,
+bundled by Xcode. The catalog covers NovaForge Remote and 25 dependency entries for the default iOS build,
 including header-only dependencies, GLib's proxy-libintl, spdlog's bundled fmt,
 WebRTC-derived code, inih, and the applicable patent notices. Host build tools,
 OpenH264, desktop-only libraries, and the disabled UPnP dependency stack are excluded.
@@ -645,8 +645,8 @@ shows the platform name. Existing history without platform metadata shows
 `未知` until host information is received from a subsequent connection.
 
 For black-screen diagnosis, keep Xcode's debug console open and look for
-`CrossDesk` and `VideoToolbox` messages. With VideoToolbox H.264 decoding selected, look for
-`VideoToolbox decoded frame` from MiniRTC and `CrossDesk delivered latest frame`
+`NovaForge Remote` and `VideoToolbox` messages. With VideoToolbox H.264 decoding selected, look for
+`VideoToolbox decoded frame` from MiniRTC and `NovaForge Remote delivered latest frame`
 from the iOS bridge. Other codec paths do not produce the VideoToolbox message.
 If decoded frames do not reach the bridge, check that the selected stream is
 named `Display1`, `Display2`, and so on. If no frames decode, check the selected

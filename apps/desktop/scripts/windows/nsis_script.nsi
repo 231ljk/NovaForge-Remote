@@ -5,17 +5,17 @@
 !define /ifndef APP_BUILD_DIR "..\..\..\..\build\windows\${TARGET_ARCH}\release"
 
 ; Installer initial constants
-!define PRODUCT_NAME "CrossDesk"
+!define PRODUCT_NAME "NovaForge Remote"
 !define PRODUCT_VERSION "${VERSION}"
 !define PRODUCT_VERSION_NUMERIC "${VERSION_NUMERIC}"
-!define PRODUCT_PUBLISHER "CrossDesk"
-!define PRODUCT_WEB_SITE "https://www.crossdesk.cn/"
-!define APP_NAME "CrossDesk"
-!define UNINSTALL_REG_KEY "CrossDesk"
+!define PRODUCT_PUBLISHER "NovaForge Remote"
+!define PRODUCT_WEB_SITE "https://231ljk.github.io/NovaForge-Studio/"
+!define APP_NAME "NovaForge Remote"
+!define UNINSTALL_REG_KEY "NovaForge Remote"
 !define UNLOCK_CLSID "{FBEC31A3-7425-4EB0-9A95-C0F61B79CF3A}"
 !define UNLOCK_PROVIDER "Software\Microsoft\Windows\CurrentVersion\Authentication\Credential Providers\${UNLOCK_CLSID}"
 !define UNLOCK_COM "Software\Classes\CLSID\${UNLOCK_CLSID}"
-!define PRODUCT_SERVICE_NAME "CrossDeskService"
+!define PRODUCT_SERVICE_NAME "NovaForgeRemoteService"
 
 ; Installer icon path
 !define MUI_ICON "${__FILEDIR__}\..\..\resources\windows\crossdesk.ico"
@@ -57,7 +57,7 @@ Var PurgeLocalData
 Function .onInit
     !if "${TARGET_ARCH}" == "x64"
         ${IfNot} ${RunningX64}
-            MessageBox MB_ICONSTOP|MB_OK "For 32-bit Windows, use the CrossDesk x86 installer." /SD IDOK
+            MessageBox MB_ICONSTOP|MB_OK "For 32-bit Windows, use the NovaForge Remote x86 installer." /SD IDOK
             SetErrorLevel 1
             Abort
         ${EndIf}
@@ -72,19 +72,19 @@ Function .onInit
 FunctionEnd
 
 Name "${PRODUCT_NAME} ${PRODUCT_VERSION}"
-OutFile "crossdesk-win-${TARGET_ARCH}-${PRODUCT_VERSION}.exe"
+OutFile "novaforge-remote-win-${TARGET_ARCH}-${PRODUCT_VERSION}.exe"
 VIProductVersion "${PRODUCT_VERSION_NUMERIC}"
-VIAddVersionKey /LANG=2052 "CompanyName" "CrossDesk"
-VIAddVersionKey /LANG=2052 "FileDescription" "CrossDesk Installer"
+VIAddVersionKey /LANG=2052 "CompanyName" "NovaForge Remote"
+VIAddVersionKey /LANG=2052 "FileDescription" "NovaForge Remote Installer"
 VIAddVersionKey /LANG=2052 "FileVersion" "${PRODUCT_VERSION}"
-VIAddVersionKey /LANG=2052 "LegalCopyright" "Copyright (C) CrossDesk contributors"
-VIAddVersionKey /LANG=2052 "OriginalFilename" "crossdesk-win-${TARGET_ARCH}-${PRODUCT_VERSION}.exe"
+VIAddVersionKey /LANG=2052 "LegalCopyright" "Copyright (C) NovaForge Remote contributors"
+VIAddVersionKey /LANG=2052 "OriginalFilename" "novaforge-remote-win-${TARGET_ARCH}-${PRODUCT_VERSION}.exe"
 VIAddVersionKey /LANG=2052 "ProductName" "${PRODUCT_NAME}"
 VIAddVersionKey /LANG=2052 "ProductVersion" "${PRODUCT_VERSION}"
 !if "${TARGET_ARCH}" == "x64"
-    InstallDir "$PROGRAMFILES64\CrossDesk"
+    InstallDir "$PROGRAMFILES64\NovaForge Remote"
 !else
-    InstallDir "$PROGRAMFILES\CrossDesk"
+    InstallDir "$PROGRAMFILES\NovaForge Remote"
 !endif
 InstallDirRegKey HKCU "Software\${PRODUCT_NAME}" "InstallDir"
 ShowInstDetails show
@@ -95,13 +95,13 @@ Section "MainSection"
     ${If} $UpdateMode = 1
         Goto installApp
     ${EndIf}
-    ; Check if CrossDesk is running
-    StrCpy $1 "CrossDesk.exe"
+    ; Check if NovaForge Remote is running
+    StrCpy $1 "NovaForgeRemote.exe"
     
     nsProcess::_FindProcess "$1"
     Pop $R0
     ${If} $R0 = 0  ;
-        MessageBox MB_ICONQUESTION|MB_YESNO "CrossDesk is running. Do you want to close it and continue the installation?" IDYES closeApp IDNO cancelInstall
+        MessageBox MB_ICONQUESTION|MB_YESNO "NovaForge Remote is running. Do you want to close it and continue the installation?" IDYES closeApp IDNO cancelInstall
     ${Else}
         Goto installApp
     ${EndIf}
@@ -125,12 +125,12 @@ installApp:
     SetOverwrite on
 
     ; Main application executable path
-    File /oname=CrossDesk.exe "${APP_BUILD_DIR}\crossdesk.exe"
-    File "${APP_BUILD_DIR}\crossdesk_updater.exe"
+    File "${APP_BUILD_DIR}\NovaForgeRemote.exe"
+    File "${APP_BUILD_DIR}\NovaForgeRemoteUpdater.exe"
     ; Bundle service-side binaries required by the Windows service flow
-    File "${APP_BUILD_DIR}\crossdesk_service.exe"
-    File "${APP_BUILD_DIR}\crossdesk_session_helper.exe"
-    File "${APP_BUILD_DIR}\crossdesk_privacy_cursor_helper.exe"
+    File "${APP_BUILD_DIR}\NovaForgeRemoteService.exe"
+    File "${APP_BUILD_DIR}\NovaForgeRemoteHelper.exe"
+    File "${APP_BUILD_DIR}\NovaForgeRemoteCursor.exe"
     File "${APP_BUILD_DIR}\crossdesk_privacy_window.dll"
     ; Require the Slint runtime so an incomplete build cannot be packaged.
     File "${APP_BUILD_DIR}\slint_cpp.dll"
@@ -154,7 +154,7 @@ installApp:
         File "${APP_BUILD_DIR}\crossdesk_unlock.dll"
         WriteRegStr HKLM "${UNLOCK_COM}\InprocServer32" "" "$SYSDIR\crossdesk_unlock.dll"
         WriteRegStr HKLM "${UNLOCK_COM}\InprocServer32" "ThreadingModel" "Apartment"
-        WriteRegStr HKLM "${UNLOCK_PROVIDER}" "" "CrossDesk"
+        WriteRegStr HKLM "${UNLOCK_PROVIDER}" "" "NovaForge Remote"
         SetOutPath "$INSTDIR"
     !if "${TARGET_ARCH}" == "x64"
         ${EnableX64FSRedirection}
@@ -168,12 +168,12 @@ installApp:
     ; Import the previous user's startup preference after installing service
     ; binaries. The migration CLI also runs during a silent updater install.
     ClearErrors
-    ExecWait '"$INSTDIR\CrossDesk.exe" --autostart-migrate' $0
+    ExecWait '"$INSTDIR\NovaForgeRemote.exe" --autostart-migrate' $0
     ${If} ${Errors}
     ${OrIf} $0 != 0
-        DetailPrint "CrossDesk will retry auto-start migration on the next launch."
+        DetailPrint "NovaForge Remote will retry auto-start migration on the next launch."
         IfSilent +2
-        MessageBox MB_ICONEXCLAMATION|MB_OK "CrossDesk will retry auto-start migration when you next open it."
+        MessageBox MB_ICONEXCLAMATION|MB_OK "NovaForge Remote will retry auto-start migration when you next open it."
     ${EndIf}
 
     ; Write uninstall information
@@ -185,7 +185,7 @@ installApp:
     WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${UNINSTALL_REG_KEY}" "InstallLocation" "$INSTDIR"
     WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${UNINSTALL_REG_KEY}" "Publisher" "${PRODUCT_PUBLISHER}"
     WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${UNINSTALL_REG_KEY}" "URLInfoAbout" "${PRODUCT_WEB_SITE}"
-    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${UNINSTALL_REG_KEY}" "DisplayIcon" "$INSTDIR\CrossDesk.exe"
+    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${UNINSTALL_REG_KEY}" "DisplayIcon" "$INSTDIR\NovaForgeRemote.exe"
     WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${UNINSTALL_REG_KEY}" "NoModify" 1
     WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${UNINSTALL_REG_KEY}" "NoRepair" 1
     WriteRegStr HKCU "Software\${PRODUCT_NAME}" "InstallDir" "$INSTDIR"
@@ -193,20 +193,20 @@ SectionEnd
 
 Section -AdditionalIcons
     ; Desktop shortcut
-    CreateShortCut "$DESKTOP\${PRODUCT_NAME}.lnk" "$INSTDIR\CrossDesk.exe" "" "$INSTDIR\CrossDesk.exe"
+    CreateShortCut "$DESKTOP\${PRODUCT_NAME}.lnk" "$INSTDIR\NovaForgeRemote.exe" "" "$INSTDIR\NovaForgeRemote.exe"
 
     ; Start menu shortcut
-    CreateShortCut "$SMPROGRAMS\${PRODUCT_NAME}.lnk" "$INSTDIR\CrossDesk.exe" "" "$INSTDIR\CrossDesk.exe"
+    CreateShortCut "$SMPROGRAMS\${PRODUCT_NAME}.lnk" "$INSTDIR\NovaForgeRemote.exe" "" "$INSTDIR\NovaForgeRemote.exe"
 SectionEnd
 
 Section "Uninstall"
-    ; Check if CrossDesk is running
-    StrCpy $1 "CrossDesk.exe"
+    ; Check if NovaForge Remote is running
+    StrCpy $1 "NovaForgeRemote.exe"
     
     nsProcess::_FindProcess "$1"
     Pop $R0
     ${If} $R0 = 0
-        MessageBox MB_ICONQUESTION|MB_YESNO "CrossDesk is running. Do you want to close it and uninstall?" IDYES closeApp IDNO cancelUninstall
+        MessageBox MB_ICONQUESTION|MB_YESNO "NovaForge Remote is running. Do you want to close it and uninstall?" IDYES closeApp IDNO cancelUninstall
     ${Else}
         Goto uninstallApp
     ${EndIf}
@@ -224,10 +224,10 @@ cancelUninstall:
 
 uninstallApp:
     ClearErrors
-    ExecWait '"$INSTDIR\CrossDesk.exe" --autostart-uninstall' $0
+    ExecWait '"$INSTDIR\NovaForgeRemote.exe" --autostart-uninstall' $0
     ${If} ${Errors}
     ${OrIf} $0 != 0
-        MessageBox MB_ICONEXCLAMATION|MB_OK "Could not remove CrossDesk auto-start. Remove any remaining CrossDesk Autostart tasks in Task Scheduler."
+        MessageBox MB_ICONEXCLAMATION|MB_OK "Could not remove NovaForge Remote auto-start. Remove any remaining NovaForge Remote Autostart tasks in Task Scheduler."
     ${EndIf}
 
     ; LogonUI loads this DLL as SYSTEM. Always use the native, protected
@@ -251,10 +251,10 @@ uninstallApp:
     Call un.UnregisterInstalledService
     ${If} $PurgeLocalData == ${BST_CHECKED}
         ClearErrors
-        ExecWait '"$INSTDIR\CrossDesk.exe" --purge-local-data' $0
+        ExecWait '"$INSTDIR\NovaForgeRemote.exe" --purge-local-data' $0
         ${If} ${Errors}
         ${OrIf} $0 != 0
-            MessageBox MB_ICONSTOP|MB_OK "未能清除全部 CrossDesk 数据。请关闭占用这些文件的程序，然后重新运行卸载。" /SD IDOK
+            MessageBox MB_ICONSTOP|MB_OK "未能清除全部 NovaForge Remote 数据。请关闭占用这些文件的程序，然后重新运行卸载。" /SD IDOK
             SetErrorLevel 1
             Quit
         ${EndIf}
@@ -262,11 +262,11 @@ uninstallApp:
     Call un.RemoveUsbmmiddDriver
 
     ; Delete main executable and uninstaller
-    Delete "$INSTDIR\CrossDesk.exe"
-    Delete "$INSTDIR\crossdesk_updater.exe"
-    Delete "$INSTDIR\crossdesk_service.exe"
-    Delete "$INSTDIR\crossdesk_session_helper.exe"
-    Delete "$INSTDIR\crossdesk_privacy_cursor_helper.exe"
+    Delete "$INSTDIR\NovaForgeRemote.exe"
+    Delete "$INSTDIR\NovaForgeRemoteUpdater.exe"
+    Delete "$INSTDIR\NovaForgeRemoteService.exe"
+    Delete "$INSTDIR\NovaForgeRemoteHelper.exe"
+    Delete "$INSTDIR\NovaForgeRemoteCursor.exe"
     Delete "$INSTDIR\crossdesk_privacy_window.dll"
     Delete "$INSTDIR\uninstall.exe"
 
@@ -289,13 +289,13 @@ SectionEnd
 
 ; ------ Functions ------
 Function un.DataPage
-    !insertmacro MUI_HEADER_TEXT "卸载 CrossDesk" "默认保留本地数据，供重新安装时使用。"
+    !insertmacro MUI_HEADER_TEXT "卸载 NovaForge Remote" "默认保留本地数据，供重新安装时使用。"
     nsDialogs::Create 1018
     Pop $0
     ${If} $0 == error
         Abort
     ${EndIf}
-    ${NSD_CreateCheckbox} 0 4u 100% 14u "同时删除 CrossDesk 本地数据"
+    ${NSD_CreateCheckbox} 0 4u 100% 14u "同时删除 NovaForge Remote 本地数据"
     Pop $PurgeCheckbox
     ${NSD_CreateLabel} 12u 23u 94% 42u "删除本机设备 ID、保存的密码、可信设备、当前用户的设置和连接记录，以及应用和服务日志。删除后无法恢复。"
     Pop $0
@@ -310,7 +310,7 @@ Function LaunchApp
     ${If} $UpdateMode = 1
         Return
     ${EndIf}
-    Exec "$INSTDIR\CrossDesk.exe"
+    Exec "$INSTDIR\NovaForgeRemote.exe"
 FunctionEnd
 
 Function .onInstFailed
@@ -318,36 +318,36 @@ Function .onInstFailed
 FunctionEnd
 
 Function StopInstalledService
-    IfFileExists "$INSTDIR\CrossDesk.exe" 0 stop_with_sc
-    IfFileExists "$INSTDIR\crossdesk_service.exe" 0 stop_with_sc
+    IfFileExists "$INSTDIR\NovaForgeRemote.exe" 0 stop_with_sc
+    IfFileExists "$INSTDIR\NovaForgeRemoteService.exe" 0 stop_with_sc
 
-    DetailPrint "Stopping existing CrossDesk service"
-    ExecWait '"$INSTDIR\CrossDesk.exe" --service-stop' $0
+    DetailPrint "Stopping existing NovaForge Remote service"
+    ExecWait '"$INSTDIR\NovaForgeRemote.exe" --service-stop' $0
     ${If} $0 = 0
         Return
     ${EndIf}
 
 stop_with_sc:
-    DetailPrint "Stopping existing CrossDesk service via Service Control Manager"
+    DetailPrint "Stopping existing NovaForge Remote service via Service Control Manager"
     ExecWait '"$SYSDIR\sc.exe" stop ${PRODUCT_SERVICE_NAME}' $0
     ${If} $0 != 0
     ${AndIf} $0 != 1060
     ${AndIf} $0 != 1062
-        MessageBox MB_ICONSTOP|MB_OK "Failed to stop the existing CrossDesk service. The installation will be aborted."
+        MessageBox MB_ICONSTOP|MB_OK "Failed to stop the existing NovaForge Remote service. The installation will be aborted."
         Abort
     ${EndIf}
     Sleep 1500
 FunctionEnd
 
 Function RegisterInstalledService
-    IfFileExists "$INSTDIR\CrossDesk.exe" 0 missing_service_binary
-    IfFileExists "$INSTDIR\crossdesk_service.exe" 0 missing_service_binary
-    IfFileExists "$INSTDIR\crossdesk_session_helper.exe" 0 missing_service_binary
+    IfFileExists "$INSTDIR\NovaForgeRemote.exe" 0 missing_service_binary
+    IfFileExists "$INSTDIR\NovaForgeRemoteService.exe" 0 missing_service_binary
+    IfFileExists "$INSTDIR\NovaForgeRemoteHelper.exe" 0 missing_service_binary
 
-    DetailPrint "Registering CrossDesk service"
-    ExecWait '"$INSTDIR\CrossDesk.exe" --service-install' $0
+    DetailPrint "Registering NovaForge Remote service"
+    ExecWait '"$INSTDIR\NovaForgeRemote.exe" --service-install' $0
     ${If} $0 != 0
-        MessageBox MB_ICONSTOP|MB_OK "Failed to register the CrossDesk service. The installation will be aborted."
+        MessageBox MB_ICONSTOP|MB_OK "Failed to register the NovaForge Remote service. The installation will be aborted."
         Abort
     ${EndIf}
 
@@ -356,20 +356,20 @@ Function RegisterInstalledService
     ${If} ${RunningX64}
         SetRegView 64
     ${EndIf}
-    ReadRegDWORD $1 HKLM "Software\CrossDesk\Unattended" "Enabled"
+    ReadRegDWORD $1 HKLM "Software\NovaForge Remote\Unattended" "Enabled"
     SetRegView 32
     ${If} $1 = 1
-        ExecWait '"$INSTDIR\CrossDesk.exe" --service-start' $0
+        ExecWait '"$INSTDIR\NovaForgeRemote.exe" --service-start' $0
         ${If} $0 != 0
-            MessageBox MB_ICONEXCLAMATION|MB_OK "Could not restart the unattended host. Run CrossDesk.exe --service-start from an administrator terminal."
+            MessageBox MB_ICONEXCLAMATION|MB_OK "Could not restart the unattended host. Run NovaForgeRemote.exe --service-start from an administrator terminal."
         ${EndIf}
     ${EndIf}
-    DetailPrint "CrossDesk service registered"
+    DetailPrint "NovaForge Remote service registered"
 
     Return
 
 missing_service_binary:
-    MessageBox MB_ICONSTOP|MB_OK "CrossDesk service files are missing from the installer package. The installation will be aborted."
+    MessageBox MB_ICONSTOP|MB_OK "NovaForge Remote service files are missing from the installer package. The installation will be aborted."
     Abort
 FunctionEnd
 
@@ -378,27 +378,27 @@ Function un.UnregisterInstalledService
     ${If} ${RunningX64}
         SetRegView 64
     ${EndIf}
-    DeleteRegKey HKLM "Software\CrossDesk\Unattended"
+    DeleteRegKey HKLM "Software\NovaForge Remote\Unattended"
     SetRegView 32
-    IfFileExists "$INSTDIR\CrossDesk.exe" 0 unregister_with_sc
+    IfFileExists "$INSTDIR\NovaForgeRemote.exe" 0 unregister_with_sc
 
-    DetailPrint "Stopping CrossDesk service"
-    ExecWait '"$INSTDIR\CrossDesk.exe" --service-stop' $0
+    DetailPrint "Stopping NovaForge Remote service"
+    ExecWait '"$INSTDIR\NovaForgeRemote.exe" --service-stop' $0
     ${If} $0 = 0
-        DetailPrint "Removing CrossDesk service"
-        ExecWait '"$INSTDIR\CrossDesk.exe" --service-uninstall' $0
+        DetailPrint "Removing NovaForge Remote service"
+        ExecWait '"$INSTDIR\NovaForgeRemote.exe" --service-uninstall' $0
         ${If} $0 = 0
             Return
         ${EndIf}
     ${EndIf}
 
 unregister_with_sc:
-    DetailPrint "Removing CrossDesk service via Service Control Manager"
+    DetailPrint "Removing NovaForge Remote service via Service Control Manager"
     ExecWait '"$SYSDIR\sc.exe" stop ${PRODUCT_SERVICE_NAME}' $0
     ${If} $0 != 0
     ${AndIf} $0 != 1060
     ${AndIf} $0 != 1062
-        MessageBox MB_ICONSTOP|MB_OK "Failed to stop the CrossDesk service. Uninstall will be aborted."
+        MessageBox MB_ICONSTOP|MB_OK "Failed to stop the NovaForge Remote service. Uninstall will be aborted."
         Abort
     ${EndIf}
     Sleep 1500
@@ -406,14 +406,14 @@ unregister_with_sc:
     ExecWait '"$SYSDIR\sc.exe" delete ${PRODUCT_SERVICE_NAME}' $0
     ${If} $0 != 0
     ${AndIf} $0 != 1060
-        MessageBox MB_ICONSTOP|MB_OK "Failed to remove the CrossDesk service. Uninstall will be aborted."
+        MessageBox MB_ICONSTOP|MB_OK "Failed to remove the NovaForge Remote service. Uninstall will be aborted."
         Abort
     ${EndIf}
 FunctionEnd
 
-; The session helper (or an elevated CrossDesk) installs the bundled usbmmidd
-; driver on first headless use and records HKLM\SOFTWARE\CrossDesk\
-; UsbmmiddDriverInstalled in the 64-bit registry view. Only a driver CrossDesk
+; The session helper (or an elevated NovaForge Remote) installs the bundled usbmmidd
+; driver on first headless use and records HKLM\SOFTWARE\NovaForge Remote\
+; UsbmmiddDriverInstalled in the 64-bit registry view. Only a driver NovaForge Remote
 ; installed is removed here; one set up by the user for other software stays.
 ; The native driver installer resolves usbmmIdd.dll relative to the working
 ; directory, so run it from the driver folder. Failures are logged, not fatal:
@@ -431,7 +431,7 @@ Function un.RemoveUsbmmiddDriver
         Goto done
     ${EndIf}
 
-    ; 1 = installed by CrossDesk, 2 = removal attempted or pending.
+    ; 1 = installed by NovaForge Remote, 2 = removal attempted or pending.
     ; A device with the same hardware ID may have been installed since the
     ; last uninstall. A pending marker permits only a read-only query.
     ${If} $0 == 1
@@ -452,7 +452,7 @@ Function un.RemoveUsbmmiddDriver
         Goto confirm_absence
     ${EndIf}
 
-    DetailPrint "Removing the usbmmidd virtual display driver installed by CrossDesk"
+    DetailPrint "Removing the usbmmidd virtual display driver installed by NovaForge Remote"
     ; Unplug every virtual monitor first (the driver allows up to four).
     StrCpy $1 0
 unplug_loop:

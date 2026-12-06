@@ -23,7 +23,7 @@ namespace crossdesk {
 namespace {
 using nlohmann::json;
 constexpr const char* kMigrationFile =
-    "/Library/Application Support/CrossDesk/permission-migration.json";
+    "/Library/Application Support/NovaForge Remote/permission-migration.json";
 
 bool IsDeveloperIdProcess() {
   SecCodeRef code = nullptr;
@@ -42,9 +42,9 @@ bool IsDeveloperIdProcess() {
 }
 
 bool KnownBundleId(const std::string& value) {
-  return value == "cn.crossdesk.app" || value == "cn.crossdesk.CrossDesk" ||
-         value == "com.crossdesk.app" || value == "com.crossdesk.CrossDesk" ||
-         value == "com.kunkundi.crossdesk" || value == "com.kunkundi.CrossDesk";
+  return value == "cn.crossdesk.app" || value == "cn.crossdesk.NovaForge Remote" ||
+         value == "com.crossdesk.app" || value == "com.crossdesk.NovaForge Remote" ||
+         value == "com.kunkundi.crossdesk" || value == "com.kunkundi.NovaForge Remote";
 }
 
 bool PermissionGranted(const std::string& service) {
@@ -96,7 +96,7 @@ MacPermissionMigrationResult Migrate(bool retry) {
   }
   if (![NSBundle.mainBundle.bundlePath isEqualToString:@(app_path.c_str())]) return {};
   if (geteuid() == 0) {
-    throw std::runtime_error("Run CrossDesk as the logged-in user to migrate permissions");
+    throw std::runtime_error("Run NovaForge Remote as the logged-in user to migrate permissions");
   }
 
   platform::SingleInstanceGuard guard("CrossDeskPermissionMigration");
@@ -110,7 +110,7 @@ MacPermissionMigrationResult Migrate(bool retry) {
       appropriateForURL:nil create:YES error:nullptr];
   if (!support) throw std::runtime_error("Cannot find the user's application support directory");
   const std::filesystem::path directory =
-      std::filesystem::path(support.fileSystemRepresentation) / "CrossDesk" / "PermissionMigration";
+      std::filesystem::path(support.fileSystemRepresentation) / "NovaForge Remote" / "PermissionMigration";
   private_file::EnsureDirectory(directory, true);
   const auto state_file = directory / "progress.json";
   json state = {{"schema", 1}, {"migration_id", generation}, {"services", json::object()}};

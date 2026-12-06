@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="docs/images/crossdesk-banner.svg" width="420" alt="Логотип CrossDesk" />
+  <img src="docs/images/crossdesk-banner.svg" width="420" alt="Логотип NovaForge Remote" />
   <p>Лёгкий кроссплатформенный клиент удалённого рабочего стола для компьютера, браузера, телефона и терминала. В DeskHub можно видеть экраны нескольких компьютеров и управлять ими из одного окна.</p>
-  <p><a href="https://www.crossdesk.cn/">Сайт</a> · <a href="https://github.com/kunkundi/crossdesk/releases">Скачать</a> · <a href="#build">Сборка</a> · <a href="https://web.crossdesk.cn/">Открыть веб-клиент</a> · <a href="README.md">English</a> · <a href="README_ZH.md">中文</a> · <a href="README_JA.md">日本語</a></p>
+  <p><a href="https://231ljk.github.io/NovaForge-Studio/">Сайт</a> · <a href="https://github.com/231ljk/NovaForge-Remote/releases">Скачать</a> · <a href="#build">Сборка</a> · <a href="https://231ljk.github.io/NovaForge-Studio/">Открыть веб-клиент</a> · <a href="README.md">English</a> · <a href="README_ZH.md">中文</a> · <a href="README_JA.md">日本語</a></p>
 </div>
 
 <div align="center">
@@ -10,58 +10,17 @@
 
 [![Клиенты](https://img.shields.io/badge/client-Desktop%20%7C%20Mobile%20%7C%20Web%20%7C%20CLI-2ea44f?style=flat)](#download)
 
-[![Релиз](https://img.shields.io/github/v/release/kunkundi/crossdesk?style=flat)](https://github.com/kunkundi/crossdesk/releases)
-[![npm](https://img.shields.io/npm/v/%40chunkdash%2Fcrossdesk-cli?style=flat)](https://www.npmjs.com/package/@chunkdash/crossdesk-cli)
-[![Сборка](https://img.shields.io/github/actions/workflow/status/kunkundi/crossdesk/build.yml?style=flat&label=build)](https://github.com/kunkundi/crossdesk/actions/workflows/build.yml)
+[![Релиз](https://img.shields.io/github/v/release/231ljk/NovaForge-Remote?style=flat)](https://github.com/231ljk/NovaForge-Remote/releases)
+[![npm](https://img.shields.io/npm/v/%40chunkdash%2Fcrossdesk-cli?style=flat)](https://www.npmjs.com/package/@novaforge/remote-cli)
+[![Сборка](https://img.shields.io/github/actions/workflow/status/231ljk/NovaForge-Remote/build.yml?style=flat&label=build)](https://github.com/231ljk/NovaForge-Remote/actions/workflows/build.yml)
 [![Лицензия GPL v3](https://img.shields.io/badge/license-GPL--3.0-blue?style=flat)](LICENSE)
-[![Звёзды на GitHub](https://img.shields.io/github/stars/kunkundi/crossdesk?style=flat&label=stars)](https://github.com/kunkundi/crossdesk/stargazers)
+[![Звёзды на GitHub](https://img.shields.io/github/stars/231ljk/NovaForge-Remote?style=flat&label=stars)](https://github.com/231ljk/NovaForge-Remote/stargazers)
 
 </div>
 
-<p align="center">
-  <a href="https://trendshift.io/repositories/17514?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-17514" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/17514" alt="kunkundi%2Fcrossdesk | Trendshift" width="250" height="55"/></a>
-</p>
-
-<p align="center">
-  <a href="https://trendshift.io/repositories/17514?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-17514" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/17514/daily?language=C%2B%2B" alt="kunkundi%2Fcrossdesk | Trendshift" width="250" height="55"/></a>
-  <a href="https://trendshift.io/repositories/17514?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-17514" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/17514/weekly?language=C%2B%2B" alt="kunkundi%2Fcrossdesk | Trendshift" width="250" height="55"/></a>
-  <a href="https://trendshift.io/repositories/17514?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-17514" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/17514/monthly?language=C%2B%2B" alt="kunkundi%2Fcrossdesk | Trendshift" width="250" height="55"/></a>
-</p>
-
-## Специальный спонсор
-
-<table border="1">
-<tbody>
-  <tr>
-    <td align="center" valign="middle" width="160">
-      <a href="https://crossdesk.hualong-ai.com/">
-        <img src="apps/desktop/src/gui/ui/icons/sponsors/hualongai.png" width="128" height="128" alt="HuaLongAI 华龙算力" />
-      </a>
-    </td>
-    <td valign="middle">
-      <p><strong><a href="https://crossdesk.hualong-ai.com/">HuaLongAI 华龙算力</a></strong></p>
-      <p>HuaLongAI предоставляет доступ по API к Codex, Kiro без инъекций и моделям семейства Claude. По данным компании, все модели поступают напрямую от официальных поставщиков без подмены, а средний показатель SLA превышает 99,2 %. Детализация до токена позволяет проверить каждое списание. Для организаций доступны договоры и счета.</p>
-    </td>
-  </tr>
-</tbody>
-<tbody>
-  <tr>
-    <td align="center" valign="middle" width="160">
-      <a href="https://zhenapi.ai/p/crossdesk">
-        <img src="apps/desktop/src/gui/ui/icons/sponsors/zhenapi.png" width="128" height="128" alt="ZhenAPI.AI 真API" />
-      </a>
-    </td>
-    <td valign="middle">
-      <p><strong><a href="https://zhenapi.ai/p/crossdesk">ZhenAPI.AI 真API</a></strong></p>
-      <p>Надёжная корпоративная платформа с прозрачными условиями доступа по API ко всем моделям Claude, Codex, GPT, Gemini, DeepSeek и других семейств. Все модели доступны напрямую от официальных поставщиков, с полной функциональностью и без подмены. Оплата по факту использования, средства на балансе не сгорают. При регистрации начисляется бесплатный пробный кредит. Для организаций доступны договоры и счета.</p>
-    </td>
-  </tr>
-</tbody>
-</table>
-
 ## О проекте
 
-CrossDesk позволяет подключаться к компьютеру из настольного или мобильного приложения, браузера и терминала. В DeskHub можно собрать несколько рабочих столов на одном экране. В основе CrossDesk лежит [MiniRTC](https://github.com/kunkundi/minirtc). Сервер можно развернуть самостоятельно.
+NovaForge Remote позволяет подключаться к компьютеру из настольного или мобильного приложения, браузера и терминала. В DeskHub можно собрать несколько рабочих столов на одном экране. В основе NovaForge Remote лежит [MiniRTC](https://github.com/kunkundi/minirtc). Сервер можно развернуть самостоятельно.
 
 [Возможности](#features) · [Загрузка и платформы](#download) · [Сборка](#build) · [Быстрый старт](#quick-start) · [Терминальный клиент](#cli) · [Агенты и MCP](#mcp) · [Подключение по IP](#lan-direct) · [Доверенные устройства](#trusted-devices) · [Снимки экрана](#preview) · [Руководство пользователя](docs/USER_GUIDE_EN.md) · [Свой сервер](#self-hosting) · [Документация и обратная связь](#development) · [Поддержать проект](#sponsor)
 
@@ -83,7 +42,7 @@ CrossDesk позволяет подключаться к компьютеру и
 
 ## Загрузка и поддерживаемые платформы
 
-Скачайте пакет для своей ОС и архитектуры процессора с [сайта проекта](https://www.crossdesk.cn/) или со [страницы релизов GitHub](https://github.com/kunkundi/crossdesk/releases). Для подключения из браузера откройте [веб-клиент](https://web.crossdesk.cn/).
+Скачайте пакет для своей ОС и архитектуры процессора с [сайта проекта](https://231ljk.github.io/NovaForge-Studio/) или со [страницы релизов GitHub](https://github.com/231ljk/NovaForge-Remote/releases). Для подключения из браузера откройте [веб-клиент](https://231ljk.github.io/NovaForge-Studio/).
 
 | Платформа | Что поддерживается и как установить |
 | --- | --- |
@@ -111,7 +70,7 @@ CrossDesk позволяет подключаться к компьютеру и
 Для настольного клиента установите Git, Xmake версии 3.1.1 или новее, инструменты сборки и зависимости для своей платформы. Затем клонируйте репозиторий вместе с подмодулями.
 
 ```bash
-git clone --recurse-submodules https://github.com/kunkundi/crossdesk.git
+git clone --recurse-submodules https://github.com/231ljk/NovaForge-Remote.git
 cd crossdesk
 ```
 
@@ -125,8 +84,8 @@ cd crossdesk
 
 ### Подключение по ID устройства
 
-1. **Подготовьте удалённый компьютер.** Установите и запустите на нём CrossDesk, выберите режим ID и дождитесь подключения к серверу. В разделе **Локальный рабочий стол** появятся ID и пароль.
-2. **Начните подключение.** На другом компьютере введите девятизначный ID удалённого компьютера и нажмите **Подключиться**. Для подключения также можно использовать мобильное приложение или [веб-клиент](https://web.crossdesk.cn/).
+1. **Подготовьте удалённый компьютер.** Установите и запустите на нём NovaForge Remote, выберите режим ID и дождитесь подключения к серверу. В разделе **Локальный рабочий стол** появятся ID и пароль.
+2. **Начните подключение.** На другом компьютере введите девятизначный ID удалённого компьютера и нажмите **Подключиться**. Для подключения также можно использовать мобильное приложение или [веб-клиент](https://231ljk.github.io/NovaForge-Studio/).
 3. **Введите пароль.** Укажите текущий пароль удалённого компьютера и дождитесь появления рабочего стола. В настольном клиенте можно выбрать **Запомнить пароль**, чтобы в следующий раз подключиться из раздела **Недавние подключения**.
 
 Если вы используете собственный сервер, подключите к нему оба устройства. При обновлении сначала обновите сервер, затем клиенты. См. [руководство по подключению](docs/USER_GUIDE_EN.md#quick-start) и [ответы на вопросы о соединении, изображении и вводе](docs/FAQ.md#english) (на английском).
@@ -170,7 +129,7 @@ cd crossdesk
 В главном окне видны ID и пароль этого компьютера, поле для подключения к другому устройству и история сеансов. Кнопки в левом верхнем углу переключают режим подключения и открывают DeskHub.
 
 <p align="center">
-  <img src="docs/images/desktop-main-en.png" width="800" alt="Главное окно CrossDesk в режиме ID с полями подключения и списком недавних устройств" />
+  <img src="docs/images/desktop-main-en.png" width="800" alt="Главное окно NovaForge Remote в режиме ID с полями подключения и списком недавних устройств" />
 </p>
 
 ### Подключение по IP
@@ -195,7 +154,7 @@ cd crossdesk
 
 ### Передача файлов в двухпанельном окне
 
-Откройте передачу файлов на панели сеанса. Локальный и удалённый каталоги появятся рядом. Чтобы передать файлы или папки, выделите их и нажмите кнопку отправки либо перетащите на соседнюю панель. В списке задач можно проверить ход передачи и отменить незавершённую операцию. Для просмотра удалённых каталогов нужна совместимая версия CrossDesk на удалённом компьютере.
+Откройте передачу файлов на панели сеанса. Локальный и удалённый каталоги появятся рядом. Чтобы передать файлы или папки, выделите их и нажмите кнопку отправки либо перетащите на соседнюю панель. В списке задач можно проверить ход передачи и отменить незавершённую операцию. Для просмотра удалённых каталогов нужна совместимая версия NovaForge Remote на удалённом компьютере.
 
 <p align="center">
   <img src="docs/images/desktop-files-en.png" width="960" alt="Локальный и удалённый каталоги, кнопки отправки и ход передачи файлов" />
@@ -222,7 +181,7 @@ cd crossdesk
 
 ## Терминальный клиент
 
-`crossdesk-cli` подключается по девятизначному ID устройства. Сеанс начинается в режиме просмотра, звук отключён. Обычный терминал выводит рабочий стол символами ANSI. Терминалы с поддержкой Kitty или Sixel могут отображать его в виде растрового изображения. Можно выбрать монитор, настроить качество, увеличить участок экрана, перемещать область просмотра и включить управление клавиатурой и мышью. CLI собирается отдельно от графического клиента. На удалённом компьютере должен работать CrossDesk с графическим сеансом, доступным для захвата. Сервер сигнализации должен поддерживать временные идентификаторы `cli`.
+`crossdesk-cli` подключается по девятизначному ID устройства. Сеанс начинается в режиме просмотра, звук отключён. Обычный терминал выводит рабочий стол символами ANSI. Терминалы с поддержкой Kitty или Sixel могут отображать его в виде растрового изображения. Можно выбрать монитор, настроить качество, увеличить участок экрана, перемещать область просмотра и включить управление клавиатурой и мышью. CLI собирается отдельно от графического клиента. На удалённом компьютере должен работать NovaForge Remote с графическим сеансом, доступным для захвата. Сервер сигнализации должен поддерживать временные идентификаторы `cli`.
 
 ### Отображение в терминале
 
@@ -247,24 +206,24 @@ cd crossdesk
 
 ### Установка из npm и подключение
 
-Установите **Node.js 22 или новее** и npm, затем установите [@chunkdash/crossdesk-cli](https://www.npmjs.com/package/@chunkdash/crossdesk-cli). npm сам выберет исполняемый файл для вашей ОС и процессора. Xmake и компилятор C++ для этого не нужны.
+Установите **Node.js 22 или новее** и npm, затем установите [@novaforge/remote-cli](https://www.npmjs.com/package/@novaforge/remote-cli). npm сам выберет исполняемый файл для вашей ОС и процессора. Xmake и компилятор C++ для этого не нужны.
 
 ```sh
-npm install -g @chunkdash/crossdesk-cli@latest
+npm install -g @novaforge/remote-cli@latest
 crossdesk-cli doctor --json
 crossdesk-cli 123456789
 ```
 
-Замените `123456789` девятизначным ID удалённого компьютера. При запросе введите пароль, символы при вводе скрыты. Вы начнёте в режиме просмотра без звука. Команда `doctor` проверяет локальное окружение без подключения к компьютеру. Чтобы обновить клиент, повторите `npm install -g @chunkdash/crossdesk-cli@latest`.
+Замените `123456789` девятизначным ID удалённого компьютера. При запросе введите пароль, символы при вводе скрыты. Вы начнёте в режиме просмотра без звука. Команда `doctor` проверяет локальное окружение без подключения к компьютеру. Чтобы обновить клиент, повторите `npm install -g @novaforge/remote-cli@latest`.
 
 Чтобы запустить клиент без глобальной установки, используйте `npx`. При первом запуске он загрузит пакет для вашей платформы.
 
 ```sh
-npx @chunkdash/crossdesk-cli@latest doctor --json
-npx @chunkdash/crossdesk-cli@latest 123456789
+npx @novaforge/remote-cli@latest doctor --json
+npx @novaforge/remote-cli@latest 123456789
 ```
 
-Для установки выберите основной пакет `@chunkdash/crossdesk-cli` и оставьте включёнными необязательные зависимости npm. Параметр `--omit=optional` исключит нужный платформенный пакет. Установка одного лишь платформенного пакета не регистрирует команду `crossdesk-cli`. Требования к платформам, переход со старых версий и устранение неполадок описаны в [руководстве по npm-пакетам](apps/cli/docs/npm-distribution.md) (на китайском).
+Для установки выберите основной пакет `@novaforge/remote-cli` и оставьте включёнными необязательные зависимости npm. Параметр `--omit=optional` исключит нужный платформенный пакет. Установка одного лишь платформенного пакета не регистрирует команду `crossdesk-cli`. Требования к платформам, переход со старых версий и устранение неполадок описаны в [руководстве по npm-пакетам](apps/cli/docs/npm-distribution.md) (на китайском).
 
 ### Клавиши управления
 
@@ -278,7 +237,7 @@ crossdesk-cli 123456789 --renderer ansi
 crossdesk-cli 123456789 --renderer kitty
 ```
 
-Терминальный клиент подключается только по ID. В нём пока нет прямого подключения по IP, воспроизведения звука, передачи файлов и синхронизации буфера обмена. Он также не может подключаться к компьютерам, принимающим только доверенные устройства. На удалённом компьютере нужны CrossDesk и доступный рабочий стол. Если используется собственный сервер, он должен поддерживать CLI.
+Терминальный клиент подключается только по ID. В нём пока нет прямого подключения по IP, воспроизведения звука, передачи файлов и синхронизации буфера обмена. Он также не может подключаться к компьютерам, принимающим только доверенные устройства. На удалённом компьютере нужны NovaForge Remote и доступный рабочий стол. Если используется собственный сервер, он должен поддерживать CLI.
 
 [Полное руководство по CLI](apps/cli/README.md) · [Параметры, расширение Pi и сборка из исходников](apps/cli/docs/terminal-client.md) · [Решение проблем с установкой](apps/cli/docs/npm-distribution.md) (на китайском)
 
@@ -286,10 +245,10 @@ crossdesk-cli 123456789 --renderer kitty
 
 ## Агенты и MCP
 
-[CrossDesk MCP](apps/mcp/README.md) позволяет поручить агенту задачу в чате Codex или DeepSeek Harness и следить за удалённым экраном в правой панели. Запустите CrossDesk на удалённом компьютере. На локальном компьютере установите MCP по инструкции для своего приложения, затем выберите устройство и разрешите доступ.
+[NovaForge Remote MCP](apps/mcp/README.md) позволяет поручить агенту задачу в чате Codex или DeepSeek Harness и следить за удалённым экраном в правой панели. Запустите NovaForge Remote на удалённом компьютере. На локальном компьютере установите MCP по инструкции для своего приложения, затем выберите устройство и разрешите доступ.
 
 <p align="center">
-  <img src="docs/images/mcp-minesweeper.gif" width="784" alt="Codex через CrossDesk MCP подключается к Mac mini и выигрывает в «Сапёр» на среднем уровне сложности в браузере" />
+  <img src="docs/images/mcp-minesweeper.gif" width="784" alt="Codex через NovaForge Remote MCP подключается к Mac mini и выигрывает в «Сапёр» на среднем уровне сложности в браузере" />
 </p>
 
 | Приложение | Установка и настройка | Где отображается удалённый экран |
@@ -298,10 +257,10 @@ crossdesk-cli 123456789 --renderer kitty
 | DeepSeek Harness для компьютера (DSH) | Установите пакет плагина для своей платформы по [инструкции для DSH](apps/mcp/README.md#install-dsh) (на китайском). MCP регистрируется автоматически | Плагин открывает боковую панель браузера в текущем чате |
 
 1. [Скачайте пакет для локального компьютера](apps/mcp/README.md#install-package) и установите его по инструкции для своего приложения.
-2. Попросите агента открыть CrossDesk. Выберите устройство и введите его пароль в локальной панели наблюдения. Разрешите только просмотр или предоставьте управление. Сохранение пароля и разрешение на последующие автоматические подключения настраиваются отдельно.
+2. Попросите агента открыть NovaForge Remote. Выберите устройство и введите его пароль в локальной панели наблюдения. Разрешите только просмотр или предоставьте управление. Сохранение пароля и разрешение на последующие автоматические подключения настраиваются отдельно.
 3. Агент может получать снимки экрана, пользоваться клавиатурой, мышью и инструментами взаимодействия с рабочим столом. Вы можете наблюдать за ним, приостановить его действия, перехватить управление или завершить сеанс.
 
-Служба поддерживает до восьми одновременных сеансов, просмотр нескольких мониторов, текстовый буфер обмена, просмотр и передачу файлов, звук, блокировку системы и разблокировку паролем, введённым в локальной панели. Работа с окнами и элементами интерфейса зависит от ОС и разрешений удалённого компьютера. Некоторым инструментам нужен обновлённый CrossDesk. Требования к среде для браузерной панели, терминала и MCP Apps различаются. См. [настройку и совместимость MCP](apps/mcp/README.md) (на китайском).
+Служба поддерживает до восьми одновременных сеансов, просмотр нескольких мониторов, текстовый буфер обмена, просмотр и передачу файлов, звук, блокировку системы и разблокировку паролем, введённым в локальной панели. Работа с окнами и элементами интерфейса зависит от ОС и разрешений удалённого компьютера. Некоторым инструментам нужен обновлённый NovaForge Remote. Требования к среде для браузерной панели, терминала и MCP Apps различаются. См. [настройку и совместимость MCP](apps/mcp/README.md) (на китайском).
 
 <a id="mobile"></a>
 
@@ -329,7 +288,7 @@ crossdesk-cli 123456789 --renderer kitty
 
 ### HarmonyOS (в разработке)
 
-Версия для ПК может управлять другими устройствами и принимать подключения. Она использует общий настольный интерфейс CrossDesk и DeskHub. На телефонах и планшетах работает клиент на ArkUI с сенсорным управлением, поддержкой внешних устройств ввода, переключением мониторов, текстовым буфером обмена и передачей файлов. Для захвата экрана и ввода на ПК нужны системные разрешения. Проверка на физических устройствах и в длительных сеансах продолжается.
+Версия для ПК может управлять другими устройствами и принимать подключения. Она использует общий настольный интерфейс NovaForge Remote и DeskHub. На телефонах и планшетах работает клиент на ArkUI с сенсорным управлением, поддержкой внешних устройств ввода, переключением мониторов, текстовым буфером обмена и передачей файлов. Для захвата экрана и ввода на ПК нужны системные разрешения. Проверка на физических устройствах и в длительных сеансах продолжается.
 
 [Использование и ограничения](docs/USER_GUIDE_EN.md#harmonyos) (на английском) · [Сборка и подпись](apps/harmony/README.md) · [Версия для ПК](apps/harmony/desktop-port/README.md) · [Мобильные возможности](apps/harmony/MOBILE_PARITY.md) (на китайском)
 
@@ -337,8 +296,8 @@ crossdesk-cli 123456789 --renderer kitty
 
 ## Доступ до входа в систему и работа без монитора
 
-- **Windows.** Служба CrossDesk Service позволяет управлять экраном блокировки, экраном входа и защищённым рабочим столом. В установленной Release-версии включите **Автозапуск**, чтобы подключаться по одним и тем же ID и паролю до и после входа пользователя. После входа клиент запускается в области уведомлений, активное подключение сохраняется. В портативной и отладочной сборках этот переключатель недоступен. Если монитор не подключён, CrossDesk пытается создать виртуальный дисплей и восстановить ранее сохранённое разрешение. См. [возможности, ограничения и команды службы Windows](docs/USER_GUIDE_EN.md#windows-service).
-- **macOS.** Если пользователь вошёл в систему, а к Mac не подключён монитор, CrossDesk может автоматически создать виртуальный дисплей. Эта встроенная функция использует адаптированный код [Snug 2.8.0](https://github.com/zephyr4123/snug/tree/v2.8.0).
+- **Windows.** Служба NovaForge Remote Service позволяет управлять экраном блокировки, экраном входа и защищённым рабочим столом. В установленной Release-версии включите **Автозапуск**, чтобы подключаться по одним и тем же ID и паролю до и после входа пользователя. После входа клиент запускается в области уведомлений, активное подключение сохраняется. В портативной и отладочной сборках этот переключатель недоступен. Если монитор не подключён, NovaForge Remote пытается создать виртуальный дисплей и восстановить ранее сохранённое разрешение. См. [возможности, ограничения и команды службы Windows](docs/USER_GUIDE_EN.md#windows-service).
+- **macOS.** Если пользователь вошёл в систему, а к Mac не подключён монитор, NovaForge Remote может автоматически создать виртуальный дисплей. Эта встроенная функция использует адаптированный код [Snug 2.8.0](https://github.com/zephyr4123/snug/tree/v2.8.0).
 - **Linux.** Можно подключиться к существующему рабочему столу или создать независимый сеанс Xfce с помощью Xvfb. См. [работу в Linux без монитора](docs/HEADLESS_EN.md).
 
 <a id="self-hosting"></a>
@@ -347,7 +306,7 @@ crossdesk-cli 123456789 --renderer kitty
 
 Разверните собственные службы сигнализации и TURN. Затем в разделе **Настройки → Общие → Собственный сервер** укажите его адрес и порт и включите эту настройку. Управляющее устройство и удалённый компьютер должны использовать один и тот же сервер.
 
-[Развёртывание сервера](docs/SELF_HOSTING_EN.md) · [Настройка клиента](docs/USER_GUIDE_EN.md#self-hosting) · [Исходный код сервера](https://github.com/kunkundi/crossdesk-server) · [Развёртывание веб-клиента](https://github.com/kunkundi/crossdesk-web-client)
+[Развёртывание сервера](docs/SELF_HOSTING_EN.md) · [Настройка клиента](docs/USER_GUIDE_EN.md#self-hosting) · [Исходный код сервера](https://github.com/231ljk/NovaForge-Remote-server) · [Развёртывание веб-клиента](https://github.com/231ljk/NovaForge-Remote-web-client)
 
 <a id="development"></a>
 
@@ -362,55 +321,21 @@ crossdesk-cli 123456789 --renderer kitty
 - [Архитектура и интеграция](docs/README.md#构建与集成) (на китайском) — устройство графического клиента, установление соединений, интерфейсы CLI и MCP и поддержка платформ.
 - [Версии и релизы](docs/VERSIONING.md) (на китайском) — согласование версий компонентов, нумерация релизов и манифесты обновлений.
 
-Откройте **Отзывы и предложения** в главном меню настольного клиента, чтобы экспортировать диагностические журналы и [сообщить о проблеме](https://github.com/kunkundi/crossdesk/issues). Укажите ОС и версию CrossDesk на обоих устройствах, режим подключения, сообщение об ошибке и шаги для её воспроизведения. Перед публикацией проверьте, нет ли в журналах и снимках экрана личных данных. См. [экспорт диагностических журналов](docs/USER_GUIDE_EN.md#feedback).
-
-<a id="sponsor"></a>
-
-## Спонсоры и поддержка
-
-### Нас поддерживают
-
-<p>
-  <a href="https://afdian.com/u/41c14324f4b511ee8d785254001e7c00"><img src="docs/images/backers/tantiancheng.png" width="48" height="48" alt="TanTianCheng" /></a>
-  <a href="https://afdian.com/u/0229e818d9a711f1b32852540025c377"><img src="docs/images/backers/afdian-avatar-purple.png" width="48" height="48" alt="爱发电用户_KwnM" /></a>
-  <a href="https://afdian.com/u/1dfe098add7011f180f252540025c377"><img src="docs/images/backers/afdian-avatar-purple.png" width="48" height="48" alt="爱发电用户_k7rE" /></a>
-  <a href="https://afdian.com/u/52890a84df4011f1be6a525400c8052f"><img src="docs/images/backers/afdian-avatar-purple.png" width="48" height="48" alt="爱发电用户_52890" /></a>
-  <a href="https://afdian.com/u/49d40918e87311efb07a5254001e7c00"><img src="docs/images/backers/xs-guend.png" width="48" height="48" alt="XS.GUEND" /></a>
-  <a href="https://afdian.com/u/e9addbece5b211f1970052540025c377"><img src="docs/images/backers/afdian-avatar-purple.png" width="48" height="48" alt="爱发电用户_e9add" /></a>
-  <a href="https://afdian.com/u/ec7329c4bc1511eda50252540025c377"><img src="docs/images/backers/afdian-avatar-yellow.png" width="48" height="48" alt="爱发电用户_ucXS" /></a>
-  <a href="https://afdian.com/u/16035876e7dd11f19a125254001e7c00"><img src="docs/images/backers/afdian-avatar-blue.png" width="48" height="48" alt="爱发电用户_Bvxr" /></a>
-  <a href="https://afdian.com/u/16e41a40e81011f1916a52540025c377"><img src="docs/images/backers/afdian-avatar-purple.png" width="48" height="48" alt="爱发电用户_YBPw" /></a>
-  <a href="https://afdian.com/u/71c92d5ea13f11ed9aa55254001e7c00"><img src="docs/images/backers/wang-songya.png" width="48" height="48" alt="汪凇涯" /></a>
-  <a href="https://afdian.com/u/6015f4c0e88011f184be525400c8052f"><img src="docs/images/backers/afdian-avatar-blue.png" width="48" height="48" alt="Google" /></a>
-  <a href="https://afdian.com/u/6d43b79ce9b411f198c952540025c377"><img src="docs/images/backers/afdian-avatar-purple.png" width="48" height="48" alt="爱发电用户_6d43b" /></a>
-  <a href="https://afdian.com/u/415f656eea1711f187dd52540025c377"><img src="docs/images/backers/afdian-avatar-purple.png" width="48" height="48" alt="爱发电用户_3kYf" /></a>
-  <a href="https://afdian.com/u/24dcb50cebc211f1a8a852540025c377"><img src="docs/images/backers/afdian-avatar-purple.png" width="48" height="48" alt="爱发电用户_24dcb" /></a>
-  <a href="https://afdian.com/u/7ce8a018ebcb11f1ad9352540025c377"><img src="docs/images/backers/afdian-avatar-purple.png" width="48" height="48" alt="爱发电用户_7ce8a" /></a>
-  <a href="https://afdian.com/u/c01fb29cc9c011efa6c052540025c377"><img src="docs/images/backers/trixie.png" width="48" height="48" alt="Trixie" /></a>
-  <a href="https://afdian.com/u/42db1258ebed11f18cfa5254001e7c00"><img src="docs/images/backers/afdian-avatar-purple.png" width="48" height="48" alt="爱发电用户_42db1" /></a>
-</p>
-
-### Как поддержать проект
-
-Если вы пользуетесь CrossDesk и хотите поддержать разработку, тестирование на разных платформах и сопровождение проекта, это можно сделать через одну из площадок ниже. Спасибо за поддержку!
-
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-FF6433?logo=kofi&logoColor=white)](https://ko-fi.com/kunkundi)
-[![GitHub Sponsors](https://img.shields.io/badge/GitHub_Sponsors-C93C45?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/kunkundi)
-[![AFDIAN](https://img.shields.io/badge/AFDIAN-946CE6?logo=afdian&logoColor=white)](https://afdian.com/a/kunkundi)
+Откройте **Отзывы и предложения** в главном меню настольного клиента, чтобы экспортировать диагностические журналы и [сообщить о проблеме](https://github.com/231ljk/NovaForge-Remote/issues). Укажите ОС и версию NovaForge Remote на обоих устройствах, режим подключения, сообщение об ошибке и шаги для её воспроизведения. Перед публикацией проверьте, нет ли в журналах и снимках экрана личных данных. См. [экспорт диагностических журналов](docs/USER_GUIDE_EN.md#feedback).
 
 ## Благодарности и лицензия
 
-Благодарим [HelloGitHub](https://hellogithub.com/), [еженедельник Ruanyf](https://github.com/ruanyf/weekly) и сообщество [LinuxDo](https://linux.do) за публикации о CrossDesk и обратную связь.
+Благодарим [HelloGitHub](https://hellogithub.com/), [еженедельник Ruanyf](https://github.com/ruanyf/weekly) и сообщество [LinuxDo](https://linux.do) за публикации о NovaForge Remote и обратную связь.
 
 Copyright (c) 2026 JUNKUN DI.
 
-CrossDesk распространяется по лицензии [GPL-3.0-only](LICENSE). См. [политику конфиденциальности](PRIVACY.md#english) (на английском).
+NovaForge Remote распространяется по лицензии [GPL-3.0-only](LICENSE). См. [политику конфиденциальности](PRIVACY.md#english) (на английском).
 
 ### Подпись кода
 
-CrossDesk использует SignPath.io для подписи официальных релизов Windows, собранных из этого репозитория.
+NovaForge Remote использует SignPath.io для подписи официальных релизов Windows, собранных из этого репозитория.
 
 **Бесплатную подпись кода предоставляет [SignPath.io](https://signpath.io/), сертификат выдан [SignPath Foundation](https://signpath.org/).**
 
-- **Внесение изменений и проверка кода** — [kunkundi](https://github.com/kunkundi)
-- **Утверждение подписи** — [kunkundi](https://github.com/kunkundi)
+- **Внесение изменений и проверка кода** — [231ljk](https://github.com/231ljk)
+- **Утверждение подписи** — [231ljk](https://github.com/231ljk)

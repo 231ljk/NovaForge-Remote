@@ -157,7 +157,7 @@ jobs:
         run: |
           native_dir=$(mktemp -d)
           trap 'rm -rf "$native_dir"' EXIT
-          native_archives=(build/npm/chunkdash-crossdesk-cli-*-*.tgz)
+          native_archives=(build/npm/novaforge-remote-cli-*-*.tgz)
           if [[ ${#native_archives[@]} -ne 1 || ! -f "${native_archives[0]}" ]]; then
             echo 'Expected exactly one native platform package' >&2
             exit 1

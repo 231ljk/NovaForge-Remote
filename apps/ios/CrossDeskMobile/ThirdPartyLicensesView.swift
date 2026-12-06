@@ -149,7 +149,7 @@ struct ThirdPartyLicensesView: View {
         }
         .readableContentWidth()
         .background(Color(.systemGroupedBackground).ignoresSafeArea())
-        .navigationTitle(NSLocalizedString("关于 CrossDesk", comment: ""))
+        .navigationTitle(NSLocalizedString("关于 NovaForge Remote", comment: ""))
         .navigationBarTitleDisplayMode(.inline)
         .onValueChange(of: session.hasNetworkConsent) { allowed in
             if allowed { appUpdates.checkIfNeeded() }

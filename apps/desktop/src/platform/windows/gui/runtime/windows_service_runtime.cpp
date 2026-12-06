@@ -149,7 +149,7 @@ void GuiRuntime::HandleWindowsServiceIntegration() {
                        allowed->load(std::memory_order_relaxed) &&
                        connected->load(std::memory_order_relaxed)) {
               next_handoff_tick = now + 5000;
-              const auto response = QueryCrossDeskService(kRdpHandoffCommand, 1000);
+              const auto response = QueryNovaForgeRemoteService(kRdpHandoffCommand, 1000);
               if (response != last_handoff_response) {
                 // A reply timeout does not imply that Windows rejected the switch.
                 LOG_INFO("RDP auto handoff service response: {}", response);
@@ -157,7 +157,7 @@ void GuiRuntime::HandleWindowsServiceIntegration() {
               }
             }
           }
-          result.response = QueryCrossDeskService(
+          result.response = QueryNovaForgeRemoteService(
               command, command == "sas" ? kWindowsServiceSasTimeoutMs
                                         : kWindowsServiceQueryTimeoutMs);
           if (command == "status") {

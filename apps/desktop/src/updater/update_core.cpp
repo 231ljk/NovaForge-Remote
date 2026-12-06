@@ -23,7 +23,7 @@
 namespace crossdesk::updater {
 namespace {
 constexpr std::uint64_t kMaxPackageSize = 2ULL * 1024 * 1024 * 1024;
-constexpr const char* kDownloadOrigin = "https://downloads.crossdesk.cn";
+constexpr const char* kDownloadOrigin = "https://downloads.novaforge.dev";
 
 std::string Hex(const unsigned char* data, std::size_t length) {
   constexpr char digits[] = "0123456789abcdef";
@@ -154,7 +154,7 @@ std::string DownloadUrl(const std::string& manifest, const std::string& platform
     if (download.at("version") == version && download.at("filename") == filename &&
         download.at("url") == url) return url;
   } catch (const std::exception&) {}
-  return "https://crossdesk.cn";
+  return "https://231ljk.github.io/NovaForge-Studio/";
 }
 
 std::string SignedDownload(const std::string& manifest, const std::string& platform) {

@@ -1,0 +1,13 @@
+{
+  "appid": "touristappid",
+  "projectname": "crossdesk-mini",
+  "compileType": "miniprogram",
+  "libVersion": "3.5.5",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": false
+  }
+}

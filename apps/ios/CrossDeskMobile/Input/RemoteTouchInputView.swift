@@ -728,7 +728,7 @@ final class RemoteTouchSurface: UIView, UIGestureRecognizerDelegate {
             return
         }
 #if DEBUG
-        NSLog("CrossDesk tap location=%@ normalized=(%.5f, %.5f) " +
+        NSLog("NovaForge Remote tap location=%@ normalized=(%.5f, %.5f) " +
               "render=%@ scale=%.4f offset=%@ mode=%@",
               String(describing: location), point.0, point.1,
               renderRect().map { String(describing: $0) } ?? "nil",

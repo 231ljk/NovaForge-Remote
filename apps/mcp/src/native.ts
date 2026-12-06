@@ -53,9 +53,9 @@ export async function nativeBinary(override?: string): Promise<string> {
     try {
       const bundled = fileURLToPath(new URL(`../native/${target}/package.json`, import.meta.url));
       const manifest = existsSync(bundled) ? bundled : require.resolve(
-        `@chunkdash/crossdesk-cli-${target}/package.json`,
+        `@novaforge/remote-cli-${target}/package.json`,
       );
-      if (require(manifest).name !== `@chunkdash/crossdesk-cli-${target}`)
+      if (require(manifest).name !== `@novaforge/remote-cli-${target}`)
         throw new Failure("NATIVE_VERSION_MISMATCH");
       if (require(manifest).version !== NATIVE_VERSION)
         throw new Failure("NATIVE_VERSION_MISMATCH");

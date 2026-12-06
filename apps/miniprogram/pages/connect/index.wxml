@@ -1,0 +1,19 @@
+<view class="card">
+  <view class="label">网关地址（运行 crossdesk-gateway 的电脑）</view>
+  <input class="input" value="{{host}}" bindinput="onHost" placeholder="192.168.1.10" />
+  <view class="label">端口</view>
+  <input class="input" type="number" value="{{port}}" bindinput="onPort" placeholder="8765" />
+  <view class="label">访问令牌</view>
+  <input class="input" value="{{token}}" bindinput="onToken" placeholder="启动网关时打印的 token" />
+  <view class="label">被控设备号（9 位）</view>
+  <input class="input" type="number" value="{{device}}" bindinput="onDevice" placeholder="123456789" />
+  <view class="label">设备密码</view>
+  <input class="input" password value="{{password}}" bindinput="onPassword" />
+  <view class="label">控制模式</view>
+  <picker range="{{modes}}" value="{{modeIndex}}" bindchange="onMode">
+    <view class="input">{{modes[modeIndex]}}</view>
+  </picker>
+  <view class="btn" bindtap="onStart">进入控制</view>
+  <view class="hint">真机预览需要 wss 或在小程序后台关闭「不校验合法域名」；开发工具中勾选「不校验合法域名」即可直连局域网 ws。</view>
+  <view class="error" wx:if="{{error}}">{{error}}</view>
+</view>

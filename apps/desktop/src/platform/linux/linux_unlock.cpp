@@ -97,7 +97,7 @@ LockedConsole ReadConsole(bool want_locked) {
 
 bool PasswordAuthenticationEnabled() {
   // Read the effective GNOME login-screen policy using the system GSettings
-  // backend. CrossDesk also links a private GLib for its media stack.
+  // backend. NovaForge Remote also links a private GLib for its media stack.
   FILE* result = popen(
       "/usr/bin/gsettings get org.gnome.login-screen enable-password-authentication 2>/dev/null",
       "re");

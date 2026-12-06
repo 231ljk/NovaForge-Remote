@@ -776,7 +776,7 @@ void OpenNativeFileDialog(const std::string& title,
 
     // tinyfiledialogs uses an external osascript process on macOS, so its
     // chooser can appear without becoming the active window. Keep the picker
-    // inside CrossDesk and explicitly activate both the app and panel.
+    // inside NovaForge Remote and explicitly activate both the app and panel.
     [NSApp activateIgnoringOtherApps:YES];
     NSWindow *owner = NSApp.keyWindow ?: NSApp.mainWindow;
     if (owner != nil) {

@@ -93,7 +93,7 @@ try {
         JSON.stringify(bundled.os) !== JSON.stringify([platform.os]) ||
         JSON.stringify(bundled.cpu) !== JSON.stringify([platform.cpu]) ||
         (platform.libc && JSON.stringify(bundled.libc) !== JSON.stringify([platform.libc])))
-      throw new Error("Expected a compatible CrossDesk native platform package.");
+      throw new Error("Expected a compatible NovaForge Remote native platform package.");
     for (const entry of ["bin", "source", "LICENSE", "build-info.json"])
       await access(join(directory, entry));
     const binary = join(directory, "bin", platform.os === "win32" ? "crossdesk-cli.exe" : "crossdesk-cli");

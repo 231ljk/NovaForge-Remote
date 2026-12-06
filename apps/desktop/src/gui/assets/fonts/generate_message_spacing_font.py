@@ -32,10 +32,10 @@ def main():
         fsSelection=0xC0,  # Regular, use typographic metrics.
     )
     font.setupNameTable({
-        "familyName": "CrossDesk Message Spacing",
+        "familyName": "NovaForge Remote Message Spacing",
         "styleName": "Regular",
-        "uniqueFontIdentifier": "CrossDesk-Message-Spacing-1.0",
-        "fullName": "CrossDesk Message Spacing",
+        "uniqueFontIdentifier": "NovaForge Remote-Message-Spacing-1.0",
+        "fullName": "NovaForge Remote Message Spacing",
         "psName": "CrossDeskMessageSpacing-Regular",
         "version": "Version 1.0",
         "copyright": "Copyright (c) 2026 by DI JUNKUN, All Rights Reserved.",

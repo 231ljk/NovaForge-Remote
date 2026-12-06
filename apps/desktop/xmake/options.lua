@@ -31,7 +31,7 @@ function setup_options_and_dependencies(enable_dependencies)
     option("CROSSDESK_PORTABLE")
         set_default(false)
         set_showmenu(true)
-        set_description("Build CrossDesk as a portable package that stores data beside the executable")
+        set_description("Build NovaForge Remote as a portable package that stores data beside the executable")
     option_end()
 
     -- Keep options discoverable when switching back from a CLI-only build.

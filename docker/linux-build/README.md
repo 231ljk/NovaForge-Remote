@@ -51,7 +51,7 @@ xmake b crossdesk
 
 镜像提供编译用的 PipeWire 0.3 / SPA 头文件，不会把 PipeWire 动态库打进安装包。运行 Wayland 采集需要被控主机提供 PipeWire 0.3 和桌面授权组件；没有它们时可使用 X11。
 
-构建容器不是远程桌面运行环境。要在无显示器的 Linux 主机运行 CrossDesk，请按 [无头运行指南](../../docs/HEADLESS.md) 准备现有桌面或独立虚拟桌面。
+构建容器不是远程桌面运行环境。要在无显示器的 Linux 主机运行 NovaForge Remote，请按 [无头运行指南](../../docs/HEADLESS.md) 准备现有桌面或独立虚拟桌面。
 
 ## 镜像发布与维护
 
@@ -74,7 +74,7 @@ Docker 会根据运行机器自动选择正确架构。amd64 变体以
 
 Ubuntu 20.04 仓库只提供 PipeWire 0.2。镜像通过
 `install-pipewire-sdk.sh` 安装固定版本的 PipeWire 0.3.48/SPA 头文件，但不
-安装或打包 PipeWire 动态库。CrossDesk 在运行时通过 `dlopen()` 使用宿主系统
+安装或打包 PipeWire 动态库。NovaForge Remote 在运行时通过 `dlopen()` 使用宿主系统
 提供的 PipeWire 0.3：Ubuntu 20.04 没有该运行库时仍可使用 X11（以及构建时
 启用的 DRM），Ubuntu 22.04 及更高版本则可使用 Wayland 捕获。
 

@@ -2,7 +2,7 @@
 
 ## 官网首页
 
-用空白浏览器配置分别打开中英文官网，将窗口设为 1280 × 720 个逻辑像素。等首屏设备图加载完成，收起浏览器浮层，再截取带标签页和地址栏的完整窗口。中文版保存为 `fixtures/website.png`，英文版保存为 `fixtures/website-en.png`。[中文官网](https://www.crossdesk.cn/) · [English website](https://www.crossdesk.cn/en/)
+用空白浏览器配置分别打开中英文官网，将窗口设为 1280 × 720 个逻辑像素。等首屏设备图加载完成，收起浏览器浮层，再截取带标签页和地址栏的完整窗口。中文版保存为 `fixtures/website.png`，英文版保存为 `fixtures/website-en.png`。[中文官网](https://231ljk.github.io/NovaForge-Studio/) · [English website](https://231ljk.github.io/NovaForge-Studio/en/)
 
 Office PC 在近期设备和 DeskHub 中使用官网首页，会话画面设置也使用它作为背景。更新素材后，重新生成下方的桌面截图以同步这些画面。
 

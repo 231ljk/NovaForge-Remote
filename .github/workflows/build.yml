@@ -163,7 +163,7 @@ jobs:
           test -f /opt/crossdesk-pipewire-sdk/include/pipewire-0.3/pipewire/pipewire.h
           test -f /opt/crossdesk-pipewire-sdk/include/spa-0.2/spa/param/video/format-utils.h
 
-      - name: Build CrossDesk
+      - name: Build NovaForge Remote
         env:
           CUDA_PATH: /usr/local/cuda
           XMAKE_GLOBALDIR: /data
@@ -305,7 +305,7 @@ jobs:
       - name: Update xmake repositories
         run: xmake repo -u
 
-      - name: Build CrossDesk
+      - name: Build NovaForge Remote
         run: |
           xmake f --target_minver=${MACOSX_DEPLOYMENT_TARGET} --CROSSDESK_VERSION=${VERSION_NUM} --USE_CUDA=false -vyD
           xmake b -vy crossdesk
@@ -323,7 +323,7 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: bash .github/scripts/setup_macos_signing.sh
 
-      - name: Package CrossDesk app
+      - name: Package NovaForge Remote app
         id: macos_package
         run: |
           chmod +x ${{ matrix.package_script }}
@@ -337,9 +337,9 @@ jobs:
           trap 'rm -rf "${VERIFY_DIR}"' EXIT
 
           pkgutil --expand-full "${PACKAGE_FILE}" "${VERIFY_DIR}/expanded"
-          APP_PATH="$(find "${VERIFY_DIR}/expanded" -type d -name 'CrossDesk.app' -print -quit)"
+          APP_PATH="$(find "${VERIFY_DIR}/expanded" -type d -name 'NovaForge Remote.app' -print -quit)"
           if [[ -z "${APP_PATH}" ]]; then
-            echo "CrossDesk.app is missing from ${PACKAGE_FILE}" >&2
+            echo "NovaForge Remote.app is missing from ${PACKAGE_FILE}" >&2
             exit 1
           fi
 
@@ -619,12 +619,12 @@ jobs:
           [iOS source, modification and rebuild instructions](https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_SHA}/apps/ios/README.md).
           The iOS archive also contains the exact source revision and third-party source catalog with archive checksums.
           [Android source and rebuild instructions](https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_SHA}/apps/android/README.md).
-          The Android arm64 Release APK is signed with the CrossDesk publishing key and can be installed directly.
+          The Android arm64 Release APK is signed with the NovaForge Remote publishing key and can be installed directly.
           It includes the exact application and MiniRTC revisions, license documents and native build recipes.
 
           ## Linux packages
 
-          Choose one package for your architecture; both contain the complete CrossDesk application:
+          Choose one package for your architecture; both contain the complete NovaForge Remote application:
           - Standard (recommended): crossdesk-linux-ARCH-VERSION.deb, for existing desktops.
           - Virtual desktop: crossdesk-virtual-desktop-xfce-linux-ARCH-VERSION.deb, which additionally installs Xfce, Xvfb and D-Bus session tools through APT.
           The packages replace each other and preserve user settings. Installation does not switch your default desktop or start a virtual session.
@@ -674,7 +674,7 @@ jobs:
         run: |
           curl --fail --silent --show-error --retry 3 --max-time 30 \
             -H 'Cache-Control: no-cache' \
-            https://version.crossdesk.cn/version.json -o current-version.json
+            https://version.231ljk.github.io/NovaForge-Studio/version.json -o current-version.json
 
       - name: Verify public downloads and generate version.json for all platforms
         env:

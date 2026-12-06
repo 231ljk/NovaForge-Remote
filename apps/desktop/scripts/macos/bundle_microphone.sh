@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Build for the native architecture of coreaudiod, including when CrossDesk
+# Build for the native architecture of coreaudiod, including when NovaForge Remote
 # itself runs under Rosetta. The same component ships in the app and installer.
 script_dir="$(cd "$(dirname "$0")" && pwd)"
 desktop_dir="$(cd "$script_dir/../.." && pwd)"
@@ -35,6 +35,6 @@ codesign --verify --strict "$driver"
 # An AudioServerPlugIn must always be delivered to HAL's fixed search path.
 echo '<plist version="1.0"><array/></plist>' > "$stage/components.plist"
 pkgbuild --root "$stage/root" --component-plist "$stage/components.plist" \
-    --identifier cn.crossdesk.microphone.driver --version 1 \
+    --identifier com.novaforge.remote.microphone.driver --version 1 \
     --install-location /Library/Audio/Plug-Ins/HAL --ownership recommended \
     ${pkg_args[@]+"${pkg_args[@]}"} "$destination"

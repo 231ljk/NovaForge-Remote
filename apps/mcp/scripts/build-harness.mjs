@@ -10,8 +10,8 @@ await build({ entryPoints: [resolve(root, "src/plugin.js")], outfile: resolve(di
 await build({ entryPoints: [resolve(root, "src/host.js")], outfile: resolve(root, "dist/host.js"),
   bundle: true, format: "esm", platform: "node", target: "node22" });
 for (const [id, outfile] of [
-  ["@chunkdash/crossdesk-mcp", resolve(dist, "harness-client.js")],
-  ["@chunkdash/dsh-crossdesk-sidebar", resolve(root, "dist/client.js")],
+  ["@novaforge/remote-mcp", resolve(dist, "harness-client.js")],
+  ["@novaforge/dsh-remote-sidebar", resolve(root, "dist/client.js")],
 ]) await build({ entryPoints: [resolve(root, "src/client.js")], outfile,
     bundle: true, format: "cjs", platform: "browser", target: "es2022",
     banner: { js: `window.__ModuleLoader__.load({ id: ${JSON.stringify(id)}, factory: (require) => { var module = { exports: {} }; var exports = module.exports;` },

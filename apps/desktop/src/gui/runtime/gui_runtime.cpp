@@ -235,14 +235,14 @@ bool GuiRuntime::AttachExistingGuiIdentity(std::string& error) {
       QuerySharedIdentityVersion(version) && preference != true &&
       (!preference.has_value() || !version.has_value());
   if (incomplete_setup) {
-    const auto service = platform::SiblingExecutablePath(L"crossdesk_service.exe");
-    if (QueryCrossDeskServiceRegistration(service.wstring()) != ServiceRegistrationState::current ||
-        !StartAndWaitForCrossDeskService()) {
+    const auto service = platform::SiblingExecutablePath(L"NovaForgeRemoteService.exe");
+    if (QueryNovaForgeRemoteServiceRegistration(service.wstring()) != ServiceRegistrationState::current ||
+        !StartAndWaitForNovaForgeRemoteService()) {
       LOG_WARN("Incomplete unattended setup; using the standalone peer with the imported profile");
       return true;  // Release the GUI owner before opening the standalone peer.
     }
   } else {
-    StartCrossDeskService();
+    StartNovaForgeRemoteService();
   }
   shared_identity_ = std::move(identity);
   managed_host_frontend_ = true;

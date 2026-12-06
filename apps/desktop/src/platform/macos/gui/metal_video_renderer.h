@@ -14,7 +14,7 @@
 
 namespace crossdesk {
 
-// macOS video compositor used by CrossDesk only. VideoToolbox CVPixelBuffers
+// macOS video compositor used by NovaForge Remote only. VideoToolbox CVPixelBuffers
 // are sampled directly through CVMetalTextureCache; packed CPU NV12 remains a
 // fallback for software decoding and cached snapshots. AppKit attachment and
 // rendering are main-thread operations, while frame submission is safe from

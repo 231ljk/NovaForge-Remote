@@ -332,7 +332,7 @@ struct SignalServerConfiguration: Equatable {
     var historyEndpoint: String { CrossDeskRTCBridge.historyEndpoint(host, port: signalPort) }
     var history: ConnectionHistory { ConnectionHistory(endpoint: historyEndpoint) }
 
-    static let official = Self(host: "api.crossdesk.cn", signalPort: 9099)
+    static let official = Self(host: "signal.novaforge.dev", signalPort: 9099)
     private static let customServerKey = "crossdesk.mobile.custom-signal-server"
 
     static func loadCustom() -> Self? {
@@ -946,7 +946,7 @@ final class RemoteSessionModel: NSObject, ObservableObject, CrossDeskRTCBridgeDe
         let generation = remoteVersionCheckGeneration
         let appVersion = remoteAppVersion
         // Only public release metadata is fetched; no peer ID or version is sent.
-        let url = URL(string: "https://version.crossdesk.cn/version.json")!
+        let url = URL(string: "https://version.novaforge.dev/version.json")!
         let request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData,
                                  timeoutInterval: 15)
         remoteVersionCheckTask = URLSession.shared.dataTask(with: request) {
@@ -1092,7 +1092,7 @@ final class RemoteSessionModel: NSObject, ObservableObject, CrossDeskRTCBridgeDe
         guard isConnected, sessionVisible else { return }
 
         cancelVideoRecovery()
-        NSLog("CrossDesk resuming foreground video, requesting key frame")
+        NSLog("NovaForge Remote resuming foreground video, requesting key frame")
         bridge.requestKeyFrame()
         // The first request can race transport resumption. Retry briefly until
         // a decoded frame arrives, and never carry retries into another session.

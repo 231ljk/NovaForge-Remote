@@ -13,14 +13,14 @@ const harness = require('../integrations/deepseek-harness/package.json');
 const platforms = require('../../cli/npm/platforms.json');
 const { compareVersions } = require('../../cli/scripts/release-npm.cjs');
 const registry = 'https://registry.npmjs.org/';
-const repository = 'kunkundi/crossdesk';
+const repository = '231ljk/NovaForge-Remote';
 
 function releasePlan() {
   assert(['true', 'false'].includes(process.env.RELEASE_DRY_RUN), 'Set RELEASE_DRY_RUN=true or false explicitly.');
   const dryRun = process.env.RELEASE_DRY_RUN === 'true';
   const version = project.version;
   compareVersions(version, version);
-  assert.equal(project.name, '@chunkdash/crossdesk-mcp', 'Unexpected MCP package name.');
+  assert.equal(project.name, '@novaforge/remote-mcp', 'Unexpected MCP package name.');
   for (const manifest of [lock, lock.packages?.['']]) {
     assert.equal(manifest?.name, project.name, 'package-lock.json name must match package.json.');
     assert.equal(manifest?.version, version, 'package-lock.json version must match package.json.');
@@ -59,7 +59,7 @@ function archiveRead(file, member) {
 }
 
 function collectPackage(directory, { version, nativeVersion }) {
-  const filename = `chunkdash-crossdesk-mcp-${version}.tgz`;
+  const filename = `novaforge-remote-mcp-${version}.tgz`;
   assert.deepEqual(fs.readdirSync(directory), [filename], 'Expected exactly one universal MCP tarball from this workflow run.');
   const file = path.join(directory, filename);
   const manifest = JSON.parse(archiveRead(file, 'package.json'));

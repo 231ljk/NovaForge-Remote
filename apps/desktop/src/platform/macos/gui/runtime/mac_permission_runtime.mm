@@ -24,7 +24,7 @@ NSURL* BundledMicrophoneInstaller() {
   }
   // xmake run launches the executable with the component package beside it.
   NSURL* directory = [bundle.executableURL URLByDeletingLastPathComponent];
-  NSURL* installer = [directory URLByAppendingPathComponent:@"CrossDeskMicrophone.pkg"];
+  NSURL* installer = [directory URLByAppendingPathComponent:@"NovaForgeRemoteMicrophone.pkg"];
   return [installer checkResourceIsReachableAndReturnError:nil] ? installer : nil;
 }
 
@@ -85,7 +85,7 @@ bool GuiRuntime::CheckAccessibilityPermission() {
 void GuiRuntime::OpenMacMicrophoneInstaller() {
   NSURL* installer = BundledMicrophoneInstaller();
   if (installer && ![NSWorkspace.sharedWorkspace openURL:installer])
-    LOG_WARN("Cannot open the bundled CrossDesk Microphone installer");
+    LOG_WARN("Cannot open the bundled NovaForge Remote Microphone installer");
 }
 
 void GuiRuntime::OpenAccessibilityPreferences() {

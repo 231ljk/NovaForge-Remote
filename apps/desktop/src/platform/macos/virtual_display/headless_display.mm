@@ -35,7 +35,7 @@
 namespace crossdesk {
 namespace {
 
-constexpr char kDisplayName[] = "CrossDesk Virtual Display";
+constexpr char kDisplayName[] = "NovaForge Remote Virtual Display";
 constexpr uint32_t kVendor = 0x4352;
 constexpr uint32_t kProduct = 1;
 constexpr uint32_t kMaxDisplayWidth = 3840;

@@ -2,7 +2,7 @@
 
 [README](../README.md) · [中文](HEADLESS.md)
 
-CrossDesk can reuse an existing X11 desktop or create a separate Xvfb desktop on a Linux host without a monitor. Capture, input, cursor and clipboard use the same display.
+NovaForge Remote can reuse an existing X11 desktop or create a separate Xvfb desktop on a Linux host without a monitor. Capture, input, cursor and clipboard use the same display.
 
 Choose the mode that matches what you want to see:
 
@@ -14,7 +14,7 @@ Use the [installation guide](USER_GUIDE_EN.md#installation) to choose the standa
 
 ## Preserve the existing desktop and applications
 
-Start CrossDesk normally. It automatically discovers and selects your existing desktop, preserving its Dock, panel, wallpaper and open applications. No display number or `DISPLAY` configuration is required:
+Start NovaForge Remote normally. It automatically discovers and selects your existing desktop, preserving its Dock, panel, wallpaper and open applications. No display number or `DISPLAY` configuration is required:
 
 ```bash
 crossdesk
@@ -24,7 +24,7 @@ xmake r crossdesk
 
 With multiple desktops, selection prefers the startup environment's desktop, then the current login session, the active primary desktop, other active desktops, and online desktops. Equal-priority desktops use a stable display order, also used when systemd/logind metadata is unavailable. Inaccessible sessions and bare Xvfb displays without a window manager are excluded from existing-desktop selection.
 
-Reusing a desktop does not require Xvfb. Exiting CrossDesk does not terminate that desktop or its applications. A locked session initially shows the system lock screen; unlock it with that user's system password.
+Reusing a desktop does not require Xvfb. Exiting NovaForge Remote does not terminate that desktop or its applications. A locked session initially shows the system lock screen; unlock it with that user's system password.
 
 Discovery combines the current user's login-session metadata with their X11 sockets and verifies a live window manager. It works without systemd/logind as well. It respects `XAUTHORITY` or Xlib's default location when unset, and can try the user's GDM authority file. Other users' desktops and login greeters are not automatically selected.
 
@@ -46,7 +46,7 @@ Headless mode keeps routine logs in files and displays the device ID, connection
 xmake r crossdesk --headless
 ```
 
-Enter commands in that terminal while CrossDesk is running:
+Enter commands in that terminal while NovaForge Remote is running:
 
 | Command | Action |
 | --- | --- |
@@ -58,7 +58,7 @@ Enter commands in that terminal while CrossDesk is running:
 | `password Ab12Cd` | Submit a password directly (example only) |
 | `random` | Generate and submit a random password |
 | `help` | Print command help |
-| `quit` | Exit CrossDesk, preserving a reused desktop |
+| `quit` | Exit NovaForge Remote, preserving a reused desktop |
 
 The menu shares the GUI's `config.ini`. Each valid change is saved immediately. Use `cancel` to discard the value being edited. Console status, menus, password prompts and help use the selected interface language. All languages use the same commands.
 
@@ -73,7 +73,7 @@ Choose `h264`, `h265`, or `av1`. The default, `h265`, prefers H.265 when both pe
 | `server_port` | `1`–`65535` | Same as server host |
 | `self_hosted` | `on` / `off` | Configure host/port first, then enable; reconnect |
 | `privacy` | `on` / `off` | Off by default. Enable it to turn on the privacy screen on subsequent connections. |
-| `lock_on_disconnect` | `on` / `off` | Off by default. When enabled, CrossDesk requests a desktop lock after the last controller disconnects. The desktop session must support locking. |
+| `lock_on_disconnect` | `on` / `off` | Off by default. When enabled, NovaForge Remote requests a desktop lock after the last controller disconnects. The desktop session must support locking. |
 | `file_path` | Existing writable absolute directory, or `default` | Subsequent received files; spaces need no extra quotes |
 | `autostart` | `on` / `off` | Next graphical desktop login, not a system boot service |
 | `daemon` | `on` / `off` | Next normal-mode start; the headless console remains in the foreground |
@@ -93,15 +93,15 @@ Connection settings cannot change while a remote session is connected/connecting
 
 Password changes require a signaling connection. The console reports submission, server confirmation and reconnection, using the GUI's existing persistence and timeout recovery flow. Invalid input, offline changes and pending requests produce concise messages. A password change reconnects the host.
 
-The console prints the CrossDesk log path at startup. Look in `crossdesk.log` for startup and desktop selection, and in `minirtc.log` for transport diagnostics. Each log rotates at 5 MiB, keeps up to three backups and reuses the same files across restarts. The interactive console displays the device ID and password directly. Noninteractive output hides the plaintext password, and a background service continues running when standard input closes.
+The console prints the NovaForge Remote log path at startup. Look in `crossdesk.log` for startup and desktop selection, and in `minirtc.log` for transport diagnostics. Each log rotates at 5 MiB, keeps up to three backups and reuses the same files across restarts. The interactive console displays the device ID and password directly. Noninteractive output hides the plaintext password, and a background service continues running when standard input closes.
 
 The interactive console stays in the foreground regardless of the built-in daemon setting. Exit any older instance and start the new build to use these commands.
 
 ## Create a separate virtual desktop
 
-The standard Debian/Ubuntu package, `crossdesk`, does not depend on Xvfb or Xfce; reusing an existing desktop needs neither. For a complete independent desktop, choose `crossdesk-virtual-desktop-xfce`. It contains the same CrossDesk application and requires Xvfb, Xfce and D-Bus session tools through `Depends`, so APT installs them even with `--no-install-recommends`. These components come from the system repositories; the package is not a complete offline desktop environment.
+The standard Debian/Ubuntu package, `crossdesk`, does not depend on Xvfb or Xfce; reusing an existing desktop needs neither. For a complete independent desktop, choose `crossdesk-virtual-desktop-xfce`. It contains the same NovaForge Remote application and requires Xvfb, Xfce and D-Bus session tools through `Depends`, so APT installs them even with `--no-install-recommends`. These components come from the system repositories; the package is not a complete offline desktop environment.
 
-Install only one package. Exit CrossDesk, use `sudo apt install ./chosen-package.deb` to upgrade or switch variants, then restart the app; user settings are preserved. Installation and switching do not start a virtual session, change the default desktop or remove previously installed Xfce components. Update downloads retain the installed package type. If its download is missing or incomplete, the app opens the Releases list instead of selecting another package type.
+Install only one package. Exit NovaForge Remote, use `sudo apt install ./chosen-package.deb` to upgrade or switch variants, then restart the app; user settings are preserved. Installation and switching do not start a virtual session, change the default desktop or remove previously installed Xfce components. Update downloads retain the installed package type. If its download is missing or incomplete, the app opens the Releases list instead of selecting another package type.
 
 For a host without a desktop session, or to start an independent Xfce session (the virtual desktop package already supplies the dependencies; standard-package and source-build users install them as needed):
 
@@ -119,7 +119,7 @@ sudo apt install xvfb
 crossdesk --headless-session none
 ```
 
-Bare Xvfb only provides a screen. It has no Dock, panel or existing application windows. Specifying only `--headless-size` also creates a bare display and records a diagnostic in the log. This explains a screen that shows CrossDesk against a black background.
+Bare Xvfb only provides a screen. It has no Dock, panel or existing application windows. Specifying only `--headless-size` also creates a bare display and records a diagnostic in the log. This explains a screen that shows NovaForge Remote against a black background.
 
 ## Selection and limits
 
@@ -131,13 +131,13 @@ Bare Xvfb only provides a screen. It has no Dock, panel or existing application 
 
 ## Run as a service
 
-When creating a private display, the foreground supervisor owns Xvfb, the optional desktop session and CrossDesk. Application exit, SIGINT/SIGTERM/SIGHUP, or a monitored process exiting tears down that session's child processes and temporary authorization file. Xvfb allocates an unused display number, disables TCP listening and requires a random authentication cookie. The authority file is private to the current user. Startup diagnostic logs record `DISPLAY` and `XAUTHORITY`; use them from a terminal as the same user to launch additional applications on the virtual desktop.
+When creating a private display, the foreground supervisor owns Xvfb, the optional desktop session and NovaForge Remote. Application exit, SIGINT/SIGTERM/SIGHUP, or a monitored process exiting tears down that session's child processes and temporary authorization file. Xvfb allocates an unused display number, disables TCP listening and requires a random authentication cookie. The authority file is private to the current user. Startup diagnostic logs record `DISPLAY` and `XAUTHORITY`; use them from a terminal as the same user to launch additional applications on the virtual desktop.
 
 Example `~/.config/systemd/user/crossdesk-headless.service` (adjust the executable path):
 
 ```ini
 [Unit]
-Description=CrossDesk virtual desktop
+Description=NovaForge Remote virtual desktop
 
 [Service]
 Type=simple

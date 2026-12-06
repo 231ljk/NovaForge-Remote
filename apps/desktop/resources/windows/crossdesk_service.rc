@@ -1,4 +1,4 @@
-#define CROSSDESK_FILE_DESCRIPTION "CrossDesk Service"
-#define CROSSDESK_ORIGINAL_FILENAME "crossdesk_service.exe"
+#define CROSSDESK_FILE_DESCRIPTION "NovaForge Remote Service"
+#define CROSSDESK_ORIGINAL_FILENAME "NovaForgeRemoteService.exe"
 
 #include "version_info.rcinc"

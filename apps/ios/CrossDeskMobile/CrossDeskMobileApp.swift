@@ -48,7 +48,7 @@ enum AppOrientation {
                 $0.rootViewController?.setNeedsUpdateOfSupportedInterfaceOrientations()
             }
             scene.requestGeometryUpdate(.iOS(interfaceOrientations: orientations)) { error in
-                NSLog("CrossDesk orientation update failed: %@", error.localizedDescription)
+                NSLog("NovaForge Remote orientation update failed: %@", error.localizedDescription)
             }
         }
     }

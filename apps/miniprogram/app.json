@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/connect/index",
+    "pages/control/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "CrossDesk 控制",
+    "navigationBarBackgroundColor": "#111418",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#111418"
+  },
+  "permission": {},
+  "sitemapLocation": "sitemap.json"
+}

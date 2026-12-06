@@ -63,16 +63,16 @@ $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Arch = $Arch.ToLowerInvariant()
 $releaseDir = (Resolve-Path -LiteralPath (Join-Path $BuildRoot "windows\$Arch\release")).Path
 
-$application = Get-Item -LiteralPath (Join-Path $releaseDir "CrossDesk.exe")
-if (($application.VersionInfo.FileDescription -eq "CrossDesk Portable") -ne $Portable.IsPresent) {
-  throw "The CrossDesk build in $releaseDir does not match the requested package type."
+$application = Get-Item -LiteralPath (Join-Path $releaseDir "NovaForgeRemote.exe")
+if (($application.VersionInfo.FileDescription -eq "NovaForge Remote Portable") -ne $Portable.IsPresent) {
+  throw "The NovaForge Remote build in $releaseDir does not match the requested package type."
 }
 
 # Check the application and runtime DLLs, not the NSIS bootstrap or the
 # virtual display driver bundle (which deliberately contains both architectures).
-$requiredFiles = @("CrossDesk.exe", "crossdesk_service.exe", "crossdesk_session_helper.exe",
-    "crossdesk_privacy_cursor_helper.exe", "crossdesk_privacy_window.dll", "slint_cpp.dll", "wgc_plugin.dll")
-if (!$Portable) { $requiredFiles += @("crossdesk_updater.exe", "crossdesk_unlock.dll") }
+$requiredFiles = @("NovaForgeRemote.exe", "NovaForgeRemoteService.exe", "NovaForgeRemoteHelper.exe",
+    "NovaForgeRemoteCursor.exe", "crossdesk_privacy_window.dll", "slint_cpp.dll", "wgc_plugin.dll")
+if (!$Portable) { $requiredFiles += @("NovaForgeRemoteUpdater.exe", "crossdesk_unlock.dll") }
 $payload = @(foreach ($name in $requiredFiles) { Join-Path $releaseDir $name })
 $payload += @(Get-ChildItem -LiteralPath $releaseDir -File -Filter "*.dll" |
     Where-Object { $_.Name -notin $requiredFiles } | ForEach-Object FullName)

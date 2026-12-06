@@ -51,7 +51,7 @@ export class MobileState {
   privacyAvailable: boolean = false;
   modal: string = '';
   notice: string = '';
-  server: string = 'api.crossdesk.cn';
+  server: string = 'api.231ljk.github.io/NovaForge-Studio';
   port: string = '9099';
   remote: string = '';
   password: string = '';
@@ -180,7 +180,7 @@ export class MobileController {
     this.context = context; this.store = new MobileStore(context);
     this.resolutionStore = new RemoteResolutionStore((key: string) => this.store.text(key, '[]'),
       (key: string, value: string) => this.store.put(key, value));
-    this.state.consent = this.store.flag('consent'); this.state.server = this.store.text('server', 'api.crossdesk.cn');
+    this.state.consent = this.store.flag('consent'); this.state.server = this.store.text('server', 'api.231ljk.github.io/NovaForge-Studio');
     this.state.port = this.store.text('port', '9099'); this.state.remote = this.store.text('lastRemote');
     this.selectProfile('');
     this.state.previews = this.store.flag('previews');
@@ -570,7 +570,7 @@ export class MobileController {
   }
   sas(): void {
     if (this.state.viewOnly || this.state.platform !== 'windows') return;
-    if (!this.serviceAvailable) { this.toast(tr("请在远端启用 CrossDesk 系统服务后重试")); return; }
+    if (!this.serviceAvailable) { this.toast(tr("请在远端启用 NovaForge Remote 系统服务后重试")); return; }
     this.send({ op: 'sas' });
   }
   async chooseFile(): Promise<void> {

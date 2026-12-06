@@ -32,8 +32,8 @@ def main(output=OUTPUT):
         'documents': [{'title': 'LLVM NOTICE', 'text': (native / 'llvm/NOTICE').read_text()}]})
     revision = git('rev-parse', 'HEAD')
     mini = git('rev-parse', 'HEAD', cwd=ROOT / 'deps/submodules/minirtc')
-    source = f'https://github.com/kunkundi/crossdesk/tree/{revision}'
-    notice = ('CrossDesk HarmonyOS is GPL-3.0-only; MiniRTC is LGPL-3.0-only. Other components retain their licenses.\n'
+    source = f'https://github.com/231ljk/NovaForge-Remote/tree/{revision}'
+    notice = ('NovaForge Remote HarmonyOS is GPL-3.0-only; MiniRTC is LGPL-3.0-only. Other components retain their licenses.\n'
               'You may modify, rebuild and relink these libraries, then install a HAP signed with your own HarmonyOS key.\n'
               'Open-source licenses govern use, modification and redistribution; their warranty limitations apply.\n')
     output.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,7 @@
+.stage { position: relative; flex: 1; background: #0b0d10; }
+.screen { width: 100%; height: 100%; }
+.hud { position: absolute; left: 16rpx; bottom: 16rpx; color: #8b949e; font-size: 24rpx; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; padding: 12rpx; background: #11161c; }
+.kbd { flex: 1; min-width: 200rpx; height: 64rpx; padding: 0 20rpx; margin: 8rpx; color: #e6edf3; background: #1b222b; border-radius: 8rpx; }
+.k { margin: 8rpx; padding: 0 24rpx; height: 64rpx; line-height: 64rpx; color: #e6edf3; background: #1b222b; border-radius: 8rpx; font-size: 26rpx; }
+.k:active { background: #2d3846; }

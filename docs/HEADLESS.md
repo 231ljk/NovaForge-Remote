@@ -14,7 +14,7 @@
 
 ## 保留原来的 Ubuntu 桌面和应用
 
-正常打开 CrossDesk 即可，程序会自动发现并选择当前用户的已有桌面，保留 Dock、任务栏、壁纸和已打开应用。无需知道 `:0`、`:10` 等显示编号，也无需设置 `DISPLAY`：
+正常打开 NovaForge Remote 即可，程序会自动发现并选择当前用户的已有桌面，保留 Dock、任务栏、壁纸和已打开应用。无需知道 `:0`、`:10` 等显示编号，也无需设置 `DISPLAY`：
 
 ```bash
 # 安装包
@@ -25,7 +25,7 @@ xmake r crossdesk
 
 多个可用桌面同时存在时也会自动选择：优先启动环境中的桌面，其次是当前登录会话、系统标记的活动主桌面、其他活动桌面和仍在线的桌面。没有系统会话信息或优先级相同时，按稳定的显示顺序选择，避免每次启动切到不同桌面。失效会话与没有窗口管理器的空白 Xvfb 不会作为已有桌面选中。
 
-复用已有桌面不依赖 Xvfb，也不会在退出 CrossDesk 时结束桌面或其他应用。若原会话已锁屏，远程会先看到系统锁屏界面，需要用该用户的系统密码解锁。
+复用已有桌面不依赖 Xvfb，也不会在退出 NovaForge Remote 时结束桌面或其他应用。若原会话已锁屏，远程会先看到系统锁屏界面，需要用该用户的系统密码解锁。
 
 自动发现使用系统登录会话信息和当前用户的 X11 套接字，并验证窗口管理器确实可用。没有 systemd/logind 的发行版仍可自动发现并选择桌面。认证使用现有 `XAUTHORITY`（未设置时使用 Xlib 默认认证位置），必要时尝试当前用户的 GDM 认证文件。不会自动选择其他用户的桌面或登录欢迎界面。
 
@@ -59,7 +59,7 @@ xmake r crossdesk --headless
 | `password Ab12Cd` | 直接提交新密码（示例，请自行选择密码） |
 | `random` | 生成随机密码并提交修改 |
 | `help` | 显示帮助 |
-| `quit` | 关闭 CrossDesk；复用模式下不会关闭原桌面 |
+| `quit` | 关闭 NovaForge Remote；复用模式下不会关闭原桌面 |
 
 设置菜单与 GUI 共用 `config.ini`，每项修改校验通过后立即保存，无需另执行保存命令。输入 `cancel` 放弃正在编辑的值。控制台状态、菜单、密码提示和帮助使用所选界面语言，所有语言共用相同的命令名称。
 
@@ -94,15 +94,15 @@ settings set file_path /home/user/Received Files
 
 修改密码需要连接到信令服务器。控制台会显示提交、确认和重新连接的结果；仅在服务器确认后采用新密码，并沿用 GUI 的凭据持久化与超时恢复流程。离线、密码格式错误或修改尚未完成时，会给出明确提示。密码修改会触发重新连接。
 
-启动时终端会显示 CrossDesk 日志路径。启动和桌面选择记录在 `crossdesk.log`，传输记录在 `minirtc.log`。两者按 5 MiB 轮转，各保留最多 3 份备份，重启后继续使用同一组文件。设备 ID 和密码直接显示在交互终端。非交互运行（例如 systemd 或重定向输出）时会隐藏明文密码，标准输入关闭后服务继续运行。
+启动时终端会显示 NovaForge Remote 日志路径。启动和桌面选择记录在 `crossdesk.log`，传输记录在 `minirtc.log`。两者按 5 MiB 轮转，各保留最多 3 份备份，重启后继续使用同一组文件。设备 ID 和密码直接显示在交互终端。非交互运行（例如 systemd 或重定向输出）时会隐藏明文密码，标准输入关闭后服务继续运行。
 
 交互控制台在前台运行，内置 daemon 设置在此模式下不会将进程分离。当前已有旧版本进程时，需要退出旧实例后启动新版本才能使用控制台。
 
 ## 创建独立虚拟桌面
 
-Debian/Ubuntu 的普通版 `crossdesk` 不依赖 Xvfb 或 Xfce，复用已有桌面无需额外安装它们。需要完整独立桌面时，可选择 `crossdesk-virtual-desktop-xfce` 安装包：它包含同一份 CrossDesk 程序，并通过 APT 强依赖安装 Xvfb、Xfce 和 D-Bus 会话工具（`--no-install-recommends` 也不会跳过）。这些组件由系统软件源提供，安装包不是完整的离线桌面环境。
+Debian/Ubuntu 的普通版 `crossdesk` 不依赖 Xvfb 或 Xfce，复用已有桌面无需额外安装它们。需要完整独立桌面时，可选择 `crossdesk-virtual-desktop-xfce` 安装包：它包含同一份 NovaForge Remote 程序，并通过 APT 强依赖安装 Xvfb、Xfce 和 D-Bus 会话工具（`--no-install-recommends` 也不会跳过）。这些组件由系统软件源提供，安装包不是完整的离线桌面环境。
 
-两个包只能安装一个。先退出 CrossDesk，使用 `sudo apt install ./所选安装包.deb` 升级或切换版本，再启动程序，原有用户配置会保留。安装与切换不会自动启动虚拟会话、修改默认桌面或删除此前安装的 Xfce。更新下载按已安装的包类型选择；若对应下载尚未发布或元数据不完整，会打开 Releases 列表供选择，不会自动改用另一种包。
+两个包只能安装一个。先退出 NovaForge Remote，使用 `sudo apt install ./所选安装包.deb` 升级或切换版本，再启动程序，原有用户配置会保留。安装与切换不会自动启动虚拟会话、修改默认桌面或删除此前安装的 Xfce。更新下载按已安装的包类型选择；若对应下载尚未发布或元数据不完整，会打开 Releases 列表供选择，不会自动改用另一种包。
 
 原来没有图形会话，或者希望单独开一套桌面时，可启动独立 Xfce 会话。Ubuntu / Debian 示例（虚拟桌面版已包含这些依赖；普通版和源码运行用户按需安装）：
 
@@ -120,7 +120,7 @@ sudo apt install xvfb
 crossdesk --headless-session none
 ```
 
-裸 Xvfb 只提供屏幕，**不会生成 Dock、任务栏或原来的应用窗口**。只使用 `--headless-size` 而未指定桌面会话也属于这一情况，启动诊断日志会记录提示。此前“只看到 CrossDesk，其余一片黑”就是因为进入了这种独立裸显示。
+裸 Xvfb 只提供屏幕，**不会生成 Dock、任务栏或原来的应用窗口**。只使用 `--headless-size` 而未指定桌面会话也属于这一情况，启动诊断日志会记录提示。此前“只看到 NovaForge Remote，其余一片黑”就是因为进入了这种独立裸显示。
 
 ## 自动选择与限制
 
@@ -132,7 +132,7 @@ crossdesk --headless-session none
 
 ## 后台运行
 
-创建独立 Xvfb 时，在前台保留一个管理进程，监控 Xvfb、桌面会话和 CrossDesk。退出程序、发送 SIGINT / SIGTERM / SIGHUP，或任一受监控进程退出时，会清理该次会话的子进程与临时认证文件。显示编号由 Xvfb 自动分配，避免占用已有显示；TCP 监听关闭，X11 连接使用随机认证 cookie，认证文件仅当前用户可读。
+创建独立 Xvfb 时，在前台保留一个管理进程，监控 Xvfb、桌面会话和 NovaForge Remote。退出程序、发送 SIGINT / SIGTERM / SIGHUP，或任一受监控进程退出时，会清理该次会话的子进程与临时认证文件。显示编号由 Xvfb 自动分配，避免占用已有显示；TCP 监听关闭，X11 连接使用随机认证 cookie，认证文件仅当前用户可读。
 
 启动诊断日志会记录 `DISPLAY` 和 `XAUTHORITY` 路径；在同一用户的终端设置这两个变量后，可以将其他应用启动到虚拟桌面。认证文件会随会话退出被删除。
 
@@ -140,7 +140,7 @@ crossdesk --headless-session none
 
 ```ini
 [Unit]
-Description=CrossDesk virtual desktop
+Description=NovaForge Remote virtual desktop
 
 [Service]
 Type=simple
@@ -164,4 +164,4 @@ journalctl --user -u crossdesk-headless.service -f
 
 ## 运行限制
 
-虚拟显示的 GUI 使用软件渲染，画面走 X11 → NV12 采集。视频编码仍遵循 CrossDesk 设置和本机编码器能力。声音依赖当前用户可用的音频服务；Xvfb 本身不提供虚拟声卡。此实现针对 Linux；Windows 无显示器支持见 [常见问题](FAQ.md)。
+虚拟显示的 GUI 使用软件渲染，画面走 X11 → NV12 采集。视频编码仍遵循 NovaForge Remote 设置和本机编码器能力。声音依赖当前用户可用的音频服务；Xvfb 本身不提供虚拟声卡。此实现针对 Linux；Windows 无显示器支持见 [常见问题](FAQ.md)。

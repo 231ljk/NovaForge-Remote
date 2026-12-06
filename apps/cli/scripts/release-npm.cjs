@@ -9,7 +9,7 @@ const { setTimeout: sleep } = require('node:timers/promises');
 const project = require('../package.json');
 const platforms = require('../npm/platforms.json');
 const registry = 'https://registry.npmjs.org/';
-const repository = 'kunkundi/crossdesk';
+const repository = '231ljk/NovaForge-Remote';
 
 function versionParts(version) {
   const match = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([\da-zA-Z-]+(?:\.[\da-zA-Z-]+)*))?$/.exec(version);
@@ -39,7 +39,7 @@ function releasePlan() {
   const dryRun = process.env.RELEASE_DRY_RUN === 'true';
   const version = project.version;
   versionParts(version);
-  assert.equal(project.name, '@chunkdash/crossdesk-cli', 'Unexpected entry package scope.');
+  assert.equal(project.name, '@novaforge/remote-cli', 'Unexpected entry package scope.');
   const nativeVersion = fs.readFileSync(path.join(__dirname, '../xmake.lua'), 'utf8')
     .match(/set_version\("([^"]+)"\)/)?.[1];
   assert.equal(version, nativeVersion, 'package.json and xmake.lua versions must match.');

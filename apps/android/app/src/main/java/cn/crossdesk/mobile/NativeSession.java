@@ -42,7 +42,7 @@ final class NativeSession implements AutoCloseable {
         default void passwordRejected() { ended(L10n.tr("远端密码错误")); }
     }
     // Serializes all peer creation/API calls/destruction, including across activities.
-    private static final ExecutorService RTC = Executors.newSingleThreadExecutor(r -> new Thread(r, "CrossDesk RTC"));
+    private static final ExecutorService RTC = Executors.newSingleThreadExecutor(r -> new Thread(r, "NovaForge Remote RTC"));
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Context context;
     private volatile Listener listener;

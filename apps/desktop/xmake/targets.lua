@@ -406,6 +406,7 @@ function setup_targets()
 
         target("crossdesk_privacy_cursor_helper")
             set_kind("binary")
+            set_filename("NovaForgeRemoteCursor")
             add_files("apps/desktop/src/platform/windows/privacy/cursor_helper/main.cpp")
     end
 
@@ -659,6 +660,7 @@ function setup_targets()
     if not is_config("CROSSDESK_PORTABLE", true) then
         target("crossdesk_updater")
             set_kind("binary")
+            set_filename("NovaForgeRemoteUpdater")
             add_deps("updater_core", "single_instance")
             add_packages("nlohmann_json")
             add_files("apps/desktop/src/updater/main.cpp")
@@ -851,6 +853,7 @@ function setup_targets()
 
         target("crossdesk_service")
             set_kind("binary")
+            set_filename("NovaForgeRemoteService")
             add_packages("nlohmann_json")
             add_includedirs("libs/wire/include")
             add_deps("rd_log", "path_manager", "windows_unattended_config")
@@ -865,6 +868,7 @@ function setup_targets()
 
         target("crossdesk_session_helper")
             set_kind("binary")
+            set_filename("NovaForgeRemoteHelper")
             add_deps("wgc_plugin", {inherit = false})
             add_packages("libyuv", "nlohmann_json")
             add_deps("rd_log", "path_manager", "windows_hdr_capture")
@@ -886,6 +890,7 @@ function setup_targets()
 
     target("crossdesk")
         set_kind("binary")
+        set_filename("NovaForgeRemote")
         add_deps("rd_log", "desktop_common", "gui", "single_instance")
         if not is_config("CROSSDESK_PORTABLE", true) then
             add_deps("crossdesk_updater", {inherit = false})
@@ -919,7 +924,7 @@ function setup_targets()
                 import("core.project.depend")
                 local desktop = path.join(os.projectdir(), "apps/desktop")
                 local script = path.join(desktop, "scripts/macos/bundle_microphone.sh")
-                local package = path.join(target:targetdir(), "CrossDeskMicrophone.pkg")
+                local package = path.join(target:targetdir(), "NovaForgeRemoteMicrophone.pkg")
                 depend.on_changed(function()
                     os.vrunv("bash", {script, package})
                 end, {dependfile = target:dependfile(package), changed = not os.isfile(package),
