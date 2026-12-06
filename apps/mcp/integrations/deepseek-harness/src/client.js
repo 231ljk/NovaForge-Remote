@@ -13,7 +13,7 @@ export function apply(ctx) {
     let timer;
     let running = false;
     const request = async (session, action, id) => {
-      const response = await fetch("/api/crossdesk.sidebar", {
+      const response = await fetch("/api/novaforge.sidebar", {
         method: "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify({ action, session_id: session, client_id: client, id }),
         signal: AbortSignal.any([lifetime.signal, AbortSignal.timeout(4000)]),

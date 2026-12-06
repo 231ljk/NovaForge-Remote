@@ -1,3 +1,14 @@
+---
+AIGC:
+    Label: "1"
+    ContentProducer: 001191440300708461136T1XGW3
+    ProduceID: 698792bbe4e82ee6ccb56d3c5baba08b_f1f2ebecf12611f1ba5f525400ffa3eb
+    ReservedCode1: AbI9XFfJdGsuJ+7yLJJNV8NvBboTcX2HvtQ867qPGHyJnh3TXrIdj9EpfstQ0Fc92UI0f0yENmYh2YrqMxu1MxJUckbMxhb/lQHXQQkxhotn64M+ZbXq5ZPpr2s4TRDuiLrfpdnP4M0qkcTiIVOcLVywlisLlHVCsfWxaVN1CrZwD5gu5luO8uDJc6U=
+    ContentPropagator: 001191440300708461136T1XGW3
+    PropagateID: 698792bbe4e82ee6ccb56d3c5baba08b_f1f2ebecf12611f1ba5f525400ffa3eb
+    ReservedCode2: AbI9XFfJdGsuJ+7yLJJNV8NvBboTcX2HvtQ867qPGHyJnh3TXrIdj9EpfstQ0Fc92UI0f0yENmYh2YrqMxu1MxJUckbMxhb/lQHXQQkxhotn64M+ZbXq5ZPpr2s4TRDuiLrfpdnP4M0qkcTiIVOcLVywlisLlHVCsfWxaVN1CrZwD5gu5luO8uDJc6U=
+---
+
 # NovaForge Remote 改造说明
 
 本文档记录本仓库相对上游 CrossDesk 的改造范围、品牌与端点映射、保留项与合规说明。
@@ -83,3 +94,4 @@ Windows 安装器（NSIS）的可执行引用、服务名、注册表键、安�
 - 文本类文件中已无 `crossdesk.cn`、`CROSSDESK_*`、`trendshift`、`hualong`、`zhenapi` 残留
 
 > 本机无 MSVC / Rust / Slint 构建环境，C++ 与 Slint 侧改动未做编译验证，需在具备工具链的机器上跑一次完整构建。
+*（内容由AI生成，仅供参考）*

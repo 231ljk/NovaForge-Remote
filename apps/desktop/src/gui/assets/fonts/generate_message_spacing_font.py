@@ -34,7 +34,7 @@ def main():
     font.setupNameTable({
         "familyName": "NovaForge Remote Message Spacing",
         "styleName": "Regular",
-        "uniqueFontIdentifier": "NovaForge Remote-Message-Spacing-1.0",
+        "uniqueFontIdentifier": "NovaForge-Message-Spacing-1.0",
         "fullName": "NovaForge Remote Message Spacing",
         "psName": "CrossDeskMessageSpacing-Regular",
         "version": "Version 1.0",

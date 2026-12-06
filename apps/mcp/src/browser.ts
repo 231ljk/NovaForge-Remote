@@ -72,7 +72,7 @@ export class BrowserPanel {
   private ipcPath?: string;
   private descriptor?: string;
   private origin = "";
-  private cookie = "crossdesk_" + token();
+  private cookie = "novaforge_" + token();
   private grants = new Map<string, BrowserGrant>();
   private launchers = new Map<string, string>();
   private clients = new Map<string, BrowserSession>();
@@ -107,7 +107,7 @@ export class BrowserPanel {
       } else if (launch === "host") {
         // The host opens a local document, never a model-visible bearer URL.
         // Its browser gets its own cookie through the normal bootstrap flow.
-        grant.directory = await mkdtemp(join(tmpdir(), "crossdesk-mcp-launch-"));
+        grant.directory = await mkdtemp(join(tmpdir(), "novaforge-remote-mcp-launch-"));
         const path = join(grant.directory, "open.html");
         await writeFile(path,
           `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'"><meta http-equiv="refresh" content="0;url=${url}"><title>NovaForge Remote MCP</title></head><body><p>正在打开 NovaForge Remote…</p><a href="${url}" rel="noreferrer">打开画面</a></body></html>`,
@@ -132,7 +132,7 @@ export class BrowserPanel {
         next_step: browserNextStep(host),
       } : {}),
       pairing_command: {
-        command: "crossdesk-mcp",
+        command: "novaforge-remote-mcp",
         args: [
           "setup",
           "--open-panel",
@@ -258,7 +258,7 @@ export class BrowserPanel {
         `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'nonce-${nonce}'; img-src data:; connect-src 'self' ws://127.0.0.1:*; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
       );
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
-      res.end(this.html.replaceAll("__CROSSDESK_NONCE__", nonce));
+      res.end(this.html.replaceAll("__NOVAFORGE_NONCE__", nonce));
       return;
     }
     if (req.url === "/api/context" && req.method === "GET") {
@@ -321,8 +321,8 @@ export class BrowserPanel {
       const client = this.client(req);
       if (
         !client ||
-        typeof req.headers["x-crossdesk-csrf"] !== "string" ||
-        !equal(client.csrf, req.headers["x-crossdesk-csrf"])
+        typeof req.headers["x-novaforge-csrf"] !== "string" ||
+        !equal(client.csrf, req.headers["x-novaforge-csrf"])
       )
         throw new Failure("PANEL_UNAUTHORIZED");
       if (typeof body.view_id !== "string" || !client.views.has(body.view_id))
@@ -353,7 +353,7 @@ export class BrowserPanel {
     const suffix = token().slice(0, 20);
     this.ipcPath =
       process.platform === "win32"
-        ? `\\\\.\\pipe\\crossdesk-mcp-${suffix}`
+        ? `\\\\.\\pipe\\novaforge-remote-mcp-${suffix}`
         : join(tmpdir(), `cd-mcp-${suffix}.sock`);
     this.ipc = createIPC((socket) => {
       socket.setTimeout(5000, () => socket.destroy());

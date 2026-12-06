@@ -5,8 +5,8 @@ import { HumanInput } from "./human-input.js";
 import { VideoPlayer, type FrameInfo } from "./video-player.js";
 import { PreviewPlayer } from "./preview-player.js";
 
-declare const CROSSDESK_APPS: boolean;
-declare const CROSSDESK_LOGO: string;
+declare const NOVAFORGE_APPS: boolean;
+declare const NOVAFORGE_LOGO: string;
 type Data = Record<string, any>;
 type Invoke = (name: string, args?: Data) => Promise<Data>;
 const icons = {
@@ -24,7 +24,7 @@ const icon = (name: keyof typeof icons) => `<svg class="icon icon-${name}" viewB
 const root = document.querySelector<HTMLDivElement>("#app")!;
 root.innerHTML = `
 <header class="app-header">
-  <div class="brand"><img class="brand-logo" src="${CROSSDESK_LOGO}" alt="" width="24" height="24"><h1>NovaForge Remote</h1><span class="brand-context">Agent 会话</span></div>
+  <div class="brand"><img class="brand-logo" src="${NOVAFORGE_LOGO}" alt="" width="24" height="24"><h1>NovaForge Remote</h1><span class="brand-context">Agent 会话</span></div>
   <div class="header-right"><button id="details-toggle" class="quiet" aria-expanded="false" aria-controls="sidebar">${icon("info")}<span id="details-label">会话详情</span></button><span class="connection" id="connection" role="status"><span id="connection-label">等待连接</span></span></div>
 </header>
 <div id="error" role="alert" hidden></div>
@@ -684,7 +684,7 @@ async function startPreview() {
   videoStarting = true;
   const failed = (error: Error) => {
     if (epoch !== videoEpoch) return;
-    if (CROSSDESK_APPS && !usePreview &&
+    if (NOVAFORGE_APPS && !usePreview &&
         ["VIDEO_POLICY_BLOCKED", "VIDEO_UNAVAILABLE", "VIDEO_UNSUPPORTED"].includes(error.message)) {
       player?.stop();
       player = undefined;
@@ -696,7 +696,7 @@ async function startPreview() {
     videoFailed = true;
     showError(error);
     element("video-retry").hidden = false;
-    element("video-browser").hidden = !CROSSDESK_APPS;
+    element("video-browser").hidden = !NOVAFORGE_APPS;
     element("stale").hidden = !imageAt;
     text("video-state", "画面不可用");
     element("video-state").dataset.state = "stale";
@@ -754,7 +754,7 @@ element("video-retry").onclick = async () => {
 };
 element("video-browser").onclick = async () => {
   try {
-    const result = await app!.callServerTool({name: "crossdesk_open_browser", arguments: {view_id: context!.view_id}});
+    const result = await app!.callServerTool({name: "novaforge_open_browser", arguments: {view_id: context!.view_id}});
     if (result.isError) throw new Error("VIDEO_UNAVAILABLE");
     started = false;
     await closePreview();
@@ -823,21 +823,21 @@ async function ready(next: Data) {
   await poll();
 }
 async function start() {
-  if (CROSSDESK_APPS) {
+  if (NOVAFORGE_APPS) {
     const { App } = await import("@modelcontextprotocol/ext-apps");
     app = new App({ name: "NovaForge Remote MCP", version: "0.1.0" }, {});
     const names: Record<string, string> = {
-      ready: "crossdesk_ui_ready",
-      devices: "crossdesk_ui_list_devices",
-      status: "crossdesk_ui_get_session",
-      connect: "crossdesk_ui_connect",
-      video_open: "crossdesk_video_open",
-      preview: "crossdesk_ui_preview",
-      control: "crossdesk_viewer_control",
-      unlock: "crossdesk_ui_unlock",
-      recovery: "crossdesk_ui_recovery",
-      input: "crossdesk_ui_input",
-      audio: "crossdesk_ui_audio",
+      ready: "novaforge_ui_ready",
+      devices: "novaforge_ui_list_devices",
+      status: "novaforge_ui_get_session",
+      connect: "novaforge_ui_connect",
+      video_open: "novaforge_video_open",
+      preview: "novaforge_ui_preview",
+      control: "novaforge_viewer_control",
+      unlock: "novaforge_ui_unlock",
+      recovery: "novaforge_ui_recovery",
+      input: "novaforge_ui_input",
+      audio: "novaforge_ui_audio",
     };
     let connected = false,
       initial: Data | undefined;
@@ -855,10 +855,10 @@ async function start() {
         result.structuredContent ??
         JSON.parse((result.content?.[0] as Data)?.text ?? "{}");
       check(data);
-      return name === "preview" ? (result._meta?.["crossdesk/preview"] as Data) ?? data : data;
+      return name === "preview" ? (result._meta?.["novaforge/preview"] as Data) ?? data : data;
     };
     app.ontoolresult = (result) => {
-      const meta = result._meta?.["crossdesk/ui"] as Data | undefined;
+      const meta = result._meta?.["novaforge/ui"] as Data | undefined;
       if (!meta) return;
       initial = { ...(result.structuredContent ?? {}), ...meta };
       if (connected) void ready(initial).catch(showError);
@@ -879,7 +879,7 @@ async function start() {
             method: body ? "POST" : "GET",
             credentials: "same-origin",
             headers: body
-              ? { "Content-Type": "application/json", "X-NovaForge Remote-CSRF": csrf }
+              ? { "Content-Type": "application/json", "X-NovaForge-CSRF": csrf }
               : {},
             body: body ? JSON.stringify(body) : undefined,
             cache: "no-store",
@@ -896,10 +896,10 @@ async function start() {
     csrf = result.csrf;
     invoke = (name, args = {}) =>
       request(name, { ...args, view_id: context!.view_id });
-    const previous = sessionStorage.getItem("crossdesk-view");
+    const previous = sessionStorage.getItem("novaforge-view");
     const selected = bootstrap ? result : result.views.find((view: Data) => view.view_id === previous) ?? result.views.at(-1);
     await ready(selected);
-    sessionStorage.setItem("crossdesk-view", selected.view_id);
+    sessionStorage.setItem("novaforge-view", selected.view_id);
   }
 }
 void start().catch(showError);

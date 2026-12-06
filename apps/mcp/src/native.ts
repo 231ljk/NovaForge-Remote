@@ -62,7 +62,7 @@ export async function nativeBinary(override?: string): Promise<string> {
       binary = join(
         dirname(manifest),
         "bin",
-        process.platform === "win32" ? "crossdesk-cli.exe" : "crossdesk-cli",
+        process.platform === "win32" ? "novaforge-remote-cli.exe" : "novaforge-remote-cli",
       );
     } catch (error) {
       throw error instanceof Failure

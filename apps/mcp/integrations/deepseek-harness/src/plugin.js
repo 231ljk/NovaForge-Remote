@@ -5,10 +5,10 @@ import { Config as McpConfig, apply as applyMcp } from "@deepseek-ai/dsh-mcp-cli
 import { nativeBinary } from "../../../dist/native.js";
 import { apply as applySidebar } from "./host.js";
 
-export const name = "crossdesk";
+export const name = "novaforge";
 export const inject = ["tools", "connection"];
 export const Config = z.object({
-  serverName: z.string().pattern(/^[a-zA-Z0-9_-]{1,24}$/).default("crossdesk"),
+  serverName: z.string().pattern(/^[a-zA-Z0-9_-]{1,24}$/).default("novaforge"),
   nativeBinary: z.string(),
   configDir: z.string(),
 });

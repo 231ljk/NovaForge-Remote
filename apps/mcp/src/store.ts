@@ -53,7 +53,7 @@ export class DeviceStore {
   readonly file: string;
   constructor(directory?: string) {
     this.directory = resolve(
-      directory ?? join(homedir(), ".config", "crossdesk", "mcp"),
+      directory ?? join(homedir(), ".config", "novaforge", "mcp"),
     );
     this.file = join(this.directory, "devices.json");
   }
@@ -97,7 +97,7 @@ export class DeviceStore {
   private async entry(d: Device, purpose: "connection" | "unlock" = "connection") {
     try {
       const { AsyncEntry } = await import("@napi-rs/keyring");
-      return new AsyncEntry("crossdesk-mcp", this.account(d, purpose), {
+      return new AsyncEntry("novaforge-remote-mcp", this.account(d, purpose), {
         linux: { store: "secret-service" },
       });
     } catch {

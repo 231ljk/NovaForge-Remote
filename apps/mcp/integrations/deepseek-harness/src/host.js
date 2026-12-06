@@ -1,14 +1,14 @@
 import { randomUUID } from "node:crypto";
 
-export const name = "crossdesk-sidebar";
+export const name = "novaforge-sidebar";
 export const inject = ["connection", "tools"];
-const route = "/api/crossdesk.sidebar";
+const route = "/api/novaforge.sidebar";
 
 // Only results from this configured MCP namespace can request navigation.
 export function apply(ctx, config = {}) {
-  const serverName = config.serverName ?? "crossdesk";
+  const serverName = config.serverName ?? "novaforge";
   if (!/^[a-zA-Z0-9_-]{1,24}$/.test(serverName)) throw new Error("Invalid NovaForge Remote MCP serverName");
-  const tools = new Set(["crossdesk_open", "crossdesk_connect", "crossdesk_open_browser", "crossdesk_unlock"]
+  const tools = new Set(["novaforge_open", "novaforge_connect", "novaforge_open_browser", "novaforge_unlock"]
     .map(tool => `mcp__${serverName}__${tool}`));
   const pending = new Map();
   const prune = () => {

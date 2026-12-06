@@ -127,7 +127,7 @@ std::string Platform() {
 }  // namespace
 
 std::string DiagnosticFileName() {
-  return "NovaForge Remote-diagnostics-" +
+  return "NovaForge-diagnostics-" +
          TimeText(std::time(nullptr), "%Y%m%d-%H%M%S") + ".zip";
 }
 

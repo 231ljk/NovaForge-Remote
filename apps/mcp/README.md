@@ -39,11 +39,11 @@ GitHub 要求登录后才能下载构建产物，操作说明见 [下载构建�
 
 | 运行 Codex / DSH 的电脑 | 下载的产物名称 |
 | --- | --- |
-| Apple Silicon Mac（M 系列芯片） | `crossdesk-mcp-darwin-arm64` |
-| Intel Mac | `crossdesk-mcp-darwin-x64` |
-| Linux x64（glibc） | `crossdesk-mcp-linux-x64` |
-| Linux arm64（glibc） | `crossdesk-mcp-linux-arm64` |
-| Windows x64 | `crossdesk-mcp-win32-x64` |
+| Apple Silicon Mac（M 系列芯片） | `novaforge-remote-mcp-darwin-arm64` |
+| Intel Mac | `novaforge-remote-mcp-darwin-x64` |
+| Linux x64（glibc） | `novaforge-remote-mcp-linux-x64` |
+| Linux arm64（glibc） | `novaforge-remote-mcp-linux-arm64` |
+| Windows x64 | `novaforge-remote-mcp-win32-x64` |
 
 Mac 可在“关于本机”中查看芯片；Windows 可在“设置 → 系统 → 系统信息”中查看系统类型；Linux 可运行 `uname -m` 查看架构，`x86_64` 对应 x64，`aarch64` 对应 arm64。
 
@@ -92,8 +92,8 @@ dsh plugin --profile desktop add "/absolute/path/novaforge-remote-mcp-0.2.0.tgz"
 macOS / Linux：
 
 ```sh
-mkdir -p "$HOME/crossdesk-mcp"
-cd "$HOME/crossdesk-mcp"
+mkdir -p "$HOME/novaforge-remote-mcp"
+cd "$HOME/novaforge-remote-mcp"
 npm init -y
 npm install "/absolute/path/novaforge-remote-mcp-0.2.0.tgz"
 ```
@@ -101,8 +101,8 @@ npm install "/absolute/path/novaforge-remote-mcp-0.2.0.tgz"
 Windows PowerShell：
 
 ```powershell
-New-Item -ItemType Directory -Force "$env:USERPROFILE/crossdesk-mcp"
-Set-Location "$env:USERPROFILE/crossdesk-mcp"
+New-Item -ItemType Directory -Force "$env:USERPROFILE/novaforge-remote-mcp"
+Set-Location "$env:USERPROFILE/novaforge-remote-mcp"
 npm init -y
 npm install "C:/Downloads/novaforge-remote-mcp-0.2.0.tgz"
 ```
@@ -117,13 +117,13 @@ node node_modules/@novaforge/remote-mcp/dist/main.js --help
 
 ### 2. 添加 MCP 配置
 
-打开用户目录中的 `.codex/config.toml`（macOS / Linux 为 `~/.codex/config.toml`），加入以下配置。已有 `[mcp_servers.crossdesk]` 时更新该段，保留其他服务配置。
+打开用户目录中的 `.codex/config.toml`（macOS / Linux 为 `~/.codex/config.toml`），加入以下配置。已有 `[mcp_servers.novaforge]` 时更新该段，保留其他服务配置。
 
 ```toml
-[mcp_servers.crossdesk]
+[mcp_servers.novaforge]
 command = "/absolute/path/node"
 args = [
-  "/absolute/path/crossdesk-mcp/node_modules/@novaforge/remote-mcp/dist/main.js",
+  "/absolute/path/novaforge-remote-mcp/node_modules/@novaforge/remote-mcp/dist/main.js",
   "serve", "--stdio",
   "--panel=browser", "--browser-launch=host"
 ]
@@ -212,7 +212,7 @@ tool_timeout_sec = 90
 dsh plugin --profile desktop remove @novaforge/remote-mcp
 ```
 
-**Codex：** 在原来的 `crossdesk-mcp` 安装目录执行 `npm install "/absolute/path/新版安装包.tgz"`，然后重启 Codex。停用时将配置中的 `enabled` 改为 `false`；卸载时移除对应配置段，并在安装目录执行 `npm uninstall @novaforge/remote-mcp`。
+**Codex：** 在原来的 `novaforge-remote-mcp` 安装目录执行 `npm install "/absolute/path/新版安装包.tgz"`，然后重启 Codex。停用时将配置中的 `enabled` 改为 `false`；卸载时移除对应配置段，并在安装目录执行 `npm uninstall @novaforge/remote-mcp`。
 
 卸载不会清除保存在本机的设备配置和系统凭据。
 
@@ -222,7 +222,7 @@ dsh plugin --profile desktop remove @novaforge/remote-mcp
 
 | 遇到的问题 | 如何处理 |
 | --- | --- |
-| 找不到下载文件或下载按钮 | 登录 GitHub，确认所选运行的 Artifacts 中包含对应平台的 `crossdesk-mcp-...` 文件；产物失效时选择其他可用运行 |
+| 找不到下载文件或下载按钮 | 登录 GitHub，确认所选运行的 Artifacts 中包含对应平台的 `novaforge-remote-mcp-...` 文件；产物失效时选择其他可用运行 |
 | DSH 提示找不到 `dsh` | 使用插件页面安装；macOS 也可使用上文的应用内完整命令 |
 | DSH 安装后没有 NovaForge Remote 工具 | 确认插件已启用并重启 Harness；在插件页面查看错误。若报告原生程序缺失，重新安装对应平台的安装包 |
 | Codex 没有 NovaForge Remote 工具 | 检查 Node 版本和配置中的两处完整路径，先运行 `--help`，再重启 Codex。安装了 Codex CLI 时也可用 `codex mcp list` 查看配置 |

@@ -71,7 +71,7 @@ function collectPackage(directory, { version, nativeVersion }) {
   assert.deepEqual(manifest.publishConfig, { access: 'public', registry }, 'Unexpected publishConfig.');
   for (const field of ['repository', 'dependencies', 'engines', 'peerDependencies', 'peerDependenciesMeta', 'main', 'exports', 'dsh'])
     assert.deepEqual(manifest[field], project[field], `Artifact ${field} differs from source metadata.`);
-  assert.deepEqual(manifest.bin, { 'crossdesk-mcp': 'dist/main.js' });
+  assert.deepEqual(manifest.bin, { 'novaforge-remote-mcp': 'dist/main.js' });
   assert.deepEqual(manifest.optionalDependencies,
     Object.fromEntries(Object.values(platforms).map(({ packageName }) => [packageName, nativeVersion])),
     'MCP must pin all native platform dependencies to NATIVE_VERSION.');

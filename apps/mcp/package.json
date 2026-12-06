@@ -23,14 +23,20 @@
     "./dist/*": "./dist/*"
   },
   "dsh": {
-    "bundle": { "patch": "cordis.patch.yml" },
+    "bundle": {
+      "patch": "cordis.patch.yml"
+    },
     "client": {
-      "inject": ["@deepseek-ai/dsh-client-ui-session", "@deepseek-ai/dsh-client-ui-sidebar-right", "@deepseek-ai/dsh-client-ui-sidebar-browser"],
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-sidebar-browser"
+      ],
       "platform": "web"
     }
   },
   "bin": {
-    "crossdesk-mcp": "dist/main.js"
+    "novaforge-remote-mcp": "dist/main.js"
   },
   "scripts": {
     "build": "tsc && tsc -p tsconfig.ui.json && node scripts/build-ui.mjs && node scripts/build-harness.mjs",
@@ -41,6 +47,7 @@
     "@modelcontextprotocol/client": "2.4.0",
     "@modelcontextprotocol/core": "2.4.0",
     "@modelcontextprotocol/ext-apps": "2.0.4",
+    "@modelcontextprotocol/node": "^2.1.2",
     "@modelcontextprotocol/server": "2.4.0",
     "@napi-rs/keyring": "2.1.2",
     "zod": "4.6.7"
@@ -50,8 +57,12 @@
     "@deepseek-ai/schemastery": "~3.19.0"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-mcp-client": { "optional": true },
-    "@deepseek-ai/schemastery": { "optional": true }
+    "@deepseek-ai/dsh-mcp-client": {
+      "optional": true
+    },
+    "@deepseek-ai/schemastery": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@types/node": "22.19.15",

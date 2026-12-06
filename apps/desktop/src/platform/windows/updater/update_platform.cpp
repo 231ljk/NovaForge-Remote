@@ -131,7 +131,7 @@ fs::path PrivateDirectory() {
   PWSTR base = nullptr;
   if (FAILED(SHGetKnownFolderPath(IsPrivileged() ? FOLDERID_ProgramData : FOLDERID_LocalAppData,
       0, nullptr, &base))) throw std::runtime_error("Cannot locate update storage");
-  const fs::path directory = fs::path(base) / (L"NovaForge Remote-update-" + Wide(RandomId()));
+  const fs::path directory = fs::path(base) / (L"NovaForge-update-" + Wide(RandomId()));
   CoTaskMemFree(base);
   std::wstring acl = IsPrivileged() ? L"O:BAG:BAD:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)"
                                     : L"D:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)";
