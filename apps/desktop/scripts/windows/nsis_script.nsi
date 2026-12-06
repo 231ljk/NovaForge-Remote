@@ -333,7 +333,7 @@ stop_with_sc:
     ${If} $0 != 0
     ${AndIf} $0 != 1060
     ${AndIf} $0 != 1062
-        MessageBox MB_ICONSTOP|MB_OK "Failed to stop the existing NovaForge Remote service. The installation will be aborted."
+        MessageBox MB_ICONSTOP|MB_OK "Failed to stop the existing NovaForge Remote service. The installation will be aborted." /SD IDOK
         Abort
     ${EndIf}
     Sleep 1500
@@ -347,7 +347,7 @@ Function RegisterInstalledService
     DetailPrint "Registering NovaForge Remote service"
     ExecWait '"$INSTDIR\NovaForgeRemote.exe" --service-install' $0
     ${If} $0 != 0
-        MessageBox MB_ICONSTOP|MB_OK "Failed to register the NovaForge Remote service. The installation will be aborted."
+        MessageBox MB_ICONSTOP|MB_OK "Failed to register the NovaForge Remote service. The installation will be aborted." /SD IDOK
         Abort
     ${EndIf}
 
@@ -369,7 +369,7 @@ Function RegisterInstalledService
     Return
 
 missing_service_binary:
-    MessageBox MB_ICONSTOP|MB_OK "NovaForge Remote service files are missing from the installer package. The installation will be aborted."
+    MessageBox MB_ICONSTOP|MB_OK "NovaForge Remote service files are missing from the installer package. The installation will be aborted." /SD IDOK
     Abort
 FunctionEnd
 
@@ -398,7 +398,7 @@ unregister_with_sc:
     ${If} $0 != 0
     ${AndIf} $0 != 1060
     ${AndIf} $0 != 1062
-        MessageBox MB_ICONSTOP|MB_OK "Failed to stop the NovaForge Remote service. Uninstall will be aborted."
+        MessageBox MB_ICONSTOP|MB_OK "Failed to stop the NovaForge Remote service. Uninstall will be aborted." /SD IDOK
         Abort
     ${EndIf}
     Sleep 1500
@@ -406,7 +406,7 @@ unregister_with_sc:
     ExecWait '"$SYSDIR\sc.exe" delete ${PRODUCT_SERVICE_NAME}' $0
     ${If} $0 != 0
     ${AndIf} $0 != 1060
-        MessageBox MB_ICONSTOP|MB_OK "Failed to remove the NovaForge Remote service. Uninstall will be aborted."
+        MessageBox MB_ICONSTOP|MB_OK "Failed to remove the NovaForge Remote service. Uninstall will be aborted." /SD IDOK
         Abort
     ${EndIf}
 FunctionEnd

@@ -19,7 +19,7 @@ enum class InstanceResult { kAcquired, kAlreadyRunning, kError };
 // releases ownership on process exit, including crashes; no PID files to age out.
 class SingleInstanceGuard {
  public:
-  explicit SingleInstanceGuard(std::string application = "NovaForge Remote");
+  explicit SingleInstanceGuard(std::string application = "NovaForgeRemote");
   ~SingleInstanceGuard();
   SingleInstanceGuard(const SingleInstanceGuard&) = delete;
   SingleInstanceGuard& operator=(const SingleInstanceGuard&) = delete;
