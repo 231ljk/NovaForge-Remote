@@ -99,7 +99,7 @@ foreach ($file in "deviceinstaller.exe", "deviceinstaller64.exe", "Win32\usbmmId
 
 if ($Portable) {
   $payload += $driverDir
-  $archive = Join-Path $scriptDir "crossdesk-win-$Arch-portable-$normalizedVersion.zip"
+  $archive = Join-Path $scriptDir "novaforge-remote-win-$Arch-portable-$normalizedVersion.zip"
   $temporary = Join-Path $scriptDir ("portable-" + [guid]::NewGuid() + ".zip")
   try {
     Compress-Archive -LiteralPath $payload -DestinationPath $temporary
