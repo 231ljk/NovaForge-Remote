@@ -33,6 +33,14 @@
 
 namespace crossdesk {
 
+namespace {
+// Custom signal servers live in their own section so the settings section keeps
+// its flat key/value shape.
+constexpr const char* kServersIniSection = "Servers";
+constexpr const char* kServerProfileFields[] = {"id", "name", "host", "port"};
+constexpr int kServerProfileSnapshotLimit = 64;
+}  // namespace
+
 struct ConfigCenter::IniStorage : CSimpleIniA {
   SlintBackendPreference slint_backend = SlintBackendPreference::automatic;
   std::vector<StartingBitrateCorrection> invalid_start_bitrates;
@@ -258,6 +266,44 @@ int ConfigCenter::Load(LoadMode mode) {
   } else {
     signal_server_port_ = 0;
   }
+  // [Servers] holds the custom server list. Configurations written before it
+  // existed only carry one self-hosted endpoint, which becomes the first entry
+  // so nothing the user configured is lost.
+  server_profiles_.clear();
+  for (int index = 0;; ++index) {
+    const std::string prefix = "item" + std::to_string(index) + ".";
+    const char* profile_id =
+        ini_->GetValue(kServersIniSection, (prefix + "id").c_str(), nullptr);
+    if (profile_id == nullptr || strlen(profile_id) == 0) break;
+    ServerProfile profile;
+    profile.id = profile_id;
+    profile.name = ini_->GetValue(kServersIniSection, (prefix + "name").c_str(), "");
+    profile.host = ini_->GetValue(kServersIniSection, (prefix + "host").c_str(), "");
+    profile.port = static_cast<int>(
+        ini_->GetLongValue(kServersIniSection, (prefix + "port").c_str(), 0));
+    if (profile.host.empty() || profile.port < 1 || profile.port > 65535) continue;
+    if (profile.name.empty()) profile.name = profile.host;
+    server_profiles_.push_back(std::move(profile));
+  }
+  const char* active_server =
+      ini_->GetValue(kServersIniSection, "active", nullptr);
+  active_server_id_ = (active_server != nullptr && strlen(active_server) > 0)
+                          ? std::string(active_server)
+                          : std::string(kOfficialServerId);
+  if (server_profiles_.empty() && enable_self_hosted_ &&
+      !signal_server_host_.empty() && signal_server_port_ >= 1 &&
+      signal_server_port_ <= 65535) {
+    ServerProfile migrated;
+    migrated.id = NextServerProfileId();
+    migrated.name = signal_server_host_;
+    migrated.host = signal_server_host_;
+    migrated.port = signal_server_port_;
+    active_server_id_ = migrated.id;
+    server_profiles_.push_back(std::move(migrated));
+    persist_config_migration = true;
+  }
+  // A dangling id would otherwise point at a server that no longer exists.
+  SyncActiveServerFields();
   enable_autostart_ =
       ini_->GetBoolValue(section_, "enable_autostart", enable_autostart_);
   enable_daemon_ = ini_->GetBoolValue(section_, "enable_daemon", enable_daemon_);
@@ -420,6 +466,20 @@ int ConfigCenter::Save() {
     ini_->SetValue(section_, "signal_server_host", signal_server_host_.c_str());
     ini_->SetLongValue(section_, "signal_server_port",
                       static_cast<long>(signal_server_port_));
+  }
+
+  ini_->Delete(kServersIniSection, nullptr, true);
+  ini_->SetValue(kServersIniSection, "active", active_server_id_.c_str());
+  int profile_index = 0;
+  for (const auto& profile : server_profiles_) {
+    const std::string prefix = "item" + std::to_string(profile_index++) + ".";
+    ini_->SetValue(kServersIniSection, (prefix + "id").c_str(), profile.id.c_str());
+    ini_->SetValue(kServersIniSection, (prefix + "name").c_str(),
+                   profile.name.c_str());
+    ini_->SetValue(kServersIniSection, (prefix + "host").c_str(),
+                   profile.host.c_str());
+    ini_->SetLongValue(kServersIniSection, (prefix + "port").c_str(),
+                       static_cast<long>(profile.port));
   }
 
   ini_->SetBoolValue(section_, "enable_autostart", enable_autostart_);
@@ -653,7 +713,7 @@ int ConfigCenter::SetServerHost(const std::string& host) {
   const auto normalized = std::string(address.host) + address.target;
   if (StoreValues({{"signal_server_host", normalized}}) != 0) return -1;
   signal_server_host_ = normalized;
-  return 0;
+  return SyncActiveProfileFromFields();
 }
 
 int ConfigCenter::SetServerEndpoint(const std::string& host, int port) {
@@ -666,19 +726,231 @@ int ConfigCenter::SetServerEndpoint(const std::string& host, int port) {
                    {"signal_server_port", std::to_string(port)}}) != 0) return -1;
   signal_server_host_ = normalized;
   signal_server_port_ = port;
-  return 0;
+  return SyncActiveProfileFromFields();
 }
 
 int ConfigCenter::SetServerPort(int port) {
   if (port < 1 || port > 65535 || StoreValues({{"signal_server_port", std::to_string(port)}}) != 0) return -1;
   signal_server_port_ = port;
-  return 0;
+  return SyncActiveProfileFromFields();
 }
 
 int ConfigCenter::SetSelfHosted(bool enabled) {
-  if (enabled && (signal_server_host_.empty() || signal_server_port_ < 1 || signal_server_port_ > 65535)) return -1;
-  if (StoreValues({{"enable_self_hosted", enabled ? "true" : "false"}}) != 0) return -1;
-  enable_self_hosted_ = enabled;
+  if (!enabled) {
+    if (StoreValues({{"enable_self_hosted", "false"}}) != 0) return -1;
+    enable_self_hosted_ = false;
+    active_server_id_ = kOfficialServerId;
+    StoreServerList();
+    return 0;
+  }
+  if (signal_server_host_.empty() || signal_server_port_ < 1 || signal_server_port_ > 65535) return -1;
+  // The self-hosted form writes host and port before it flips this switch, so
+  // reuse the entry for the same endpoint instead of piling up duplicates.
+  std::string profile_id;
+  for (const auto& profile : server_profiles_) {
+    if (profile.host == signal_server_host_ && profile.port == signal_server_port_) {
+      profile_id = profile.id;
+      break;
+    }
+  }
+  const bool created = profile_id.empty();
+  if (created) {
+    ServerProfile profile;
+    profile.id = NextServerProfileId();
+    profile.name = signal_server_host_;
+    profile.host = signal_server_host_;
+    profile.port = signal_server_port_;
+    profile_id = profile.id;
+    server_profiles_.push_back(std::move(profile));
+  }
+  if (StoreValues({{"enable_self_hosted", "true"}}) != 0) {
+    if (created) server_profiles_.pop_back();
+    return -1;
+  }
+  enable_self_hosted_ = true;
+  active_server_id_ = profile_id;
+  StoreServerList();
+  return 0;
+}
+
+std::vector<ConfigCenter::ServerProfile> ConfigCenter::GetServerProfiles() const {
+  return server_profiles_;
+}
+
+std::string ConfigCenter::GetActiveServerId() const { return active_server_id_; }
+
+std::string ConfigCenter::NextServerProfileId() const {
+  for (int index = 1; index <= 999; ++index) {
+    std::string candidate = "server" + std::to_string(index);
+    const bool taken =
+        std::any_of(server_profiles_.begin(), server_profiles_.end(),
+                    [&candidate](const ServerProfile& profile) {
+                      return profile.id == candidate;
+                    });
+    if (!taken) return candidate;
+  }
+  return "server" + std::to_string(server_profiles_.size() + 1);
+}
+
+void ConfigCenter::SyncActiveServerFields() {
+  if (active_server_id_ == kOfficialServerId) {
+    enable_self_hosted_ = false;
+    return;
+  }
+  for (const auto& profile : server_profiles_) {
+    if (profile.id != active_server_id_) continue;
+    enable_self_hosted_ = true;
+    signal_server_host_ = profile.host;
+    signal_server_port_ = profile.port;
+    return;
+  }
+  // The selected server is gone; fall back to the official endpoint rather than
+  // pointing the client at a stale host.
+  active_server_id_ = kOfficialServerId;
+  enable_self_hosted_ = false;
+}
+
+int ConfigCenter::SyncActiveProfileFromFields() {
+  if (active_server_id_ == kOfficialServerId) return 0;
+  for (auto& profile : server_profiles_) {
+    if (profile.id != active_server_id_) continue;
+    if (profile.host == signal_server_host_ &&
+        profile.port == signal_server_port_) {
+      return 0;
+    }
+    profile.host = signal_server_host_;
+    profile.port = signal_server_port_;
+    return StoreServerList();
+  }
+  return 0;
+}
+
+int ConfigCenter::StoreServerList() {
+  std::vector<std::pair<std::string, std::string>> previous;
+  const auto snapshot = [this, &previous](const std::string& key) {
+    const char* value = ini_->GetValue(kServersIniSection, key.c_str(), nullptr);
+    if (value != nullptr) previous.emplace_back(key, value);
+  };
+  snapshot("active");
+  for (int index = 0; index < kServerProfileSnapshotLimit; ++index) {
+    const std::string prefix = "item" + std::to_string(index) + ".";
+    for (const char* field : kServerProfileFields) snapshot(prefix + field);
+  }
+
+  ini_->Delete(kServersIniSection, nullptr, true);
+  ini_->SetValue(kServersIniSection, "active", active_server_id_.c_str());
+  int profile_index = 0;
+  for (const auto& profile : server_profiles_) {
+    const std::string prefix = "item" + std::to_string(profile_index++) + ".";
+    ini_->SetValue(kServersIniSection, (prefix + "id").c_str(), profile.id.c_str());
+    ini_->SetValue(kServersIniSection, (prefix + "name").c_str(),
+                   profile.name.c_str());
+    ini_->SetValue(kServersIniSection, (prefix + "host").c_str(),
+                   profile.host.c_str());
+    ini_->SetLongValue(kServersIniSection, (prefix + "port").c_str(),
+                       static_cast<long>(profile.port));
+  }
+  if (CommitIni() == 0) return 0;
+
+  ini_->Delete(kServersIniSection, nullptr, true);
+  for (const auto& entry : previous) {
+    ini_->SetValue(kServersIniSection, entry.first.c_str(), entry.second.c_str());
+  }
+  return -1;
+}
+
+int ConfigCenter::SetActiveServerId(const std::string& id) {
+  const bool official = (id == kOfficialServerId);
+  if (!official &&
+      std::none_of(server_profiles_.begin(), server_profiles_.end(),
+                   [&id](const ServerProfile& profile) { return profile.id == id; })) {
+    return -1;
+  }
+
+  const std::string previous_id = active_server_id_;
+  const bool previous_self_hosted = enable_self_hosted_;
+  const std::string previous_host = signal_server_host_;
+  const int previous_port = signal_server_port_;
+
+  active_server_id_ = official ? std::string(kOfficialServerId) : id;
+  SyncActiveServerFields();
+
+  const int identity_result =
+      official ? StoreValues({{"enable_self_hosted", "false"}})
+               : StoreValues({{"enable_self_hosted", "true"},
+                              {"signal_server_host", signal_server_host_},
+                              {"signal_server_port",
+                               std::to_string(signal_server_port_)}});
+  // Switching servers moves the client into another identity namespace, so the
+  // selected entry is only reported as changed once both writes succeeded.
+  if (identity_result != 0 || StoreServerList() != 0) {
+    active_server_id_ = previous_id;
+    enable_self_hosted_ = previous_self_hosted;
+    signal_server_host_ = previous_host;
+    signal_server_port_ = previous_port;
+    return -1;
+  }
+  return 0;
+}
+
+int ConfigCenter::UpsertServerProfile(const ServerProfile& profile) {
+  if (profile.host.empty() || profile.port < 1 || profile.port > 65535) return -1;
+  ServerProfile saved = profile;
+  if (saved.name.empty()) saved.name = saved.host;
+  const bool creating =
+      saved.id.empty() || saved.id == kOfficialServerId ||
+      std::none_of(server_profiles_.begin(), server_profiles_.end(),
+                   [&saved](const ServerProfile& existing) {
+                     return existing.id == saved.id;
+                   });
+  if (creating) saved.id = NextServerProfileId();
+
+  std::vector<ServerProfile> previous_profiles = server_profiles_;
+  if (creating) {
+    server_profiles_.push_back(saved);
+  } else {
+    for (auto& existing : server_profiles_) {
+      if (existing.id != saved.id) continue;
+      existing = saved;
+      break;
+    }
+  }
+  if (active_server_id_ == saved.id) SyncActiveServerFields();
+  if (StoreServerList() == 0) return 0;
+
+  server_profiles_ = std::move(previous_profiles);
+  SyncActiveServerFields();
+  return -1;
+}
+
+int ConfigCenter::RemoveServerProfile(const std::string& id) {
+  if (id == kOfficialServerId) return -1;
+  const auto it =
+      std::find_if(server_profiles_.begin(), server_profiles_.end(),
+                   [&id](const ServerProfile& profile) { return profile.id == id; });
+  if (it == server_profiles_.end()) return -1;
+
+  const auto index = static_cast<std::size_t>(it - server_profiles_.begin());
+  const ServerProfile removed = *it;
+  const bool was_active = (active_server_id_ == id);
+  server_profiles_.erase(it);
+  if (was_active) {
+    active_server_id_ = kOfficialServerId;
+    SyncActiveServerFields();
+  }
+
+  if (StoreServerList() != 0) {
+    server_profiles_.insert(
+        server_profiles_.begin() +
+            static_cast<std::vector<ServerProfile>::difference_type>(index),
+        removed);
+    if (was_active) {
+      active_server_id_ = id;
+      SyncActiveServerFields();
+    }
+    return -1;
+  }
+  if (was_active && StoreValues({{"enable_self_hosted", "false"}}) != 0) return -1;
   return 0;
 }
 
