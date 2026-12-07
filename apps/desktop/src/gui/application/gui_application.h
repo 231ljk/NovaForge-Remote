@@ -151,6 +151,10 @@ private:
   bool SaveClipboardSyncSetting(bool enabled);
   void SyncMacosModifierSwapSetting();
   bool ValidateSelfHostedSettingsFromUi(bool gallery_window = false);
+  // Rebuild the server list shown in the self-hosted settings dialog.
+  void RefreshServerRows();
+  // Server picked from the list; committed as the active server on save.
+  std::string pending_selected_server_id_;
   bool SaveSettingsFromUi(bool gallery_window = false);
   bool PersistSettingsFromUi(bool gallery_window);
   void StopIdConnections();
