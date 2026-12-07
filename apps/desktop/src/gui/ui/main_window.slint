@@ -999,7 +999,7 @@ export component MainWindow inherits Window {
     // present and cannot be removed.
     in property <[RemoteServerRow]> server-rows;
     in property <string> server-list-title: "我的服务器";
-    in property <string> server-list-hint: "选中一行后点确定生效；官方服务器不可删除";
+    in property <string> server-list-hint: "点一行可切换到该服务器；改动地址后点确定会新增/更新列表；官方服务器不可删除";
 
     callback copy-local-id() -> bool;
     callback copy-password(string) -> bool;
