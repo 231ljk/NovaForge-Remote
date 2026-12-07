@@ -2085,6 +2085,8 @@ void GuiApplication::ResetSettingsUi(bool gallery_window) {
   }
   main->set_force_relay_enabled(config_center_->IsForceRelay());
   main->set_self_hosted_enabled(enable_self_hosted_);
+  pending_selected_server_id_.clear();
+  RefreshServerRows();
 #ifdef _WIN32
   // The machine setting can also be changed by the CLI or another admin.
   enable_autostart_ = config_center_->IsEnableAutostart();
@@ -2607,12 +2609,54 @@ void GuiApplication::BindMainCallbacks(bool gallery_window) {
   });
   main->on_cancel_self_hosted_settings([this, main] {
     main->set_self_host_settings_error("");
+    pending_selected_server_id_.clear();
     const std::string host = config_center_->GetSignalServerHost();
     main->set_server_host(UiText(host));
     const int signal_port = config_center_->GetSignalServerPort();
     main->set_server_port(signal_port > 0
                                    ? UiText(std::to_string(signal_port))
                                    : slint::SharedString{});
+  });
+  main->on_select_server([this, main](slint::SharedString id) {
+    const std::string target(id);
+    pending_selected_server_id_ = target;
+    main->set_self_host_settings_error("");
+    if (target == ConfigCenter::kOfficialServerId) {
+      // The official endpoint is implicit: empty fields plus self-hosted off.
+      main->set_self_hosted_enabled(false);
+      main->set_server_host("");
+      main->set_server_port("");
+      return;
+    }
+    for (const auto& profile : config_center_->GetServerProfiles()) {
+      if (profile.id != target) continue;
+      main->set_self_hosted_enabled(true);
+      main->set_server_host(UiText(profile.host));
+      main->set_server_port(UiText(std::to_string(profile.port)));
+      return;
+    }
+    pending_selected_server_id_.clear();
+  });
+  main->on_remove_server([this, main](slint::SharedString id) {
+    const std::string target(id);
+    if (target.empty() || target == ConfigCenter::kOfficialServerId) return;
+    const bool was_active = config_center_->GetActiveServerId() == target;
+    if (config_center_->RemoveServerProfile(target) != 0) {
+      main->set_self_host_settings_error(UiText(localization::Literal(
+          "无法删除该服务器，请重试。", localization_language_index_)));
+      return;
+    }
+    main->set_self_host_settings_error("");
+    if (pending_selected_server_id_ == target) pending_selected_server_id_.clear();
+    if (was_active) {
+      // Config fell back to the official endpoint; mirror it in the pending fields.
+      main->set_self_hosted_enabled(config_center_->IsSelfHosted());
+      main->set_server_host(UiText(config_center_->GetSignalServerHost()));
+      const int signal_port = config_center_->GetSignalServerPort();
+      main->set_server_port(signal_port > 0 ? UiText(std::to_string(signal_port))
+                                           : slint::SharedString{});
+    }
+    RefreshServerRows();
   });
   main->on_cancel_update([this] {
 #if CROSSDESK_HAS_UPDATER
@@ -6320,6 +6364,40 @@ void GuiApplication::SyncFileTransferNotifications() {
 
 }
 
+void GuiApplication::RefreshServerRows() {
+  if (!ui_) return;
+  const std::string official_id = ConfigCenter::kOfficialServerId;
+  const std::string active_id = config_center_->GetActiveServerId();
+  std::vector<ui::RemoteServerRow> rows;
+  ui::RemoteServerRow official;
+  official.id = UiText(official_id);
+  official.label = UiText(localization::Literal("官方服务器", localization_language_index_));
+  official.endpoint = UiText(config_center_->GetDefaultServerHost() + ":" +
+                             std::to_string(config_center_->GetDefaultSignalServerPort()));
+  official.active = active_id.empty() || active_id == official_id;
+  official.official = true;
+  rows.push_back(official);
+  for (const auto& profile : config_center_->GetServerProfiles()) {
+    ui::RemoteServerRow row;
+    row.id = UiText(profile.id);
+    row.label = UiText(profile.name.empty() ? profile.host : profile.name);
+    row.endpoint = UiText(profile.host + ":" + std::to_string(profile.port));
+    row.active = profile.id == active_id;
+    row.official = false;
+    rows.push_back(row);
+  }
+  auto model = std::make_shared<slint::VectorModel<ui::RemoteServerRow>>();
+  model->set_vector(rows);
+  const auto title = UiText(localization::Literal("我的服务器", localization_language_index_));
+  const auto hint = UiText(localization::Literal(
+      "选中一行后点确定生效；官方服务器不可删除", localization_language_index_));
+  for (const auto& window : {ui_->main, ui_->wall}) {
+    window->set_server_list_title(title);
+    window->set_server_list_hint(hint);
+    window->set_server_rows(model);
+  }
+}
+
 bool GuiApplication::ValidateSelfHostedSettingsFromUi(bool gallery_window) {
   auto& main = ui_->Window(gallery_window);
   const auto input = std::string(main->get_server_host());
@@ -6556,9 +6634,34 @@ bool GuiApplication::PersistSettingsFromUi(bool gallery_window) {
     main->set_settings_tab(1);
     return false;
   }
-  if ((has_endpoint && config_center_->SetServerEndpoint(
-          std::string(main->get_server_host()), *ParsePort(main->get_server_port())) != 0) ||
-      config_center_->SetSelfHosted(main->get_self_hosted_enabled()) != 0) {
+  // A row picked from the server list decides the active server; the host and
+  // port fields then only refine that row instead of creating a new endpoint.
+  int server_save_result = 0;
+  const std::string selected_server = pending_selected_server_id_;
+  if (!selected_server.empty()) {
+    if (selected_server == ConfigCenter::kOfficialServerId) {
+      server_save_result = config_center_->SetSelfHosted(false);
+    } else {
+      for (const auto& profile : config_center_->GetServerProfiles()) {
+        if (profile.id != selected_server) continue;
+        ConfigCenter::ServerProfile edited = profile;
+        edited.host = std::string(main->get_server_host());
+        edited.port = *ParsePort(main->get_server_port());
+        server_save_result = config_center_->UpsertServerProfile(edited);
+        break;
+      }
+      if (server_save_result == 0)
+        server_save_result = config_center_->SetActiveServerId(selected_server);
+    }
+    if (server_save_result == 0) pending_selected_server_id_.clear();
+  } else {
+    if (has_endpoint && config_center_->SetServerEndpoint(
+            std::string(main->get_server_host()), *ParsePort(main->get_server_port())) != 0)
+      server_save_result = -1;
+    if (server_save_result == 0)
+      server_save_result = config_center_->SetSelfHosted(main->get_self_hosted_enabled());
+  }
+  if (server_save_result != 0) {
     if (wall_changed && !previous_wall.Save(shared_wall_path))
       LOG_ERROR("Failed to restore DeskHub settings after common save failure");
     main->set_self_host_settings_error(UiText(
@@ -6790,6 +6893,8 @@ void GuiApplication::LoadHistoryWorkspace() {
 void GuiApplication::ApplySettingsFromConfig(bool reconnect) {
   const bool changed_history = settings_.SelectHistoryServer();
   settings_.ApplyPreviewPreference();
+  // The saved endpoint may have added, edited or switched a server entry.
+  if (ui_) RefreshServerRows();
   if (changed_history) {
     if (ui_) ReleaseControl();
     CloseAllRemoteSessions();
