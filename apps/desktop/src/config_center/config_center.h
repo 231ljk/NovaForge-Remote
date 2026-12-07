@@ -64,6 +64,19 @@ class ConfigCenter {
     }
   };
 
+  // A signal server the user can connect through. The official server is not
+  // stored as a profile; it resolves to GetDefaultServerHost()/Port().
+  struct ServerProfile {
+    std::string id;
+    std::string name;
+    std::string host;
+    int port = 0;
+    bool operator==(const ServerProfile& other) const {
+      return id == other.id && name == other.name && host == other.host &&
+             port == other.port;
+    }
+  };
+
   // write config
   int SetLanguage(LANGUAGE language);
   int SetSlintBackend(SlintBackendPreference backend);
@@ -79,6 +92,26 @@ class ConfigCenter {
   int SetServerPort(int signal_server_port);
   int SetServerEndpoint(const std::string& address, int port);
   int SetSelfHosted(bool enable_self_hosted);
+
+  // The official endpoint is implicit and cannot be removed. Everything else
+  // the user adds lives in the custom server list and is keyed by id.
+  static constexpr const char* kOfficialServerId = "official";
+
+  // Saved servers, in the order they are shown to the user.
+  std::vector<ServerProfile> GetServerProfiles() const;
+
+  // Id of the server the client currently talks to: kOfficialServerId or the
+  // id of an entry from GetServerProfiles().
+  std::string GetActiveServerId() const;
+
+  // All three write the list to disk before returning and leave the previously
+  // active identity namespace untouched when they fail.
+  int SetActiveServerId(const std::string& id);
+  int UpsertServerProfile(const ServerProfile& profile);
+  int RemoveServerProfile(const std::string& id);
+
+  // Unique, human-readable id for a new custom server.
+  std::string NextServerProfileId() const;
 #if defined(__APPLE__) || (defined(__linux__) && !defined(__OHOS__))
   bool MigrateAutostart();
   static bool MigrateAutostartFromFile(const std::string& config_path,
@@ -203,6 +236,19 @@ class ConfigCenter {
   int signal_server_port_ = 0;
   int server_port_default_ = 9099;
   bool enable_self_hosted_ = false;
+  // Custom servers only: the official endpoint stays implicit so existing
+  // callers of GetSignalServerHost()/GetSignalServerPort() keep working.
+  std::vector<ServerProfile> server_profiles_;
+  std::string active_server_id_ = kOfficialServerId;
+
+  // Persists the server list; restores the previous [Servers] section on
+  // failure so memory and disk never disagree.
+  int StoreServerList();
+  // Applies the active server to the legacy single-endpoint fields.
+  void SyncActiveServerFields();
+  // Pushes endpoint edits made through SetServerHost/Port/Endpoint back into the
+  // active custom server, so the list never drifts from what is in use.
+  int SyncActiveProfileFromFields();
   bool enable_autostart_ = false;
   bool enable_daemon_ = false;
   std::atomic<bool> enable_privacy_screen_{false};
