@@ -737,8 +737,15 @@ int ConfigCenter::SetServerPort(int port) {
 
 int ConfigCenter::SetSelfHosted(bool enabled) {
   if (!enabled) {
-    if (StoreValues({{"enable_self_hosted", "false"}}) != 0) return -1;
+    // Dropping back to the official endpoint must also forget the staged
+    // self-hosted form, otherwise the settings dialog keeps showing a stale host.
+    if (StoreValues({{"enable_self_hosted", "false"},
+                     {"signal_server_host", ""},
+                     {"signal_server_port", "0"}}) != 0)
+      return -1;
     enable_self_hosted_ = false;
+    signal_server_host_.clear();
+    signal_server_port_ = 0;
     active_server_id_ = kOfficialServerId;
     StoreServerList();
     return 0;
@@ -795,6 +802,8 @@ std::string ConfigCenter::NextServerProfileId() const {
 void ConfigCenter::SyncActiveServerFields() {
   if (active_server_id_ == kOfficialServerId) {
     enable_self_hosted_ = false;
+    signal_server_host_.clear();
+    signal_server_port_ = 0;
     return;
   }
   for (const auto& profile : server_profiles_) {
@@ -876,7 +885,9 @@ int ConfigCenter::SetActiveServerId(const std::string& id) {
   SyncActiveServerFields();
 
   const int identity_result =
-      official ? StoreValues({{"enable_self_hosted", "false"}})
+      official ? StoreValues({{"enable_self_hosted", "false"},
+                             {"signal_server_host", ""},
+                             {"signal_server_port", "0"}})
                : StoreValues({{"enable_self_hosted", "true"},
                               {"signal_server_host", signal_server_host_},
                               {"signal_server_port",
@@ -950,7 +961,11 @@ int ConfigCenter::RemoveServerProfile(const std::string& id) {
     }
     return -1;
   }
-  if (was_active && StoreValues({{"enable_self_hosted", "false"}}) != 0) return -1;
+  if (was_active &&
+      StoreValues({{"enable_self_hosted", "false"},
+                   {"signal_server_host", ""},
+                   {"signal_server_port", "0"}}) != 0)
+    return -1;
   return 0;
 }
 
