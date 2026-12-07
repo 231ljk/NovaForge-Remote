@@ -6390,7 +6390,8 @@ void GuiApplication::RefreshServerRows() {
   model->set_vector(rows);
   const auto title = UiText(localization::Literal("我的服务器", localization_language_index_));
   const auto hint = UiText(localization::Literal(
-      "选中一行后点确定生效；官方服务器不可删除", localization_language_index_));
+      "点一行可切换到该服务器；改动地址后点确定会新增/更新列表；官方服务器不可删除",
+      localization_language_index_));
   for (const auto& window : {ui_->main, ui_->wall}) {
     window->set_server_list_title(title);
     window->set_server_list_hint(hint);
@@ -6655,11 +6656,39 @@ bool GuiApplication::PersistSettingsFromUi(bool gallery_window) {
     }
     if (server_save_result == 0) pending_selected_server_id_.clear();
   } else {
-    if (has_endpoint && config_center_->SetServerEndpoint(
-            std::string(main->get_server_host()), *ParsePort(main->get_server_port())) != 0)
+    const std::string draft_host = std::string(main->get_server_host());
+    const auto draft_port = ParsePort(main->get_server_port());
+    if (!draft_host.empty() && draft_port) {
+      // A typed endpoint always becomes its own entry in the server list; the
+      // self-hosted switch then only decides whether that entry becomes active.
+      ConfigCenter::ServerProfile draft;
+      const auto profiles = config_center_->GetServerProfiles();
+      const auto existing = std::find_if(
+          profiles.begin(), profiles.end(),
+          [&draft_host, &draft_port](const ConfigCenter::ServerProfile& profile) {
+            return profile.host == draft_host && profile.port == *draft_port;
+          });
+      if (existing != profiles.end()) {
+        draft = *existing;
+      } else {
+        draft.id = config_center_->NextServerProfileId();
+        draft.host = draft_host;
+        draft.port = *draft_port;
+      }
+      server_save_result = config_center_->UpsertServerProfile(draft);
+      if (server_save_result == 0) {
+        server_save_result =
+            main->get_self_hosted_enabled()
+                ? config_center_->SetActiveServerId(draft.id)
+                : config_center_->SetSelfHosted(false);
+      }
+    } else if (has_endpoint &&
+               config_center_->SetServerEndpoint(std::string(main->get_server_host()),
+                                                 *ParsePort(main->get_server_port())) != 0) {
       server_save_result = -1;
-    if (server_save_result == 0)
+    } else {
       server_save_result = config_center_->SetSelfHosted(main->get_self_hosted_enabled());
+    }
   }
   if (server_save_result != 0) {
     if (wall_changed && !previous_wall.Save(shared_wall_path))
