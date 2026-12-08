@@ -533,7 +533,7 @@ jobs:
 
           # 3) Authenticode 签名 + 时间戳
           try {
-            $sig = Set-AuthenticodeSignature -FilePath $installer -Certificate $cert -HashAlgorithm SHA256 -TimestampServer 'http://timestamp.digicert.com' -ErrorAction Stop
+            $sig = Set-AuthenticodeSignature -FilePath $installer -Certificate $cert -HashAlgorithm SHA256 -TimestampServer 'https://timestamp.digicert.com' -ErrorAction Stop
           } catch {
             Write-Warning "Timestamp unavailable, signing without timestamp: $($_.Exception.Message)"
             $sig = Set-AuthenticodeSignature -FilePath $installer -Certificate $cert -HashAlgorithm SHA256
