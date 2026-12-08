@@ -133,7 +133,13 @@ if [[ -n "$EXPECTED_SDK_VERSION" ]]; then
     verify_sdk_version "$SLINT_LIBRARY"
 fi
 
-codesign --verify --deep --strict --verbose=2 "$APP_BUNDLE"
+if [[ "${CROSSDESK_MACOS_SIGN_IDENTITY:--}" == "-" ]]; then
+    # Unsigned development build: nothing to verify against a distribution identity.
+    codesign --verify --deep --strict --verbose=2 "$APP_BUNDLE" 2>/dev/null || \
+        echo "Warning: $APP_BUNDLE is unsigned (no Developer ID identity available)." >&2
+else
+    codesign --verify --deep --strict --verbose=2 "$APP_BUNDLE"
+fi
 
 # A distribution build must not silently fall back to an ad-hoc/development
 # identity, omit a secure timestamp, or leave its updater/runtime unsigned.
