@@ -434,6 +434,8 @@ jobs:
       USE_CUDA: ${{ matrix.cuda }}
       AMD_AMF_SDK_DIR: ${{ github.workspace }}/build/amf-sdk
       XMAKE_GLOBALDIR: D:\xmake_global
+      # NovaForge Remote 自有代码签名材料（与 Studio / Flash 完全独立的主体）
+      NOVAFORGE_WINDOWS_PFX_BASE64: ${{ secrets.NOVAFORGE_WINDOWS_PFX_BASE64 }}
     steps:
       - name: Cache xmake dependencies
         uses: actions/cache@v5
@@ -498,6 +500,56 @@ jobs:
           xmake b -vy crossdesk
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           ./apps/desktop/scripts/windows/pkg.ps1 -Version $env:VERSION_NUM -Arch $env:WINDOWS_ARCH
+
+      # NovaForge Remote 使用自己的代码签名证书签名，不复用任何旧项目证书
+      - name: Sign Windows installer with NovaForge Remote certificate
+        if: env.NOVAFORGE_WINDOWS_PFX_BASE64 != ''
+        shell: pwsh
+        env:
+          NF_PFX_BASE64: ${{ secrets.NOVAFORGE_WINDOWS_PFX_BASE64 }}
+          NF_PFX_PASSWORD: ${{ secrets.NOVAFORGE_WINDOWS_PFX_PASSWORD }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $installer = Join-Path $env:GITHUB_WORKSPACE "apps\desktop\scripts\windows\novaforge-remote-win-$env:WINDOWS_ARCH-$env:VERSION_NUM.exe"
+          if (!(Test-Path -LiteralPath $installer)) { throw "Installer not found: $installer" }
+
+          # 1) 导入 NovaForge 根证书（公开文件，仅用于本次 runner 内的信任链校验）
+          $rootCer = Join-Path $env:GITHUB_WORKSPACE "apps\desktop\resources\certs\NovaForge-RootCA.cer"
+          if (Test-Path -LiteralPath $rootCer) {
+            $root = New-Object System.Security.Cryptography.X509Certificates.X509Certificate2($rootCer)
+            $rs = New-Object System.Security.Cryptography.X509Certificates.X509Store('Root', 'CurrentUser')
+            $rs.Open('ReadWrite'); $rs.Add($root); $rs.Close()
+            Write-Host "Trusted root imported: $($root.Subject)"
+          }
+
+          # 2) 导入产品签名私钥
+          $pfx = Join-Path $env:RUNNER_TEMP 'novaforge-remote-code-signing.pfx'
+          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:NF_PFX_BASE64))
+          $secure = ConvertTo-SecureString $env:NF_PFX_PASSWORD -AsPlainText -Force
+          $cert = New-Object System.Security.Cryptography.X509Certificates.X509Certificate2($pfx, $secure, 'Exportable,PersistKeySet')
+          $cs = New-Object System.Security.Cryptography.X509Certificates.X509Store('My', 'CurrentUser')
+          $cs.Open('ReadWrite'); $cs.Add($cert); $cs.Close()
+          Write-Host "Signer candidate: $($cert.Subject)"
+
+          # 3) Authenticode 签名 + 时间戳
+          try {
+            $sig = Set-AuthenticodeSignature -FilePath $installer -Certificate $cert -HashAlgorithm SHA256 -TimestampServer 'http://timestamp.digicert.com' -ErrorAction Stop
+          } catch {
+            Write-Warning "Timestamp unavailable, signing without timestamp: $($_.Exception.Message)"
+            $sig = Set-AuthenticodeSignature -FilePath $installer -Certificate $cert -HashAlgorithm SHA256
+          }
+          Write-Host "Signature write status: $($sig.Status)"
+
+          # 4) 校验签名者必须为 NovaForge Remote
+          $check = Get-AuthenticodeSignature -LiteralPath $installer
+          if (!$check.SignerCertificate) { throw "Installer is still unsigned after signing step." }
+          if ($check.SignerCertificate.Subject -notlike '*NovaForge Remote*') {
+            throw "Unexpected signer: $($check.SignerCertificate.Subject)"
+          }
+          Write-Host "Verified signer: $($check.SignerCertificate.Subject)"
+          Write-Host "Verified status: $($check.Status)"
+
+          Remove-Item -LiteralPath $pfx -Force -ErrorAction SilentlyContinue
 
       - name: Upload unsigned Windows installer for test signing
         if: github.event_name == 'workflow_dispatch' && inputs.sign_windows_test
@@ -630,9 +682,17 @@ jobs:
           The packages replace each other and preserve user settings. Installation does not switch your default desktop or start a virtual session.
           [Linux setup and switching packages](https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_SHA}/docs/HEADLESS_EN.md).
 
-          ## Code signing policy
+          ## Code signing
 
-          Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+          Every NovaForge product is signed with its own dedicated signing identity, issued by the NovaForge Root CA:
+          - NovaForge Remote: CN=NovaForge Remote
+          - NovaForge Studio: CN=NovaForge Studio
+          - NovaForge Flash: CN=NovaForge Flash
+
+          The identities are independent of each other and of any previous project. To make Windows treat these
+          installers as trusted publishers, import apps/desktop/resources/certs/NovaForge-RootCA.cer once into
+          "Trusted Root Certification Authorities" and "Trusted Publishers".
+          Android builds are signed with the NovaForge Remote publishing key and can be installed directly.
           EOF
 
       - name: Rename artifacts
