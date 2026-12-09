@@ -602,6 +602,12 @@ jobs:
     concurrency:
       group: publish-release-metadata
       cancel-in-progress: false
+    env:
+      # Deployment secrets are optional: when they are absent the job skips the
+      # server upload and version manifest steps and still publishes GitHub Releases.
+      DEPLOY_HOST: ${{ secrets.SERVER_HOST }}
+      DEPLOY_USER: ${{ secrets.SERVER_USER }}
+      DEPLOY_KEY: ${{ secrets.SERVER_KEY }}
 
     steps:
       - name: Checkout repository
@@ -677,7 +683,7 @@ jobs:
         run: ls -lh release/
 
       - name: Upload artifacts to server
-        if: ${{ secrets.SERVER_HOST != '' && secrets.SERVER_USER != '' && secrets.SERVER_KEY != '' }}
+        if: env.DEPLOY_HOST != '' && env.DEPLOY_USER != '' && env.DEPLOY_KEY != ''
         uses: burnett01/rsync-deployments@5.2
         with:
           switches: -avzr --progress
@@ -688,14 +694,14 @@ jobs:
           remote_key: ${{ secrets.SERVER_KEY }}
 
       - name: Download current version.json
-        if: ${{ secrets.SERVER_HOST != '' && secrets.SERVER_USER != '' && secrets.SERVER_KEY != '' }}
+        if: env.DEPLOY_HOST != '' && env.DEPLOY_USER != '' && env.DEPLOY_KEY != ''
         run: |
           curl --fail --silent --show-error --retry 3 --max-time 30 \
             -H 'Cache-Control: no-cache' \
             https://version.231ljk.github.io/NovaForge-Studio/version.json -o current-version.json
 
       - name: Verify public downloads and generate version.json for all platforms
-        if: ${{ secrets.SERVER_HOST != '' && secrets.SERVER_USER != '' && secrets.SERVER_KEY != '' }}
+        if: env.DEPLOY_HOST != '' && env.DEPLOY_USER != '' && env.DEPLOY_KEY != ''
         env:
           RELEASE_TAG: ${{ needs.prepare-version.outputs.version }}
           CROSSDESK_UPDATE_PRIVATE_KEY: ${{ secrets.CROSSDESK_UPDATE_PRIVATE_KEY }}
@@ -737,7 +743,7 @@ jobs:
           body_path: ${{ runner.temp }}/release-notes.md
 
       - name: Upload version.json to server
-        if: ${{ secrets.SERVER_HOST != '' && secrets.SERVER_USER != '' && secrets.SERVER_KEY != '' }}
+        if: env.DEPLOY_HOST != '' && env.DEPLOY_USER != '' && env.DEPLOY_KEY != ''
         uses: burnett01/rsync-deployments@5.2
         with:
           switches: -avzr
