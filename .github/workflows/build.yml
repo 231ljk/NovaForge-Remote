@@ -534,13 +534,42 @@ jobs:
           Write-Host "Signer candidate: $($cert.Subject)"
 
           # 3) Authenticode 签名 + 时间戳
-          try {
-            $sig = Set-AuthenticodeSignature -FilePath $installer -Certificate $cert -HashAlgorithm SHA256 -TimestampServer 'https://timestamp.digicert.com' -ErrorAction Stop
-          } catch {
-            Write-Warning "Timestamp unavailable, signing without timestamp: $($_.Exception.Message)"
-            $sig = Set-AuthenticodeSignature -FilePath $installer -Certificate $cert -HashAlgorithm SHA256
+          #    优先用 signtool（可硬超时）；时间戳服务器不可达时降级为无时间戳签名，
+          #    绝不因为 TSA 网络问题让整个 Windows job 无限挂起。
+          $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin" -Recurse -Filter signtool.exe -ErrorAction SilentlyContinue |
+            Where-Object { $_.FullName -match '\\x64\\signtool\.exe$' } |
+            Sort-Object FullName -Descending | Select-Object -First 1
+
+          if ($signtool) {
+            Write-Host "Using signtool: $($signtool.FullName)"
+            $exe = $signtool.FullName
+            $baseArgs = @('sign', '/fd', 'SHA256', '/f', "`"$pfx`"", '/p', "`"$($env:NF_PFX_PASSWORD)`"")
+            $attempts = @(
+              @{ Label = 'timestamped'; Extra = @('/tr', 'http://timestamp.digicert.com', '/td', 'SHA256') },
+              @{ Label = 'no-timestamp'; Extra = @() }
+            )
+            $signed = $false
+            foreach ($attempt in $attempts) {
+              $argv = $baseArgs + $attempt.Extra + @("`"$installer`"")
+              $proc = Start-Process -FilePath $exe -ArgumentList $argv -NoNewWindow -PassThru
+              if ($proc.WaitForExit(90000)) {
+                if ($proc.ExitCode -eq 0) {
+                  Write-Host "signtool $($attempt.Label) succeeded"
+                  $signed = $true
+                  break
+                }
+                Write-Warning "signtool $($attempt.Label) failed with exit code $($proc.ExitCode)"
+              } else {
+                try { $proc.Kill() } catch {}
+                Write-Warning "signtool $($attempt.Label) timed out after 90s"
+              }
+            }
+            if (-not $signed) { throw "signtool could not sign $installer" }
+          } else {
+            Write-Warning "signtool not found; falling back to Set-AuthenticodeSignature without timestamp"
+            $sig = Set-AuthenticodeSignature -FilePath $installer -Certificate $cert -HashAlgorithm SHA256 -ErrorAction Stop
+            Write-Host "Signature write status: $($sig.Status)"
           }
-          Write-Host "Signature write status: $($sig.Status)"
 
           # 4) 校验签名者必须为 NovaForge Remote
           $check = Get-AuthenticodeSignature -LiteralPath $installer
